@@ -1,0 +1,1580 @@
+{
+  "clock": 30,
+  "frames": 10831,
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Two different questions",
+      "frame": 0,
+      "duration": 1128,
+      "beats": [
+        {
+          "id": "01a",
+          "frame": 0,
+          "duration": 343,
+          "voice_in": 113,
+          "captions": [
+            "Two workers are checking the same claim.",
+            "One has finished. Its proof has already been checked.",
+            "The other worker is still running."
+          ],
+          "cues": [
+            113,
+            190,
+            285
+          ]
+        },
+        {
+          "id": "01b",
+          "frame": 343,
+          "duration": 231,
+          "voice_in": 6,
+          "captions": [
+            "Can the supervisor publish a verdict?",
+            "Under the rules of this study, no.",
+            "Suppose the second worker crashes. Still no."
+          ],
+          "cues": [
+            6,
+            74,
+            138
+          ]
+        },
+        {
+          "id": "01c",
+          "frame": 574,
+          "duration": 289,
+          "voice_in": 6,
+          "captions": [
+            "Now imagine you're wiring up the light",
+            "that tells a user we're waiting for a worker.",
+            "Before the crash, that light should be on.",
+            "Afterwards, it should be off."
+          ],
+          "cues": [
+            6,
+            61,
+            150,
+            231
+          ]
+        },
+        {
+          "id": "01d",
+          "frame": 863,
+          "duration": 265,
+          "voice_in": 6,
+          "captions": [
+            "Calling both states blocked answers one question",
+            "and loses the answer to the other.",
+            "What would a Lean proof of that loss look like?"
+          ],
+          "cues": [
+            6,
+            84,
+            166
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Start a Lean study",
+      "frame": 1128,
+      "duration": 1299,
+      "beats": [
+        {
+          "id": "02a",
+          "frame": 0,
+          "duration": 329,
+          "voice_in": 22,
+          "captions": [
+            "In Codex, call Theory Builder",
+            "and set the target to Lean.",
+            "Give it a question in plain language.",
+            "What does the supervisor need to remember",
+            "to decide whether to publish?"
+          ],
+          "cues": [
+            22,
+            72,
+            142,
+            210,
+            262
+          ]
+        },
+        {
+          "id": "02b",
+          "frame": 329,
+          "duration": 312,
+          "voice_in": 6,
+          "captions": [
+            "First, the coordinator makes the rule precise.",
+            "Every worker must provide a checked proof",
+            "or confirm a clean cancellation.",
+            "At least one proof is required."
+          ],
+          "cues": [
+            6,
+            104,
+            159,
+            246
+          ]
+        },
+        {
+          "id": "02c",
+          "frame": 641,
+          "duration": 349,
+          "voice_in": 6,
+          "captions": [
+            "Theory Questions looks for other decisions",
+            "a user might need to make.",
+            "A separate investigator tries to break the rule",
+            "on concrete examples.",
+            "Both start from the raw reports."
+          ],
+          "cues": [
+            6,
+            59,
+            138,
+            210,
+            275
+          ]
+        },
+        {
+          "id": "02d",
+          "frame": 990,
+          "duration": 309,
+          "voice_in": 6,
+          "captions": [
+            "Freeze the original rule.",
+            "Keep some application tasks out of the builders' hands.",
+            "Later, a fresh user will try them",
+            "with just the published interface."
+          ],
+          "cues": [
+            6,
+            63,
+            159,
+            222
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "How small can a summary be?",
+      "frame": 2427,
+      "duration": 1914,
+      "beats": [
+        {
+          "id": "03a",
+          "frame": 0,
+          "duration": 368,
+          "voice_in": 22,
+          "captions": [
+            "The standard study has four independent builders.",
+            "One keeps all five worker statuses as a baseline.",
+            "The others use Theory Birds",
+            "to try different ways of describing the problem."
+          ],
+          "cues": [
+            22,
+            123,
+            236,
+            274
+          ]
+        },
+        {
+          "id": "03b",
+          "frame": 368,
+          "duration": 297,
+          "voice_in": 6,
+          "captions": [
+            "One builder compares workers by experiment.",
+            "Another designs a way to merge whole groups.",
+            "A third offers to remember",
+            "where the first proof came from."
+          ],
+          "cues": [
+            6,
+            96,
+            185,
+            228
+          ]
+        },
+        {
+          "id": "03c",
+          "frame": 665,
+          "duration": 370,
+          "voice_in": 6,
+          "captions": [
+            "For the publication decision,",
+            "all three arrive at the same grouping.",
+            "A proof helps. Cancellation is neutral.",
+            "A running worker, a crash, or a refutation",
+            "will keep the group from publishing."
+          ],
+          "cues": [
+            6,
+            51,
+            128,
+            222,
+            297
+          ]
+        },
+        {
+          "id": "03d",
+          "frame": 1035,
+          "duration": 225,
+          "voice_in": 6,
+          "captions": [
+            "Could we compress those three classes into two?",
+            "Let's run a pair of experiments.",
+            "On its own, only a proof can succeed."
+          ],
+          "cues": [
+            6,
+            83,
+            141
+          ]
+        },
+        {
+          "id": "03e",
+          "frame": 1260,
+          "duration": 329,
+          "voice_in": 6,
+          "captions": [
+            "Now give each worker a peer with a proof.",
+            "A cancellation lets the group publish.",
+            "A blocker still stops it.",
+            "Read down the columns.",
+            "Every class has a different pattern."
+          ],
+          "cues": [
+            6,
+            83,
+            158,
+            215,
+            264
+          ]
+        },
+        {
+          "id": "03f",
+          "frame": 1589,
+          "duration": 325,
+          "voice_in": 6,
+          "captions": [
+            "The Lean theorem goes further.",
+            "Workers in the same class agree",
+            "with every possible finite group of peers.",
+            "Different classes can always be told apart."
+          ],
+          "cues": [
+            6,
+            79,
+            125,
+            219
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Hand it to a new user",
+      "frame": 4341,
+      "duration": 1338,
+      "beats": [
+        {
+          "id": "04a",
+          "frame": 0,
+          "duration": 333,
+          "voice_in": 22,
+          "captions": [
+            "Now freeze the four interfaces.",
+            "Each new user gets compiled Lean definitions,",
+            "a list of theorems, and a task.",
+            "The authors' private notes stay behind."
+          ],
+          "cues": [
+            22,
+            97,
+            181,
+            252
+          ]
+        },
+        {
+          "id": "04b",
+          "frame": 333,
+          "duration": 292,
+          "voice_in": 6,
+          "captions": [
+            "Following Theory Frogs, the client tries",
+            "the interface without hints.",
+            "Replace a cancelled worker with a proof.",
+            "When does that turn a refusal into permission?"
+          ],
+          "cues": [
+            6,
+            72,
+            136,
+            214
+          ]
+        },
+        {
+          "id": "04c",
+          "frame": 625,
+          "duration": 346,
+          "voice_in": 6,
+          "captions": [
+            "If another worker blocks, you're still stuck.",
+            "If a peer already had a proof and nobody blocked,",
+            "you could already publish.",
+            "That leaves just one possibility.",
+            "Every other worker was cancelled."
+          ],
+          "cues": [
+            6,
+            92,
+            171,
+            219,
+            283
+          ]
+        },
+        {
+          "id": "04d",
+          "frame": 971,
+          "duration": 367,
+          "voice_in": 6,
+          "captions": [
+            "All four clients proved that result in Lean.",
+            "One client even proved a lemma",
+            "that was already available.",
+            "It was missing from the list we gave them.",
+            "We fixed the handoff instructions."
+          ],
+          "cues": [
+            6,
+            101,
+            149,
+            203,
+            278
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Prove what was lost",
+      "frame": 5679,
+      "duration": 1605,
+      "beats": [
+        {
+          "id": "05a",
+          "frame": 0,
+          "duration": 285,
+          "voice_in": 22,
+          "captions": [
+            "Save that first attempt.",
+            "Now ask the user to recover the waiting light.",
+            "A running worker and a crashed worker",
+            "both have the very same code."
+          ],
+          "cues": [
+            22,
+            77,
+            161,
+            211
+          ]
+        },
+        {
+          "id": "05b",
+          "frame": 285,
+          "duration": 299,
+          "voice_in": 6,
+          "captions": [
+            "Imagine a function that reads this code",
+            "and sets the light correctly.",
+            "With no other workers,",
+            "it would have to return both true and false",
+            "on the very same input."
+          ],
+          "cues": [
+            6,
+            64,
+            138,
+            176,
+            236
+          ]
+        },
+        {
+          "id": "05c",
+          "frame": 584,
+          "duration": 381,
+          "voice_in": 6,
+          "captions": [
+            "Here is the entire Lean proof.",
+            "Assume the summary is adequate.",
+            "Apply that assumption to running and crashed.",
+            "Their codes agree. The list of peers is empty.",
+            "The two answers contradict each other."
+          ],
+          "cues": [
+            6,
+            71,
+            135,
+            211,
+            312
+          ]
+        },
+        {
+          "id": "05d",
+          "frame": 965,
+          "duration": 290,
+          "voice_in": 6,
+          "captions": [
+            "Split blocked into waiting and veto.",
+            "A crash and a refutation can still share a code.",
+            "That would change if a user needed to know",
+            "why the check failed."
+          ],
+          "cues": [
+            6,
+            83,
+            183,
+            242
+          ]
+        },
+        {
+          "id": "05e",
+          "frame": 1255,
+          "duration": 350,
+          "voice_in": 6,
+          "captions": [
+            "Erase the new distinction",
+            "and we get the old decision back.",
+            "A fifth user proved that the combined interface",
+            "can merge whole groups of workers",
+            "and still answer both questions."
+          ],
+          "cues": [
+            6,
+            56,
+            124,
+            194,
+            245
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "When a message arrives twice",
+      "frame": 7284,
+      "duration": 1792,
+      "beats": [
+        {
+          "id": "06a",
+          "frame": 0,
+          "duration": 422,
+          "voice_in": 22,
+          "captions": [
+            "The original brief supplied the waiting example.",
+            "Two investigators, one using the question skill",
+            "and one simply brainstorming,",
+            "raised another issue.",
+            "What if the supervisor can never read",
+            "the worker records again?"
+          ],
+          "cues": [
+            22,
+            115,
+            197,
+            262,
+            319,
+            369
+          ]
+        },
+        {
+          "id": "06b",
+          "frame": 422,
+          "duration": 342,
+          "voice_in": 6,
+          "captions": [
+            "Keep one permanent proof.",
+            "Three other workers must acknowledge cancellation.",
+            "If each message arrives exactly once,",
+            "a counter is enough.",
+            "We publish when it reaches zero."
+          ],
+          "cues": [
+            6,
+            63,
+            158,
+            233,
+            279
+          ]
+        },
+        {
+          "id": "06c",
+          "frame": 764,
+          "duration": 261,
+          "voice_in": 6,
+          "captions": [
+            "Now allow retries.",
+            "In the top history, Alice has answered.",
+            "In the bottom one, Ben has answered.",
+            "Either way, two people are left."
+          ],
+          "cues": [
+            6,
+            54,
+            129,
+            197
+          ]
+        },
+        {
+          "id": "06d",
+          "frame": 1025,
+          "duration": 361,
+          "voice_in": 6,
+          "captions": [
+            "Deliver Alice's message to both histories.",
+            "On top, it's a repeat. Below, it's new.",
+            "Now Cora answers both.",
+            "The top group is waiting for Ben.",
+            "The bottom group can publish."
+          ],
+          "cues": [
+            6,
+            95,
+            193,
+            244,
+            303
+          ]
+        },
+        {
+          "id": "06e",
+          "frame": 1386,
+          "duration": 406,
+          "voice_in": 6,
+          "captions": [
+            "With retries, every possible set of missing workers",
+            "can be distinguished by future messages.",
+            "For ten workers the minimum jumps",
+            "from eleven possible memory states",
+            "to one thousand and twenty four."
+          ],
+          "cues": [
+            6,
+            85,
+            187,
+            244,
+            303
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Check the assumptions",
+      "frame": 9076,
+      "duration": 548,
+      "beats": [
+        {
+          "id": "07a",
+          "frame": 0,
+          "duration": 270,
+          "voice_in": 22,
+          "captions": [
+            "Run make verify in the evaluation package.",
+            "It rebuilds the Lean proofs, prints their types,",
+            "and checks which axioms they use."
+          ],
+          "cues": [
+            22,
+            113,
+            193
+          ]
+        },
+        {
+          "id": "07b",
+          "frame": 270,
+          "duration": 278,
+          "voice_in": 6,
+          "captions": [
+            "The Lean kernel can check what follows",
+            "from an assumption about delivery.",
+            "Someone still has to establish",
+            "that the real transport keeps that promise."
+          ],
+          "cues": [
+            6,
+            64,
+            140,
+            180
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "The next experiment",
+      "frame": 9624,
+      "duration": 1207,
+      "beats": [
+        {
+          "id": "08a",
+          "frame": 0,
+          "duration": 372,
+          "voice_in": 22,
+          "captions": [
+            "Keep the first theorem with its original assumptions.",
+            "Save the example that forced the revision.",
+            "When you resume the study,",
+            "one evolution adds another round of alternatives",
+            "and fresh tests."
+          ],
+          "cues": [
+            22,
+            124,
+            204,
+            244,
+            322
+          ]
+        },
+        {
+          "id": "08b",
+          "frame": 372,
+          "duration": 216,
+          "voice_in": 6,
+          "captions": [
+            "Try one more change.",
+            "Any worker can leave the group.",
+            "Which groups would still be allowed to publish",
+            "if one worker left?"
+          ],
+          "cues": [
+            6,
+            56,
+            105,
+            162
+          ]
+        },
+        {
+          "id": "08c",
+          "frame": 588,
+          "duration": 294,
+          "voice_in": 6,
+          "captions": [
+            "One proof and a cancellation used to look",
+            "just as good as two proofs.",
+            "Take away the first proof.",
+            "Now only the second group can publish."
+          ],
+          "cues": [
+            6,
+            73,
+            137,
+            188
+          ]
+        },
+        {
+          "id": "08d",
+          "frame": 882,
+          "duration": 325,
+          "voice_in": 6,
+          "captions": [
+            "A question like that gives Theory Builder",
+            "a place to start.",
+            "Give it two cases your current summary treats alike,",
+            "and ask which future decision tells them apart."
+          ],
+          "cues": [
+            6,
+            62,
+            119,
+            206
+          ]
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "text": "Two workers are checking the same claim.",
+      "start": 113,
+      "end": 189,
+      "beat": "01a"
+    },
+    {
+      "text": "One has finished. Its proof has already been checked.",
+      "start": 190,
+      "end": 284,
+      "beat": "01a"
+    },
+    {
+      "text": "The other worker is still running.",
+      "start": 285,
+      "end": 337,
+      "beat": "01a"
+    },
+    {
+      "text": "Can the supervisor publish a verdict?",
+      "start": 349,
+      "end": 416,
+      "beat": "01b"
+    },
+    {
+      "text": "Under the rules of this study, no.",
+      "start": 417,
+      "end": 480,
+      "beat": "01b"
+    },
+    {
+      "text": "Suppose the second worker crashes. Still no.",
+      "start": 481,
+      "end": 568,
+      "beat": "01b"
+    },
+    {
+      "text": "Now imagine you're wiring up the light",
+      "start": 580,
+      "end": 634,
+      "beat": "01c"
+    },
+    {
+      "text": "that tells a user we're waiting for a worker.",
+      "start": 635,
+      "end": 723,
+      "beat": "01c"
+    },
+    {
+      "text": "Before the crash, that light should be on.",
+      "start": 724,
+      "end": 804,
+      "beat": "01c"
+    },
+    {
+      "text": "Afterwards, it should be off.",
+      "start": 805,
+      "end": 857,
+      "beat": "01c"
+    },
+    {
+      "text": "Calling both states blocked answers one question",
+      "start": 869,
+      "end": 946,
+      "beat": "01d"
+    },
+    {
+      "text": "and loses the answer to the other.",
+      "start": 947,
+      "end": 1028,
+      "beat": "01d"
+    },
+    {
+      "text": "What would a Lean proof of that loss look like?",
+      "start": 1029,
+      "end": 1102,
+      "beat": "01d"
+    },
+    {
+      "text": "In Codex, call Theory Builder",
+      "start": 1150,
+      "end": 1199,
+      "beat": "02a"
+    },
+    {
+      "text": "and set the target to Lean.",
+      "start": 1200,
+      "end": 1269,
+      "beat": "02a"
+    },
+    {
+      "text": "Give it a question in plain language.",
+      "start": 1270,
+      "end": 1337,
+      "beat": "02a"
+    },
+    {
+      "text": "What does the supervisor need to remember",
+      "start": 1338,
+      "end": 1389,
+      "beat": "02a"
+    },
+    {
+      "text": "to decide whether to publish?",
+      "start": 1390,
+      "end": 1451,
+      "beat": "02a"
+    },
+    {
+      "text": "First, the coordinator makes the rule precise.",
+      "start": 1463,
+      "end": 1560,
+      "beat": "02b"
+    },
+    {
+      "text": "Every worker must provide a checked proof",
+      "start": 1561,
+      "end": 1615,
+      "beat": "02b"
+    },
+    {
+      "text": "or confirm a clean cancellation.",
+      "start": 1616,
+      "end": 1702,
+      "beat": "02b"
+    },
+    {
+      "text": "At least one proof is required.",
+      "start": 1703,
+      "end": 1763,
+      "beat": "02b"
+    },
+    {
+      "text": "Theory Questions looks for other decisions",
+      "start": 1775,
+      "end": 1827,
+      "beat": "02c"
+    },
+    {
+      "text": "a user might need to make.",
+      "start": 1828,
+      "end": 1906,
+      "beat": "02c"
+    },
+    {
+      "text": "A separate investigator tries to break the rule",
+      "start": 1907,
+      "end": 1978,
+      "beat": "02c"
+    },
+    {
+      "text": "on concrete examples.",
+      "start": 1979,
+      "end": 2043,
+      "beat": "02c"
+    },
+    {
+      "text": "Both start from the raw reports.",
+      "start": 2044,
+      "end": 2112,
+      "beat": "02c"
+    },
+    {
+      "text": "Freeze the original rule.",
+      "start": 2124,
+      "end": 2180,
+      "beat": "02d"
+    },
+    {
+      "text": "Keep some application tasks out of the builders' hands.",
+      "start": 2181,
+      "end": 2276,
+      "beat": "02d"
+    },
+    {
+      "text": "Later, a fresh user will try them",
+      "start": 2277,
+      "end": 2339,
+      "beat": "02d"
+    },
+    {
+      "text": "with just the published interface.",
+      "start": 2340,
+      "end": 2401,
+      "beat": "02d"
+    },
+    {
+      "text": "The standard study has four independent builders.",
+      "start": 2449,
+      "end": 2549,
+      "beat": "03a"
+    },
+    {
+      "text": "One keeps all five worker statuses as a baseline.",
+      "start": 2550,
+      "end": 2662,
+      "beat": "03a"
+    },
+    {
+      "text": "The others use Theory Birds",
+      "start": 2663,
+      "end": 2700,
+      "beat": "03a"
+    },
+    {
+      "text": "to try different ways of describing the problem.",
+      "start": 2701,
+      "end": 2789,
+      "beat": "03a"
+    },
+    {
+      "text": "One builder compares workers by experiment.",
+      "start": 2801,
+      "end": 2890,
+      "beat": "03b"
+    },
+    {
+      "text": "Another designs a way to merge whole groups.",
+      "start": 2891,
+      "end": 2979,
+      "beat": "03b"
+    },
+    {
+      "text": "A third offers to remember",
+      "start": 2980,
+      "end": 3022,
+      "beat": "03b"
+    },
+    {
+      "text": "where the first proof came from.",
+      "start": 3023,
+      "end": 3086,
+      "beat": "03b"
+    },
+    {
+      "text": "For the publication decision,",
+      "start": 3098,
+      "end": 3142,
+      "beat": "03c"
+    },
+    {
+      "text": "all three arrive at the same grouping.",
+      "start": 3143,
+      "end": 3219,
+      "beat": "03c"
+    },
+    {
+      "text": "A proof helps. Cancellation is neutral.",
+      "start": 3220,
+      "end": 3313,
+      "beat": "03c"
+    },
+    {
+      "text": "A running worker, a crash, or a refutation",
+      "start": 3314,
+      "end": 3388,
+      "beat": "03c"
+    },
+    {
+      "text": "will keep the group from publishing.",
+      "start": 3389,
+      "end": 3456,
+      "beat": "03c"
+    },
+    {
+      "text": "Could we compress those three classes into two?",
+      "start": 3468,
+      "end": 3544,
+      "beat": "03d"
+    },
+    {
+      "text": "Let's run a pair of experiments.",
+      "start": 3545,
+      "end": 3602,
+      "beat": "03d"
+    },
+    {
+      "text": "On its own, only a proof can succeed.",
+      "start": 3603,
+      "end": 3681,
+      "beat": "03d"
+    },
+    {
+      "text": "Now give each worker a peer with a proof.",
+      "start": 3693,
+      "end": 3769,
+      "beat": "03e"
+    },
+    {
+      "text": "A cancellation lets the group publish.",
+      "start": 3770,
+      "end": 3844,
+      "beat": "03e"
+    },
+    {
+      "text": "A blocker still stops it.",
+      "start": 3845,
+      "end": 3901,
+      "beat": "03e"
+    },
+    {
+      "text": "Read down the columns.",
+      "start": 3902,
+      "end": 3950,
+      "beat": "03e"
+    },
+    {
+      "text": "Every class has a different pattern.",
+      "start": 3951,
+      "end": 4010,
+      "beat": "03e"
+    },
+    {
+      "text": "The Lean theorem goes further.",
+      "start": 4022,
+      "end": 4094,
+      "beat": "03f"
+    },
+    {
+      "text": "Workers in the same class agree",
+      "start": 4095,
+      "end": 4140,
+      "beat": "03f"
+    },
+    {
+      "text": "with every possible finite group of peers.",
+      "start": 4141,
+      "end": 4234,
+      "beat": "03f"
+    },
+    {
+      "text": "Different classes can always be told apart.",
+      "start": 4235,
+      "end": 4315,
+      "beat": "03f"
+    },
+    {
+      "text": "Now freeze the four interfaces.",
+      "start": 4363,
+      "end": 4437,
+      "beat": "04a"
+    },
+    {
+      "text": "Each new user gets compiled Lean definitions,",
+      "start": 4438,
+      "end": 4521,
+      "beat": "04a"
+    },
+    {
+      "text": "a list of theorems, and a task.",
+      "start": 4522,
+      "end": 4592,
+      "beat": "04a"
+    },
+    {
+      "text": "The authors' private notes stay behind.",
+      "start": 4593,
+      "end": 4668,
+      "beat": "04a"
+    },
+    {
+      "text": "Following Theory Frogs, the client tries",
+      "start": 4680,
+      "end": 4745,
+      "beat": "04b"
+    },
+    {
+      "text": "the interface without hints.",
+      "start": 4746,
+      "end": 4809,
+      "beat": "04b"
+    },
+    {
+      "text": "Replace a cancelled worker with a proof.",
+      "start": 4810,
+      "end": 4887,
+      "beat": "04b"
+    },
+    {
+      "text": "When does that turn a refusal into permission?",
+      "start": 4888,
+      "end": 4960,
+      "beat": "04b"
+    },
+    {
+      "text": "If another worker blocks, you're still stuck.",
+      "start": 4972,
+      "end": 5057,
+      "beat": "04c"
+    },
+    {
+      "text": "If a peer already had a proof and nobody blocked,",
+      "start": 5058,
+      "end": 5136,
+      "beat": "04c"
+    },
+    {
+      "text": "you could already publish.",
+      "start": 5137,
+      "end": 5184,
+      "beat": "04c"
+    },
+    {
+      "text": "That leaves just one possibility.",
+      "start": 5185,
+      "end": 5248,
+      "beat": "04c"
+    },
+    {
+      "text": "Every other worker was cancelled.",
+      "start": 5249,
+      "end": 5306,
+      "beat": "04c"
+    },
+    {
+      "text": "All four clients proved that result in Lean.",
+      "start": 5318,
+      "end": 5412,
+      "beat": "04d"
+    },
+    {
+      "text": "One client even proved a lemma",
+      "start": 5413,
+      "end": 5460,
+      "beat": "04d"
+    },
+    {
+      "text": "that was already available.",
+      "start": 5461,
+      "end": 5514,
+      "beat": "04d"
+    },
+    {
+      "text": "It was missing from the list we gave them.",
+      "start": 5515,
+      "end": 5589,
+      "beat": "04d"
+    },
+    {
+      "text": "We fixed the handoff instructions.",
+      "start": 5590,
+      "end": 5653,
+      "beat": "04d"
+    },
+    {
+      "text": "Save that first attempt.",
+      "start": 5701,
+      "end": 5755,
+      "beat": "05a"
+    },
+    {
+      "text": "Now ask the user to recover the waiting light.",
+      "start": 5756,
+      "end": 5839,
+      "beat": "05a"
+    },
+    {
+      "text": "A running worker and a crashed worker",
+      "start": 5840,
+      "end": 5889,
+      "beat": "05a"
+    },
+    {
+      "text": "both have the very same code.",
+      "start": 5890,
+      "end": 5958,
+      "beat": "05a"
+    },
+    {
+      "text": "Imagine a function that reads this code",
+      "start": 5970,
+      "end": 6027,
+      "beat": "05b"
+    },
+    {
+      "text": "and sets the light correctly.",
+      "start": 6028,
+      "end": 6101,
+      "beat": "05b"
+    },
+    {
+      "text": "With no other workers,",
+      "start": 6102,
+      "end": 6139,
+      "beat": "05b"
+    },
+    {
+      "text": "it would have to return both true and false",
+      "start": 6140,
+      "end": 6199,
+      "beat": "05b"
+    },
+    {
+      "text": "on the very same input.",
+      "start": 6200,
+      "end": 6257,
+      "beat": "05b"
+    },
+    {
+      "text": "Here is the entire Lean proof.",
+      "start": 6269,
+      "end": 6333,
+      "beat": "05c"
+    },
+    {
+      "text": "Assume the summary is adequate.",
+      "start": 6334,
+      "end": 6397,
+      "beat": "05c"
+    },
+    {
+      "text": "Apply that assumption to running and crashed.",
+      "start": 6398,
+      "end": 6473,
+      "beat": "05c"
+    },
+    {
+      "text": "Their codes agree. The list of peers is empty.",
+      "start": 6474,
+      "end": 6574,
+      "beat": "05c"
+    },
+    {
+      "text": "The two answers contradict each other.",
+      "start": 6575,
+      "end": 6638,
+      "beat": "05c"
+    },
+    {
+      "text": "Split blocked into waiting and veto.",
+      "start": 6650,
+      "end": 6726,
+      "beat": "05d"
+    },
+    {
+      "text": "A crash and a refutation can still share a code.",
+      "start": 6727,
+      "end": 6826,
+      "beat": "05d"
+    },
+    {
+      "text": "That would change if a user needed to know",
+      "start": 6827,
+      "end": 6885,
+      "beat": "05d"
+    },
+    {
+      "text": "why the check failed.",
+      "start": 6886,
+      "end": 6928,
+      "beat": "05d"
+    },
+    {
+      "text": "Erase the new distinction",
+      "start": 6940,
+      "end": 6989,
+      "beat": "05e"
+    },
+    {
+      "text": "and we get the old decision back.",
+      "start": 6990,
+      "end": 7057,
+      "beat": "05e"
+    },
+    {
+      "text": "A fifth user proved that the combined interface",
+      "start": 7058,
+      "end": 7127,
+      "beat": "05e"
+    },
+    {
+      "text": "can merge whole groups of workers",
+      "start": 7128,
+      "end": 7178,
+      "beat": "05e"
+    },
+    {
+      "text": "and still answer both questions.",
+      "start": 7179,
+      "end": 7258,
+      "beat": "05e"
+    },
+    {
+      "text": "The original brief supplied the waiting example.",
+      "start": 7306,
+      "end": 7398,
+      "beat": "06a"
+    },
+    {
+      "text": "Two investigators, one using the question skill",
+      "start": 7399,
+      "end": 7480,
+      "beat": "06a"
+    },
+    {
+      "text": "and one simply brainstorming,",
+      "start": 7481,
+      "end": 7545,
+      "beat": "06a"
+    },
+    {
+      "text": "raised another issue.",
+      "start": 7546,
+      "end": 7602,
+      "beat": "06a"
+    },
+    {
+      "text": "What if the supervisor can never read",
+      "start": 7603,
+      "end": 7652,
+      "beat": "06a"
+    },
+    {
+      "text": "the worker records again?",
+      "start": 7653,
+      "end": 7700,
+      "beat": "06a"
+    },
+    {
+      "text": "Keep one permanent proof.",
+      "start": 7712,
+      "end": 7768,
+      "beat": "06b"
+    },
+    {
+      "text": "Three other workers must acknowledge cancellation.",
+      "start": 7769,
+      "end": 7863,
+      "beat": "06b"
+    },
+    {
+      "text": "If each message arrives exactly once,",
+      "start": 7864,
+      "end": 7938,
+      "beat": "06b"
+    },
+    {
+      "text": "a counter is enough.",
+      "start": 7939,
+      "end": 7984,
+      "beat": "06b"
+    },
+    {
+      "text": "We publish when it reaches zero.",
+      "start": 7985,
+      "end": 8042,
+      "beat": "06b"
+    },
+    {
+      "text": "Now allow retries.",
+      "start": 8054,
+      "end": 8101,
+      "beat": "06c"
+    },
+    {
+      "text": "In the top history, Alice has answered.",
+      "start": 8102,
+      "end": 8176,
+      "beat": "06c"
+    },
+    {
+      "text": "In the bottom one, Ben has answered.",
+      "start": 8177,
+      "end": 8244,
+      "beat": "06c"
+    },
+    {
+      "text": "Either way, two people are left.",
+      "start": 8245,
+      "end": 8303,
+      "beat": "06c"
+    },
+    {
+      "text": "Deliver Alice's message to both histories.",
+      "start": 8315,
+      "end": 8403,
+      "beat": "06d"
+    },
+    {
+      "text": "On top, it's a repeat. Below, it's new.",
+      "start": 8404,
+      "end": 8501,
+      "beat": "06d"
+    },
+    {
+      "text": "Now Cora answers both.",
+      "start": 8502,
+      "end": 8552,
+      "beat": "06d"
+    },
+    {
+      "text": "The top group is waiting for Ben.",
+      "start": 8553,
+      "end": 8611,
+      "beat": "06d"
+    },
+    {
+      "text": "The bottom group can publish.",
+      "start": 8612,
+      "end": 8664,
+      "beat": "06d"
+    },
+    {
+      "text": "With retries, every possible set of missing workers",
+      "start": 8676,
+      "end": 8754,
+      "beat": "06e"
+    },
+    {
+      "text": "can be distinguished by future messages.",
+      "start": 8755,
+      "end": 8856,
+      "beat": "06e"
+    },
+    {
+      "text": "For ten workers the minimum jumps",
+      "start": 8857,
+      "end": 8913,
+      "beat": "06e"
+    },
+    {
+      "text": "from eleven possible memory states",
+      "start": 8914,
+      "end": 8972,
+      "beat": "06e"
+    },
+    {
+      "text": "to one thousand and twenty four.",
+      "start": 8973,
+      "end": 9050,
+      "beat": "06e"
+    },
+    {
+      "text": "Run make verify in the evaluation package.",
+      "start": 9098,
+      "end": 9188,
+      "beat": "07a"
+    },
+    {
+      "text": "It rebuilds the Lean proofs, prints their types,",
+      "start": 9189,
+      "end": 9268,
+      "beat": "07a"
+    },
+    {
+      "text": "and checks which axioms they use.",
+      "start": 9269,
+      "end": 9340,
+      "beat": "07a"
+    },
+    {
+      "text": "The Lean kernel can check what follows",
+      "start": 9352,
+      "end": 9409,
+      "beat": "07b"
+    },
+    {
+      "text": "from an assumption about delivery.",
+      "start": 9410,
+      "end": 9485,
+      "beat": "07b"
+    },
+    {
+      "text": "Someone still has to establish",
+      "start": 9486,
+      "end": 9525,
+      "beat": "07b"
+    },
+    {
+      "text": "that the real transport keeps that promise.",
+      "start": 9526,
+      "end": 9612,
+      "beat": "07b"
+    },
+    {
+      "text": "Keep the first theorem with its original assumptions.",
+      "start": 9646,
+      "end": 9747,
+      "beat": "08a"
+    },
+    {
+      "text": "Save the example that forced the revision.",
+      "start": 9748,
+      "end": 9827,
+      "beat": "08a"
+    },
+    {
+      "text": "When you resume the study,",
+      "start": 9828,
+      "end": 9867,
+      "beat": "08a"
+    },
+    {
+      "text": "one evolution adds another round of alternatives",
+      "start": 9868,
+      "end": 9945,
+      "beat": "08a"
+    },
+    {
+      "text": "and fresh tests.",
+      "start": 9946,
+      "end": 9990,
+      "beat": "08a"
+    },
+    {
+      "text": "Try one more change.",
+      "start": 10002,
+      "end": 10051,
+      "beat": "08b"
+    },
+    {
+      "text": "Any worker can leave the group.",
+      "start": 10052,
+      "end": 10100,
+      "beat": "08b"
+    },
+    {
+      "text": "Which groups would still be allowed to publish",
+      "start": 10101,
+      "end": 10157,
+      "beat": "08b"
+    },
+    {
+      "text": "if one worker left?",
+      "start": 10158,
+      "end": 10206,
+      "beat": "08b"
+    },
+    {
+      "text": "One proof and a cancellation used to look",
+      "start": 10218,
+      "end": 10284,
+      "beat": "08c"
+    },
+    {
+      "text": "just as good as two proofs.",
+      "start": 10285,
+      "end": 10348,
+      "beat": "08c"
+    },
+    {
+      "text": "Take away the first proof.",
+      "start": 10349,
+      "end": 10399,
+      "beat": "08c"
+    },
+    {
+      "text": "Now only the second group can publish.",
+      "start": 10400,
+      "end": 10466,
+      "beat": "08c"
+    },
+    {
+      "text": "A question like that gives Theory Builder",
+      "start": 10512,
+      "end": 10567,
+      "beat": "08d"
+    },
+    {
+      "text": "a place to start.",
+      "start": 10568,
+      "end": 10624,
+      "beat": "08d"
+    },
+    {
+      "text": "Give it two cases your current summary treats alike,",
+      "start": 10625,
+      "end": 10711,
+      "beat": "08d"
+    },
+    {
+      "text": "and ask which future decision tells them apart.",
+      "start": 10712,
+      "end": 10794,
+      "beat": "08d"
+    }
+  ]
+}

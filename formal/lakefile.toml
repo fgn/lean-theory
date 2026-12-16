@@ -1,0 +1,6 @@
+name = "theory-lab"
+version = "0.1.0"
+defaultTargets = ["TheoryLab"]
+
+[[lean_lib]]
+name = "TheoryLab"

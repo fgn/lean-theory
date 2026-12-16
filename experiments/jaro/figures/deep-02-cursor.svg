@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 1200 840" role="img" aria-labelledby="title description" stroke-linecap="round" stroke-linejoin="round"><title id="title">How a miss saves work</title><desc id="description">The first a picks index 2. The second row only inspects index 3 and misses. The third picks index 4. A miss advances only to the end of the current window.</desc>
+<rect x="0" y="0" width="1200" height="840" rx="0" fill="#f8faff" stroke="none" stroke-width="1"/>
+<path d="M0 3 L1200 3" stroke="#1647b8" stroke-width="6" fill="none" />
+<path d="M0 3 L400 3" stroke="#fa632e" stroke-width="6" fill="none" />
+<circle cx="62" cy="53" r="8" fill="#fa632e"/>
+<text x="83" y="60" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1.8">THEORY BUILDER    /    MOJO     ·     02    /    JARO   /   SEARCH</text>
+<text x="53" y="125" fill="#102957" font-family="Georgia, Bitstream Charter, Times New Roman, serif" font-size="53" font-weight="700" text-anchor="start" letter-spacing="-1.3">How a miss saves work</text>
+<g transform="translate(978 6) scale(.92)">
+<circle cx="119" cy="78" r="43" fill="#fa632e"/>
+<ellipse cx="110" cy="78" rx="113" ry="31" transform="rotate(-23 110 78)" stroke="#91acd9" fill="none" stroke-width="1.4"/>
+<circle cx="202" cy="23" r="4" fill="#1647b8"/>
+<circle cx="11" cy="125" r="5" fill="#fa632e"/>
+<path d="M9 85 Q46 99 84 80 Q57 66 44 14 Q69 42 100 48 Q119 54 130 72 Q156 65 166 81 L185 89 L164 89 Q142 106 108 95 Q110 123 61 147 Q79 127 79 100 Q52 102 25 127 L51 98 Z" stroke="#1647b8" stroke-width="1" fill="#1647b8" />
+<path d="M78 86 Q100 88 146 80 Q152 90 164 88 Q142 103 110 93 Q90 88 78 86Z" stroke="#102957" stroke-width="1" fill="#102957" />
+<path d="M112 92 Q125 95 141 87 Q144 94 156 92 Q140 103 112 92" stroke="#ffffff" stroke-width="1" fill="#ffffff" />
+<path d="M51 27 Q67 46 97 54" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M55 34 Q71 52 100 60" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M59 41 Q75 58 103 66" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M63 48 Q79 64 106 72" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M67 55 Q83 70 109 78" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M86 100 Q88 117 71 135" stroke="#8fb9ff" stroke-width="1.5" fill="none" />
+<path d="M91 100 Q93 117 77 133" stroke="#8fb9ff" stroke-width="1.5" fill="none" />
+<path d="M96 100 Q98 117 83 131" stroke="#8fb9ff" stroke-width="1.5" fill="none" />
+<path d="M101 100 Q103 117 89 129" stroke="#8fb9ff" stroke-width="1.5" fill="none" />
+<circle cx="157" cy="80" r="2.4" fill="#ffffff"/>
+</g>
+<text x="55" y="174" fill="#486182" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="500" text-anchor="start" letter-spacing="0">The model scans “aaa” against “xbaxax” with radius 2. Each letter has its own cursor.</text>
+<path d="M55 201 L1145 201" stroke="#c2d1ed" stroke-width="2" fill="none" />
+<text x="55" y="253" fill="#486182" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1.8">ROW</text>
+<text x="175" y="253" fill="#486182" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1.8">WINDOW</text>
+<text x="862" y="253" fill="#486182" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1.8">CURSOR</text>
+<text x="389" y="254" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="600" text-anchor="middle" letter-spacing="0">0</text>
+<text x="461" y="254" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="600" text-anchor="middle" letter-spacing="0">1</text>
+<text x="533" y="254" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="600" text-anchor="middle" letter-spacing="0">2</text>
+<text x="605" y="254" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="600" text-anchor="middle" letter-spacing="0">3</text>
+<text x="677" y="254" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="600" text-anchor="middle" letter-spacing="0">4</text>
+<text x="749" y="254" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="600" text-anchor="middle" letter-spacing="0">5</text>
+<text x="56" y="326" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="31" font-weight="700" text-anchor="start" letter-spacing="0">0</text>
+<text x="163" y="326" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="30" font-weight="500" text-anchor="start" letter-spacing="0">[0, 3)</text>
+<rect x="356" y="282" width="66" height="66" rx="7" fill="#e2ebff" stroke="#c2d1ed" stroke-width="2"/>
+<text x="389" y="328" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="39" font-weight="650" text-anchor="middle" letter-spacing="0">x</text>
+<rect x="428" y="282" width="66" height="66" rx="7" fill="#e2ebff" stroke="#c2d1ed" stroke-width="2"/>
+<text x="461" y="328" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="39" font-weight="650" text-anchor="middle" letter-spacing="0">b</text>
+<rect x="500" y="282" width="66" height="66" rx="7" fill="#1647b8" stroke="#1647b8" stroke-width="2"/>
+<text x="533" y="328" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="39" font-weight="650" text-anchor="middle" letter-spacing="0">a</text>
+<rect x="572" y="282" width="66" height="66" rx="7" fill="#ffffff" stroke="#dae2f1" stroke-width="2"/>
+<text x="605" y="328" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="39" font-weight="650" text-anchor="middle" letter-spacing="0">x</text>
+<rect x="644" y="282" width="66" height="66" rx="7" fill="#ffffff" stroke="#dae2f1" stroke-width="2"/>
+<text x="677" y="328" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="39" font-weight="650" text-anchor="middle" letter-spacing="0">a</text>
+<rect x="716" y="282" width="66" height="66" rx="7" fill="#ffffff" stroke="#dae2f1" stroke-width="2"/>
+<text x="749" y="328" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="39" font-weight="650" text-anchor="middle" letter-spacing="0">x</text>
+<path d="M356 358 v8 h210 v-8" stroke="#1647b8" stroke-width="2.5" fill="none" />
+<text x="863" y="328" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0">0 → 3</text>
+<text x="1010" y="327" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" letter-spacing="0">hit 2</text>
+<text x="56" y="447" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="31" font-weight="700" text-anchor="start" letter-spacing="0">1</text>
+<text x="163" y="447" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="30" font-weight="500" text-anchor="start" letter-spacing="0">[0, 4)</text>
+<rect x="356" y="403" width="66" height="66" rx="7" fill="#e7ebf3" stroke="#c2d1ed" stroke-width="2"/>
+<text x="389" y="449" fill="#8191aa" font-family="Cousine, Courier New, monospace" font-size="39" font-weight="650" text-anchor="middle" letter-spacing="0">x</text>
+<rect x="428" y="403" width="66" height="66" rx="7" fill="#e7ebf3" stroke="#c2d1ed" stroke-width="2"/>
+<text x="461" y="449" fill="#8191aa" font-family="Cousine, Courier New, monospace" font-size="39" font-weight="650" text-anchor="middle" letter-spacing="0">b</text>
+<rect x="500" y="403" width="66" height="66" rx="7" fill="#e7ebf3" stroke="#c2d1ed" stroke-width="2"/>
+<text x="533" y="449" fill="#8191aa" font-family="Cousine, Courier New, monospace" font-size="39" font-weight="650" text-anchor="middle" letter-spacing="0">a</text>
+<rect x="572" y="403" width="66" height="66" rx="7" fill="#b23c16" stroke="#b23c16" stroke-width="2"/>
+<text x="605" y="449" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="39" font-weight="650" text-anchor="middle" letter-spacing="0">x</text>
+<rect x="644" y="403" width="66" height="66" rx="7" fill="#ffffff" stroke="#dae2f1" stroke-width="2"/>
+<text x="677" y="449" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="39" font-weight="650" text-anchor="middle" letter-spacing="0">a</text>
+<rect x="716" y="403" width="66" height="66" rx="7" fill="#ffffff" stroke="#dae2f1" stroke-width="2"/>
+<text x="749" y="449" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="39" font-weight="650" text-anchor="middle" letter-spacing="0">x</text>
+<path d="M356 479 v8 h282 v-8" stroke="#1647b8" stroke-width="2.5" fill="none" />
+<text x="863" y="449" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0">3 → 4</text>
+<text x="1010" y="448" fill="#b23c16" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" letter-spacing="0">miss</text>
+<text x="56" y="568" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="31" font-weight="700" text-anchor="start" letter-spacing="0">2</text>
+<text x="163" y="568" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="30" font-weight="500" text-anchor="start" letter-spacing="0">[0, 5)</text>
+<rect x="356" y="524" width="66" height="66" rx="7" fill="#e7ebf3" stroke="#c2d1ed" stroke-width="2"/>
+<text x="389" y="570" fill="#8191aa" font-family="Cousine, Courier New, monospace" font-size="39" font-weight="650" text-anchor="middle" letter-spacing="0">x</text>
+<rect x="428" y="524" width="66" height="66" rx="7" fill="#e7ebf3" stroke="#c2d1ed" stroke-width="2"/>
+<text x="461" y="570" fill="#8191aa" font-family="Cousine, Courier New, monospace" font-size="39" font-weight="650" text-anchor="middle" letter-spacing="0">b</text>
+<rect x="500" y="524" width="66" height="66" rx="7" fill="#e7ebf3" stroke="#c2d1ed" stroke-width="2"/>
+<text x="533" y="570" fill="#8191aa" font-family="Cousine, Courier New, monospace" font-size="39" font-weight="650" text-anchor="middle" letter-spacing="0">a</text>
+<rect x="572" y="524" width="66" height="66" rx="7" fill="#e7ebf3" stroke="#c2d1ed" stroke-width="2"/>
+<text x="605" y="570" fill="#8191aa" font-family="Cousine, Courier New, monospace" font-size="39" font-weight="650" text-anchor="middle" letter-spacing="0">x</text>
+<rect x="644" y="524" width="66" height="66" rx="7" fill="#1647b8" stroke="#1647b8" stroke-width="2"/>
+<text x="677" y="570" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="39" font-weight="650" text-anchor="middle" letter-spacing="0">a</text>
+<rect x="716" y="524" width="66" height="66" rx="7" fill="#ffffff" stroke="#dae2f1" stroke-width="2"/>
+<text x="749" y="570" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="39" font-weight="650" text-anchor="middle" letter-spacing="0">x</text>
+<path d="M356 600 v8 h354 v-8" stroke="#1647b8" stroke-width="2.5" fill="none" />
+<text x="863" y="570" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0">4 → 5</text>
+<text x="1010" y="569" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" letter-spacing="0">hit 4</text>
+<rect x="55" y="655" width="1090" height="64" rx="8" fill="#e2ebff" stroke="none" stroke-width="1"/>
+<text x="600" y="697" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="600" text-anchor="middle" letter-spacing="0">A hit skips the chosen position. A miss skips the window just searched.</text>
+<rect x="0" y="755" width="1200" height="85" rx="0" fill="#102957" stroke="none" stroke-width="1"/>
+<text x="53" y="805" fill="#ff9b70" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1.8">JaroCursor.reference_exact_cursor</text>
+<text x="1147" y="806" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="end" letter-spacing="0">Both window edges must move forward or stay still.</text>
+</svg>

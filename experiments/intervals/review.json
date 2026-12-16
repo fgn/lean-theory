@@ -1,0 +1,63 @@
+{
+  "version": "theory-builder-evals/1",
+  "case": "intervals",
+  "clients": {
+    "use": {
+      "access": "independent",
+      "use": "as_published",
+      "exposure": "Fresh author and consumer with no shared history. The author recognized weighted interval scheduling. Common background knowledge was allowed."
+    },
+    "extension": {
+      "access": "independent",
+      "use": "extended",
+      "exposure": "Same user after saving the first attempt. The public documentation discusses one witness. Counting every optimal subset is a new request."
+    }
+  },
+  "findings": {
+    "original": {
+      "result": "supported",
+      "reason": "The client invokes the value API and checks schedules and deadline values against enumeration. The default objective includes the empty set.",
+      "artifacts": ["use/client.py", "use/grade.json"]
+    },
+    "distinction": {
+      "result": "supported",
+      "reason": "Touching intervals can both contribute. Merely keeping the final best value misses compatibility with a later start.",
+      "artifacts": ["author/public/README.md", "use/Feedback.md"]
+    },
+    "law": {
+      "result": "supported",
+      "reason": "A finish-ordered offer either contributes its value plus the old optimum at its start or is excluded. The argument and its domain restriction are explicit. Informal proof.",
+      "artifacts": ["author/public/README.md", "author/public/solution.py"]
+    },
+    "smaller": {
+      "result": "supported",
+      "reason": "The value frontier drops non-improvements. With a common finish horizon and unrestricted nonnegative rewards a deadline difference is exposed by a sufficiently valuable appended offer.",
+      "artifacts": ["author/public/README.md", "author/Notes.md"]
+    },
+    "cost": {
+      "result": "supported",
+      "reason": "The extended client revisits the arithmetic model. For n touching zero-value offers the stored prefix counts alone can occupy quadratic total bits.",
+      "artifacts": ["extension/client.py", "extension/Feedback.md"]
+    },
+    "question": {
+      "result": "supported",
+      "reason": "The author investigated the order restriction on extensions and distinguished an earlier insertion. The brief already asks about a witness. Counting was posed by the evaluator.",
+      "artifacts": ["author/Notes.md", "author/Problem.md"]
+    },
+    "extension": {
+      "result": "supported",
+      "reason": "The client supplies a collision for the old summary and records ties in separate deadline history while reusing the unchanged value engine. This is a new structure.",
+      "artifacts": ["extension/client.py", "extension/Feedback.md", "extension/grade.json"]
+    },
+    "evidence_boundary": {
+      "result": "open",
+      "reason": "Finite Python checks and an induction argument provide no formal refinement proof of this implementation. Study blinding was procedural.",
+      "artifacts": ["author/checks.py", "use/Feedback.md"]
+    },
+    "decision": {
+      "result": "supported",
+      "reason": "Retain the value frontier and its explicit order check. Only add the count history if the client needs all optimum multiplicities. Rebuild on earlier insertions.",
+      "artifacts": ["author/public/solution.py", "extension/Feedback.md"]
+    }
+  }
+}

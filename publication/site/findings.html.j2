@@ -1,0 +1,128 @@
+<article id="workers" class="finding" role="tabpanel" aria-labelledby="tab-workers">
+  <div class="explain">
+    <h3>Five reports, three codes</h3>
+    <p>A supervisor can publish if every worker has supplied a checked proof or cancelled cleanly, and at least one proof exists.</p>
+    <p>For that decision, <strong>running, crashed and refuted</strong> can share one code. All three block publication. If the supervisor must also say whether anyone is running, it needs a fourth code.</p>
+    <p class="limit">Lean proves both minima for a single report in any finite group of peers. Identifying a refutation as well requires all five statuses.</p>
+    <div class="source-row">{{ read("formal/TheoryLab/Publication.lean","Lean proof") }}{{ read("experiments/portfolio/README.md","Study notes") }}</div>
+  </div>
+  <div class="demo worker-demo">
+    <div class="demo-head"><span class="eyeline">Try the rule</span><a class="quiet" href="#doc/publication/probe.txt">30 Lean cases {{ icon("ne") }}</a></div>
+    <div class="input-pair">
+      <label>Worker
+        <span class="select"><select id="worker">
+        {% for k in facts.observers %}<option value="{{ k }}" {{ "selected" if k=="running" else "" }}>{{ k|capitalize }}</option>{% endfor %}
+        </select>{{ icon("down") }}</span>
+      </label>
+      <label>Peer
+        <span class="select"><select id="peer">
+        <option value="none">No peer</option>
+        {% for k in facts.observers %}<option value="{{ k }}" {{ "selected" if k=="proof" else "" }}>{{ k|capitalize }}</option>{% endfor %}
+        </select>{{ icon("down") }}</span>
+      </label>
+    </div>
+    <div id="worker-out" aria-live="polite">
+      <div class="worker-status">
+        <div><span>Can publish?</span><strong id="allow" class="negative">No</strong></div>
+        <div><span>Still waiting?</span><strong id="wait" class="positive">Yes</strong></div>
+      </div>
+      <div class="code-row"><span>Worker code for publication</span><code id="decision">blocked</code></div>
+      <div class="code-row"><span>Worker code for both questions</span><code id="view">waiting</code></div>
+    </div>
+    <button class="small-action" type="button" id="flip-worker">{{ icon("swap") }}<span>Crash the running worker</span></button>
+    <p class="demo-note" id="worker-note">Compare the publication decision and the waiting light.</p>
+  </div>
+  <details class="proof-box">
+    <summary><span>{{ icon('source') }}Why the old code cannot recover the waiting light</span>{{ icon('down') }}</summary>
+    <p>Assume equal codes always give the same waiting answer. A running worker and a crashed worker share a code. With no peers, only the first is running. The assumed equality reduces to <code>true = false</code>.</p>
+    <pre class="source lean"><code id="progress-proof">{{ proof }}</code></pre>
+    <div class="source-row">{{ copy("progress-proof","Copy proof") }}{{ read("evidence/axioms.txt","Axiom report") }}{{ read("publication/Probe.lean","Source of the 30 examples") }}</div>
+  </details>
+</article>
+
+<article id="retries" class="finding" role="tabpanel" aria-labelledby="tab-retries">
+  <div class="explain">
+    <h3>When a count stops working</h3>
+    <p>One proof is permanent. The remaining workers must acknowledge cancellation. The supervisor cannot reread the roster or consult a stream offset.</p>
+    <p>Exactly-once delivery lets it count down. With retries, <strong>which workers are missing</strong> matters. A message from Alice might be a duplicate in one history and the last reply in another.</p>
+    <p class="limit">These are numbers of possible memory states. A bit per worker is sufficient with retries. The bounds apply to deterministic, exact answers.</p>
+    <div class="source-row">{{ read("formal/TheoryLab/Updates.lean","Proof of both bounds") }}{{ read("evals/briefs/updates.md","Public task") }}</div>
+  </div>
+  <div class="demo">
+    <div class="demo-head"><label class="eyeline" for="workers-n">Outstanding workers</label><output class="mono" id="n-view" for="workers-n">10</output></div>
+    <input id="workers-n" type="range" min="1" max="12" value="10" step="1">
+    <div class="range-scale"><span>1</span><span>12</span></div>
+    <div class="state-comparison" aria-live="polite">
+      <div><span>Exactly once</span><strong id="linear">11</strong><small>n + 1 states</small><canvas id="count-map" width="520" height="160" aria-hidden="true"></canvas></div>
+      <div><span>Retries allowed</span><strong id="exponential">1,024</strong><small>2<sup>n</sup> states</small><canvas id="set-map" width="520" height="160" aria-hidden="true"></canvas></div>
+    </div>
+    <p class="demo-note">Each square stands for one possible memory state.</p>
+  </div>
+  <details class="proof-box">
+    <summary><span>{{ icon("swap") }}Replay two histories with the same count</span>{{ icon("down") }}</summary>
+    <p>Three workers remain beside a fixed proof. Alice replies first in history I. Ben replies first in history II. Both histories now receive the same two messages.</p>
+    <div class="retry-replay">
+      <div class="retry-grids" aria-live="polite">
+        {% for path in ["I","II"] %}
+        <div><span class="eyeline">History {{ path }}</span><div class="retry-names" id="retry-{{ loop.index }}"><span>Alice</span><span>Ben</span><span>Cora</span></div><strong id="retry-out-{{ loop.index }}">2 left</strong></div>
+        {% endfor %}
+      </div>
+      <button id="retry-next" class="small-action" type="button"><span>Send Alice to both</span>{{ icon('arrow') }}</button>
+      <p class="demo-note" id="retry-description" aria-live="polite">A count of two cannot distinguish these rosters.</p>
+    </div>
+    <p><strong>A different protocol gives a different budget.</strong> When all <i>n</i> workers start running and each sends at most one authenticated terminal report, exactly 2<i>n</i> states suffice and are necessary for positive <i>n</i>. For one mailbox with out-of-order evidence and arbitrary finite continuations, seven classes suffice and are necessary.</p>
+    <div class="source-row">{{ read("experiments/questions/online/README.md","The 2n result") }}{{ read("formal/TheoryLab/Delivery.lean","Seven mailbox states") }}{{ read("formal/TheoryLab/Commit.lean","Irreversible verdicts") }}</div>
+  </details>
+</article>
+
+<article id="schedules" class="finding" role="tabpanel" aria-labelledby="tab-schedules">
+  <div class="explain">
+    <h3>One best schedule or every tie?</h3>
+    <p>A venue has a single room. Two offers occupy the same hour. At first the client needs the highest revenue and one schedule. Then the venue asks how many schedules achieve that revenue.</p>
+    <p>Raise the second offer from zero to one. The optimum stays at one. Booking A still works. But now <strong>two distinct bookings</strong> are optimal. Storing only one choice loses that distinction.</p>
+    <p class="limit">The client passed 86 of 86 examples in each phase. Counting required extra state. The client reused the original value engine.</p>
+    <div class="source-row">{{ read("experiments/intervals/author/public/README.md","Public interface") }}{{ read("experiments/intervals/extension/Feedback.md","Client notes") }}</div>
+  </div>
+  <div class="demo schedule-demo">
+    <div class="demo-head"><span class="eyeline">One room</span><span class="dataset-note">10:00 – 11:00</span></div>
+    <div class="booking" id="booking-a"><span>Booking A</span><strong>1</strong></div>
+    <div class="booking" id="booking-b"><span>Booking B</span><strong id="b-value">0</strong></div>
+    <fieldset id="price-options"><legend>Set the value of B</legend><div class="choices">
+      {% for x in [0,1,2] %}<label><input type="radio" name="price" value="{{ x }}" {{ 'checked' if not x else '' }}><span>{{ x }}</span></label>{% endfor %}
+    </div></fieldset>
+    <div class="worker-status" aria-live="polite">
+      <div><span>Best value</span><strong id="booking-opt">1</strong></div>
+      <div><span>Optimal bookings</span><strong id="booking-count">1</strong></div>
+    </div>
+    <p class="demo-note" id="booking-note">Booking A is the unique optimum.</p>
+  </div>
+  <details class="proof-box">
+    <summary><span>{{ icon('file') }}How the counting change was tested</span>{{ icon('down') }}</summary>
+    <p>The inputs are half-open intervals. Touching endpoints are legal and every offer has its own identity. On a tie, the client can add counts from the branches that take and skip the last offer. Those branches are disjoint.</p>
+    <div class="source-row">{{ read("experiments/intervals/use/Feedback.md","First use") }}{{ read("evidence/intervals.json","Recorded checks") }}{{ read("experiments/intervals/review.json","Transfer review") }}</div>
+  </details>
+</article>
+
+<article id="method" class="finding" role="tabpanel" aria-labelledby="tab-method">
+  <div class="explain">
+    <h3>Correct answers can hide a bypass</h3>
+    <p>A direct solver passed all <strong>1,831 checks</strong> without using a proposed interface. An answer score alone cannot show whether a new theory transferred to a new user.</p>
+    <p>Four clients proved the original replacement result from their respective Lean interfaces. A fifth client tested the combined design. One user had to rediscover an existing lemma missing from the list of available theorems.</p>
+    <p class="limit">The waiting question came from the brief. Both the question skill and an ordinary brainstorming control raised the missing read operation. An equal-cost advantage for the multi-agent method remains unproven.</p>
+    <div class="source-row">{{ read("experiments/self/evaluation/Audit.md","Evaluation audit") }}{{ read("REPORT.md::proposed-matched-comparison","Next controlled trial") }}</div>
+  </div>
+  <div class="demo self-demo">
+    <div class="demo-head"><span class="eyeline">Who gets to choose?</span><span class="dataset-note">One-byte test</span></div>
+    <p>Keep a shortest numeral congruent to 1 modulo 3. Leading zeroes are legal. Can the next reviewer still choose entry 2?</p>
+    <div class="two-numbers"><div><span>Entry 1</span><code>1</code></div><div><span>Entry 2</span><code id="second-number">4</code></div></div>
+    <p id="incumbent" aria-live="polite">Both are shortest. Keeping only entry 1 hides a valid alternative.</p>
+    <button id="pad-choice" class="small-action" type="button">{{ icon('swap') }}<span>Add a leading zero</span></button>
+    <p class="demo-note">The study notebook now accepts repeated <code>--keep</code> options for tied alternatives.</p>
+  </div>
+  <details class="proof-box">
+    <summary><span>{{ icon('swap') }}When does a cheaper test belong first?</span>{{ icon('down') }}</summary>
+    <p>In a synthetic decision, every interface must pass a 60-second proof check and a 75-second transfer test. Running the proof first cost 330 seconds across three interfaces. One transfer test was skipped, so two different outcomes fit the same log.</p>
+    <p>Starting with transfer could have cost 285 or 345 seconds. Proof first minimizes the worst total cost. Transfer first minimizes the worst amount of avoidable work. The preferred order depends on the objective.</p>
+    <div class="source-row">{{ read("experiments/self/cost/Analysis.md","Cost model") }}{{ read("experiments/self/observations/Analysis.md","Choice model") }}{{ read("experiments/questions/brainstorm.md","Brainstorming control") }}</div>
+  </details>
+</article>

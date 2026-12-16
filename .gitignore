@@ -1,0 +1,12 @@
+.work/
+.lake/
+__pycache__/
+*.pyc
+runs/
+
+/.ruff_cache/
+/dist/
+/.audit/
+/.venv/
+/.env
+/experiments/*/*/check.??????/

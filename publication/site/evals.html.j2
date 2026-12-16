@@ -1,0 +1,62 @@
+<section class="section page" id="evals" aria-labelledby="h-evals">
+  {{ kicker("05","Evaluations") }}
+  <div class="section-top">
+    <h2 id="h-evals">Twelve reusable tasks</h2>
+    {{ get('theory-builder-evals.zip','Download the study','secondary') }}
+  </div>
+  <p class="intro">Each task pairs an ordinary use with a change in requirements. Give the public brief to the builder, freeze the interface, then give a fresh user the first task. Keep the change private until the first attempt is saved.</p>
+  <p class="caution"><strong>For the coordinator.</strong> The full archive includes answers, changes and prior trials. A participant who has seen them needs a new, unexposed case.</p>
+  <div class="eval-list" aria-label="Task briefs and evaluator controls">
+    <div class="task-head"><span>Task</span><span>First use</span><span>Change</span><span></span></div>
+    {% for t in tasks %}
+    <details class="task" id="task-{{ t.id }}">
+      <summary>
+        <span class="task-title"><span class="index">{{ "%02d"|format(loop.index) }}</span><span>{{ t.title }} <code>{{ t.id }}</code></span></span>
+        <span>{{ t.use.total }}</span><span>{{ t.ext.total }}</span>{{ icon("down") }}
+      </summary>
+      <div class="task-body">
+        <div>
+          <span class="eyeline">{{ t.family }} &nbsp; / &nbsp; Public prompt</span>
+          <h3>{{ t.brief }}</h3>
+          <div class="source-row">{{ read(t.path,"Read the task") }}<button class="text-link" type="button" data-save-source="{{ t.path }}">{{ icon("download") }}Save brief</button></div>
+          <p>From the study root, create a fresh assignment for this task.</p>
+          <div class="command"><code id="make-{{ t.id }}">python3 -m evals author {{ t.id }} --out runs/{{ t.id }}-01/author</code>{{ copy("make-"~t.id) }}</div>
+        </div>
+        <details class="answer-key">
+          <summary><span>Reveal evaluator notes</span>{{ icon("down") }}</summary>
+          <p><strong>Change.</strong> {{ t.change }}</p>
+          <p><strong>Review.</strong> {{ t.inspect }}</p>
+          <p>The faulty rule “{{ t.use.mutant }}” disagreed on {{ t.use.disagreements }} of {{ t.use.total }} first-use cases and {{ t.ext.disagreements }} of {{ t.ext.total }} changed cases.</p>
+          <details class="one-example"><summary><span>First failing input after the change</span>{{icon("down")}}</summary><pre>{{ t.ext.first_witness|tojson(indent=2) }}</pre></details>
+        </details>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+  <div class="eval-caption">
+    <p>Case counts use seed 817 with 32 additional samples. The reference checks matched <strong>1,831 of 1,831</strong> cases. The expanded run covers 16,395. These calibrate the tests and say nothing on their own about transfer.</p>
+    <div class="source-row">{{ read("evidence/calibration.json","Calibration") }}{{ read("evidence/calibration-extra.json","Expanded run") }}</div>
+  </div>
+  <div class="reproduce">
+    <div>
+      <h3>Replay the study</h3>
+      <p>Extract the study ZIP. From its root, use Python 3.12 on a POSIX host. The demo needs a new output directory. The included checks need no external product checkout.</p>
+      <div class="command"><code id="cmd-eval">python3 -m evals list
+python3 -m evals.demo --out runs/first
+make check</code>{{ copy("cmd-eval") }}</div>
+      <p>Expect 78/78 first, then 45/78 after the change. The deliberate failure exposes a missing distinction in the old interface.</p>
+      <div class="source-row">{{ read("evals/README.md","Evaluator guide") }}{{ read("README.md","Getting started") }}</div>
+    </div>
+    <div>
+      <h3>Check the Lean results</h3>
+      <p>With Lean 4.36.0, Lake and leanchecker available, the full command rebuilds the formal results, checks theorem types and audits dependencies.</p>
+      <div class="command"><code id="cmd-verify">make verify</code>{{ copy("cmd-verify") }}</div>
+      <ul class="audit-list">
+        {% for n,label,path in [(69,'Library claims','evidence/axioms.txt'),(214,'Portfolio declarations','evidence/portfolio-axioms.txt'),(26,'Online protocol checks','experiments/questions/online/results.txt'),(5,'Research reconstructions','evidence/research-axioms.txt'),(8,'Choice claims','evidence/checks/observation.log'),(6,'Cost claims','evidence/checks/cost.log')] %}
+        <li><a href="#doc/{{ path }}"><span>{{n}}</span>{{ label }}{{ icon('ne') }}</a></li>
+        {% endfor %}
+      </ul>
+      <p class="limit">The checks cover the included formal models, laboratory tasks and retained study artifacts.</p>
+    </div>
+  </div>
+</section>

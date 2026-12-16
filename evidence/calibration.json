@@ -1,0 +1,516 @@
+{
+  "version": "theory-builder-evals/1",
+  "seed": 817,
+  "samples": 32,
+  "total": 1831,
+  "passed": true,
+  "results": [
+    {
+      "case": "release",
+      "phase": "use",
+      "total": 78,
+      "reference_errors": [],
+      "mutant": "any proof wins",
+      "disagreements": 31,
+      "first_witness": {
+        "workers": [
+          "proof",
+          "running"
+        ]
+      }
+    },
+    {
+      "case": "release",
+      "phase": "extension",
+      "total": 78,
+      "reference_errors": [],
+      "mutant": "any proof wins",
+      "disagreements": 28,
+      "first_witness": {
+        "workers": [
+          "proof",
+          "running"
+        ]
+      }
+    },
+    {
+      "case": "updates",
+      "phase": "use",
+      "total": 53,
+      "reference_errors": [],
+      "mutant": "first acknowledgement suffices",
+      "disagreements": 46,
+      "first_witness": {
+        "n": 2,
+        "acks": [
+          0
+        ]
+      }
+    },
+    {
+      "case": "updates",
+      "phase": "extension",
+      "total": 167,
+      "reference_errors": [],
+      "mutant": "first acknowledgement suffices",
+      "disagreements": 160,
+      "first_witness": {
+        "n": 2,
+        "acks": [
+          0
+        ]
+      }
+    },
+    {
+      "case": "delivery",
+      "phase": "use",
+      "total": 40,
+      "reference_errors": [],
+      "mutant": "validation authorizes immediately / compare only current views",
+      "disagreements": 17,
+      "first_witness": {
+        "events": [
+          "validated"
+        ]
+      }
+    },
+    {
+      "case": "delivery",
+      "phase": "extension",
+      "total": 195,
+      "reference_errors": [],
+      "mutant": "validation authorizes immediately / compare only current views",
+      "disagreements": 21,
+      "first_witness": {
+        "events": [],
+        "other": [
+          "validated"
+        ]
+      }
+    },
+    {
+      "case": "arithmetic",
+      "phase": "use",
+      "total": 46,
+      "reference_errors": [],
+      "mutant": "substitute zero for a demanded error",
+      "disagreements": 16,
+      "first_witness": {
+        "a": -9223372036854775808,
+        "b": -1,
+        "op": "div",
+        "take": true,
+        "fallback": 41
+      }
+    },
+    {
+      "case": "arithmetic",
+      "phase": "extension",
+      "total": 107,
+      "reference_errors": [],
+      "mutant": "substitute zero for a demanded error",
+      "disagreements": 13,
+      "first_witness": {
+        "a": -9223372036854775808,
+        "b": -1,
+        "op": "div",
+        "take": true,
+        "fallback": 41,
+        "plan": "direct",
+        "rows": 7000,
+        "budget": 2
+      }
+    },
+    {
+      "case": "coverage",
+      "phase": "use",
+      "total": 43,
+      "reference_errors": [],
+      "mutant": "key on the first component",
+      "disagreements": 7,
+      "first_witness": {
+        "records": [
+          [
+            1,
+            2
+          ]
+        ],
+        "need": [
+          [
+            1,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "case": "coverage",
+      "phase": "extension",
+      "total": 42,
+      "reference_errors": [],
+      "mutant": "key on the first component",
+      "disagreements": 21,
+      "first_witness": {
+        "records": [
+          [
+            1,
+            2
+          ]
+        ],
+        "need": [
+          [
+            1,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "case": "preparation",
+      "phase": "use",
+      "total": 39,
+      "reference_errors": [],
+      "mutant": "ignore setup cost",
+      "disagreements": 27,
+      "first_witness": {
+        "ops": [
+          [
+            5,
+            3,
+            1,
+            2
+          ]
+        ],
+        "slots": 1
+      }
+    },
+    {
+      "case": "preparation",
+      "phase": "extension",
+      "total": 39,
+      "reference_errors": [],
+      "mutant": "ignore setup cost",
+      "disagreements": 19,
+      "first_witness": {
+        "ops": [
+          [
+            5,
+            3,
+            1,
+            2
+          ]
+        ],
+        "slots": 1,
+        "sizes": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "verdict",
+      "phase": "use",
+      "total": 47,
+      "reference_errors": [],
+      "mutant": "accept a printed success before checking completion",
+      "disagreements": 8,
+      "first_witness": {
+        "exit": -6,
+        "request": [
+          "A",
+          "B"
+        ],
+        "scope": [
+          "A",
+          "B"
+        ],
+        "report": "safe",
+        "checked": true,
+        "property": null
+      }
+    },
+    {
+      "case": "verdict",
+      "phase": "extension",
+      "total": 50,
+      "reference_errors": [],
+      "mutant": "accept a printed success before checking completion",
+      "disagreements": 16,
+      "first_witness": {
+        "exit": -6,
+        "request": [
+          "A",
+          "B"
+        ],
+        "scope": [
+          "A",
+          "B"
+        ],
+        "report": "safe",
+        "checked": true,
+        "property": null,
+        "requestedRun": 2,
+        "messageRun": 2,
+        "authorized": true
+      }
+    },
+    {
+      "case": "fairness",
+      "phase": "use",
+      "total": 40,
+      "reference_errors": [],
+      "mutant": "apply weak fairness in both modes",
+      "disagreements": 2,
+      "first_witness": {
+        "kind": "strong",
+        "loop": [
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            false
+          ]
+        ],
+        "stem": [
+          [
+            true,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "fairness",
+      "phase": "extension",
+      "total": 72,
+      "reference_errors": [],
+      "mutant": "apply weak fairness in both modes",
+      "disagreements": 2,
+      "first_witness": {
+        "kind": "strong",
+        "loop": [
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            false
+          ]
+        ],
+        "stem": [
+          [
+            true,
+            true
+          ]
+        ],
+        "accepted": true,
+        "violated": true,
+        "closed": true
+      }
+    },
+    {
+      "case": "quotient",
+      "phase": "use",
+      "total": 38,
+      "reference_errors": [],
+      "mutant": "discard equally labelled vertices",
+      "disagreements": 4,
+      "first_witness": {
+        "edges": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          []
+        ],
+        "bad": [
+          2
+        ],
+        "view": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "case": "quotient",
+      "phase": "extension",
+      "total": 38,
+      "reference_errors": [],
+      "mutant": "discard equally labelled vertices",
+      "disagreements": 19,
+      "first_witness": {
+        "edges": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          []
+        ],
+        "bad": [
+          2
+        ],
+        "view": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "case": "spill",
+      "phase": "use",
+      "total": 61,
+      "reference_errors": [],
+      "mutant": "lose prefix at handoff",
+      "disagreements": 21,
+      "first_witness": {
+        "edges": [
+          [
+            2,
+            1
+          ],
+          [
+            4
+          ],
+          [
+            3
+          ],
+          [],
+          []
+        ],
+        "bad": [
+          3,
+          4
+        ],
+        "handoff": 1
+      }
+    },
+    {
+      "case": "spill",
+      "phase": "extension",
+      "total": 61,
+      "reference_errors": [],
+      "mutant": "lose prefix at handoff",
+      "disagreements": 19,
+      "first_witness": {
+        "edges": [
+          [
+            2,
+            1
+          ],
+          [
+            4
+          ],
+          [
+            3
+          ],
+          [],
+          []
+        ],
+        "bad": [
+          3,
+          4
+        ],
+        "handoff": 1,
+        "buckets": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "case": "certificate",
+      "phase": "use",
+      "total": 209,
+      "reference_errors": [],
+      "mutant": "omit binding",
+      "disagreements": 8,
+      "first_witness": {
+        "edges": [
+          []
+        ],
+        "bad": [],
+        "initial": [
+          0
+        ],
+        "region": [
+          0
+        ],
+        "request": "M",
+        "binding": "N"
+      }
+    },
+    {
+      "case": "certificate",
+      "phase": "extension",
+      "total": 212,
+      "reference_errors": [],
+      "mutant": "omit binding",
+      "disagreements": 11,
+      "first_witness": {
+        "edges": [
+          []
+        ],
+        "bad": [],
+        "initial": [
+          0
+        ],
+        "region": [
+          0
+        ],
+        "request": "M",
+        "binding": "N"
+      }
+    },
+    {
+      "case": "intervals",
+      "phase": "use",
+      "total": 38,
+      "reference_errors": [],
+      "mutant": "earliest finish with a single witness",
+      "disagreements": 21,
+      "first_witness": {
+        "jobs": [
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            1,
+            3,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "case": "intervals",
+      "phase": "extension",
+      "total": 38,
+      "reference_errors": [],
+      "mutant": "earliest finish with a single witness",
+      "disagreements": 26,
+      "first_witness": {
+        "jobs": [
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

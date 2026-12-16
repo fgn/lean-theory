@@ -1,0 +1,7 @@
+n=1  states=2  valid edges=4  separated pairs=1
+n=2  states=4  valid edges=40  separated pairs=6
+n=3  states=6  valid edges=300  separated pairs=15
+n=4  states=8  valid edges=2000  separated pairs=28
+n=5  states=10  valid edges=12500  separated pairs=45
+n=6  states=12  valid edges=75000  separated pairs=66
+Fixed-prefix cancellation test: 3906 inputs

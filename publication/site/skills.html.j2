@@ -1,0 +1,53 @@
+<section class="section page" id="skills" aria-labelledby="h-skills">
+  {{ kicker("03","Skills") }}
+  <div class="section-top">
+    <h2 id="h-skills">Four skills for Codex</h2>
+    {{ get("theory-builder-skills.zip","Download all four","secondary") }}
+  </div>
+  <p class="intro">Use Theory Builder to run the study. Call a companion skill directly when you only need a sharper question, a different definition or a fresh test.</p>
+  <div class="skill-layout switcher" data-tabs="skill">
+    <div class="skill-list" role="tablist" aria-label="Select a skill" aria-orientation="vertical">
+      {% for s in skills %}
+      <button role="tab" id="choose-{{s.id}}" aria-selected="{{ 'true' if loop.first else 'false' }}" aria-controls="skill-{{s.id}}" type="button">
+        <span class="index">{{ "%02d"|format(loop.index) }}</span>
+        <span><strong>{{ s.name }}</strong><small>{{ s.role }}</small></span>{{ icon('arrow') }}
+      </button>
+      {% endfor %}
+    </div>
+    {% for s in skills %}
+    <article role="tabpanel" class="skill-detail" id="skill-{{s.id}}" aria-labelledby="choose-{{s.id}}">
+      <h3>{{ s.title }}</h3><p>{{ s.about }}</p>
+      <div class="prompt-box">
+        <div class="prompt-head"><span class="eyeline">Try in Codex</span>{{ copy("prompt-"~s.id,"Copy prompt") }}</div>
+        <pre><code id="prompt-{{s.id}}">{{ s.prompt }}</code></pre>
+      </div>
+      <div class="source-row skill-refs">
+        {{ read("skills/theory-"~s.id~"/SKILL.md","Read SKILL.md") }}
+        {% for name,id in s.refs %}<a href="#doc/skills/theory-{{s.id}}/references/{{id}}.md">{{ name }}</a>{% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <details class="proof-box instruction">
+    <summary><span>{{ icon("download") }}Install the skills or resume the pilot</span>{{ icon('down') }}</summary>
+    <div class="instructions">
+      <div>
+        <h3>Install all four</h3>
+        <p>Extract the skills ZIP. From the directory containing <code>install.py</code>, run the command below with Python 3.10 or later. Open a new Codex session.</p>
+        <div class="command"><code id="install-command">python3 install.py</code>{{ copy("install-command") }}</div>
+        <p>The installer copies the directories to <code>$CODEX_HOME/skills</code> or <code>~/.codex/skills</code>. It refuses to overwrite an existing skill.</p>
+        {{ read("skills/README.md","Installation guide") }}
+      </div>
+      <div>
+        <h3>Resume a checked study</h3>
+        <p>The evaluation archive includes the coordinator’s notebook. From its project root, extract the notebook into a new directory and check its status.</p>
+        <div class="command"><code id="continue-command">python3 -m zipfile -e experiments/portfolio/study.zip runs/example
+python3 skills/theory-builder/scripts/study.py status runs/example/study</code>{{ copy("continue-command") }}</div>
+        <p>Rebuild the sources before relying on compiled interfaces. Ask Codex for one additional generation.</p>
+        <div class="command"><code id="resume-command">$theory-builder resume=runs/example/study evolutions=1
+Which edits may a worker issue after an acknowledgement?</code>{{ copy("resume-command") }}</div>
+        {{ read("skills/theory-builder/references/records.md","Notebook and continuation") }}
+      </div>
+    </div>
+  </details>
+</section>

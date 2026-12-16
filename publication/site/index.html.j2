@@ -1,0 +1,206 @@
+{% macro icon(name, cls='') -%}
+<svg class="icon {{ cls }}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-{{ name }}"></use></svg>
+{%- endmacro %}
+{% macro read(path, text, cls="text-link") -%}
+<a href="#doc/{{ path }}" class="{{ cls }}">{{ text }}{{ icon('ne') }}</a>
+{%- endmacro %}
+{% macro copy(target, text="Copy") -%}
+<button class="copy quiet" data-copy="{{ target }}" type="button">{{ icon('copy') }}<span>{{ text }}</span></button>
+{%- endmacro %}
+{% macro get(file, text, cls="text-link") -%}
+<button class="{{ cls }}" data-download="{{ file }}" type="button">{{ icon("download") }}<span>{{ text }}</span></button>
+{%- endmacro %}
+{% macro mark() -%}
+<svg width="48" height="42" viewBox="0 0 52 46" fill="none" class="mark" aria-hidden="true">
+  <ellipse cx="26" cy="23" rx="26.2" ry="11.5" transform="rotate(-32 26 23)" stroke="currentColor" stroke-width="2.1"/>
+  <path d="M14 4.2 38 41.8" stroke="currentColor" stroke-width="1.7"/>
+  <circle cx="26" cy="23" r="7.5" fill="#ed5523"/><circle cx="4.25" cy="38" r="2.8" fill="currentColor"/><circle cx="47.7" cy="8" r="2.8" fill="currentColor"/>
+</svg>
+{%- endmacro %}
+{% macro kicker(number, word) -%}
+<div class="rubric"><span class="no">{{ number }}</span><span class="rule"></span>{{ word }}</div>
+{%- endmacro %}
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fcfbf6">
+<meta name="description" content="Four Codex skills, a narrated Lean walkthrough, a searchable research library and twelve reusable laboratory tasks. Available offline.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src 'self' data: blob:; font-src data:; connect-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<title>Theory Builder — Lean Theory</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 46'%3E%3Cellipse cx='26' cy='23' rx='26' ry='11' fill='none' transform='rotate(-32 26 23)' stroke='%23133da0' stroke-width='3'/%3E%3Ccircle cx='26' cy='23' r='8' fill='%23ed5523'/%3E%3C/svg%3E">
+<script>document.documentElement.className="js";</script>
+<style>
+{{ font_css }}
+{{ stylesheet }}
+</style>
+</head>
+<body id="top">
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-ne"><path d="M6 18 18 6M6.5 6H18v11.5"/></symbol>
+  <symbol id="i-arrow"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-back"><path d="M21 12H4M11 5l-7 7 7 7"/></symbol>
+  <symbol id="i-up"><path d="M12 21V4M5 11l7-7 7 7"/></symbol>
+  <symbol id="i-down"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-magnify"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-download"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="i-copy"><rect x="8" y="8" width="12.5" height="13" rx="2"/><path d="M5 16H3V5q0-2 2-2h10v2"/></symbol>
+  <symbol id="i-play"><path fill="currentColor" stroke-width="1.3" d="M6 4a1 1 0 0 1 1.5-.86l13 8a1 1 0 0 1 0 1.72l-13 8A1 1 0 0 1 6 20Z"/></symbol>
+  <symbol id="i-x"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  <symbol id="i-check"><path d="m4 12 6 6L20 6"/></symbol>
+  <symbol id="i-menu"><path d="M3 7h18M3 17h18"/></symbol>
+  <symbol id="i-file"><path d="M6 2h8l5 5v15H5V2zm8 0v6h5M8 12h8m-8 4h6"/></symbol>
+  <symbol id="i-page"><path d="M3 4h6q3 0 3 3 0-3 3-3h6v15h-6q-3 0-3 2 0-2-3-2H3zm9 3v14"/></symbol>
+  <symbol id="i-swap"><path d="M3 7h17l-4-4M21 17H4l4 4"/></symbol>
+  <symbol id="i-source"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
+  <symbol id="i-folder"><path d="M3 6V4h7l2 3h9v13H3zm0 4h18"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="page nav-bar">
+    <a class="brand" href="#top" aria-label="Lean Theory home">{{ mark() }}<span>Lean Theory</span></a>
+    <nav id="nav" class="nav-links" aria-label="Main sections">
+      <a href="#findings">Findings</a>
+      <a href="#film">Film</a>
+      <a href="#skills">Skills</a>
+      <a href="#research">Research</a>
+      <a href="#evals">Evals</a>
+    </nav>
+    <div class="nav-tools">
+      <a href="#library" class="library-open" title="Search the library" aria-keyshortcuts="Control+k Meta+k">{{ icon("magnify") }}<span>Library</span><kbd id="shortcut">⌘ K</kbd></a>
+      <button id="menu-button" class="mobile-menu quiet" type="button" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">{{ icon("menu") }}</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="page hero" aria-labelledby="main-title">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="orange-rule"></span> A research study in Lean 4</div>
+      <h1 id="main-title">Theory<br><em>Builder</em></h1>
+      <p class="lede">Four Codex skills for finding better mathematical definitions, testing them on real problems and checking the proofs in Lean.</p>
+      <div class="hero-actions">
+        <a class="primary" data-watch href="#film">{{ icon("play") }}<span>Watch the film</span><span class="runtime">{{ length }}</span></a>
+        {{ get("theory-builder-skills.zip","Download skills","hero-get") }}
+      </div>
+    </div>
+    <figure class="hero-art">
+      <img id="plate" width="1536" height="1024" fetchpriority="high" src="{{ hero }}" alt="An engraved blue swallow dives toward a frog at the water’s edge. An orange sun and a thin orbit connect them.">
+    </figure>
+  </section>
+  <nav aria-label="Study in numbers" class="page metrics">
+    {% for count,what,target in [(10,'Research profiles','#research'),(16,'Research methods','#methods'),(12,'Evaluation tasks','#evals')] %}
+    <a href="{{ target }}"><span class="big-stat">{{ count }}</span><span>{{ what }}</span>{{ icon('ne') }}</a>
+    {% endfor %}
+  </nav>
+  <noscript><p class="page noscript">The findings and the film transcript are below. Enable JavaScript for the interactive examples, embedded film, downloads and document reader.</p></noscript>
+  <section class="page section" id="findings" aria-labelledby="h-find">
+    {{ kicker("01","Findings") }}
+    <div class="section-top">
+      <h2 id="h-find">What must we remember?</h2>
+      {{ read("REPORT.md","Read the full report") }}
+    </div>
+    <p class="intro">A summary can answer today’s question perfectly and still lose the fact a user needs tomorrow. Change one requirement and look for the first pair of cases that the summary can no longer tell apart.</p>
+    <div class="switcher" data-tabs="findings">
+      <div class="tab-list" aria-label="Findings by experiment" role="tablist">
+        {% for k,s in topics %}
+        <button role="tab" id="tab-{{ k }}" aria-selected="{{ 'true' if loop.first else 'false' }}" aria-controls="{{ k }}" type="button">{{ s }}</button>
+        {% endfor %}
+      </div>
+      {% include "findings.html.j2" %}
+    </div>
+    <div class="paper-links">
+      <span class="eyeline">Evidence</span>
+      {{ read('evidence/README.md','Verification guide') }}
+      {{ read('experiments/portfolio/Verdict.md','Independent review') }}
+    </div>
+  </section>
+  <section id="film" class="film section" aria-labelledby="h-film">
+    <div class="page">
+      {{ kicker("02","Film") }}
+      <div class="section-top">
+        <h2 id="h-film">Theory Builder in Lean</h2>
+        <span class="film-meta">{{ length }} &nbsp; / &nbsp; English captions &nbsp; / &nbsp; 1080p</span>
+      </div>
+      <p class="intro">Follow a question from the first prompt to a four-line proof, a fresh user’s test and a change in the assumptions about message delivery.</p>
+      <div class="cinema">
+        <div class="watch-panel">
+          <div class="screen" id="screen">
+            <video id="movie" preload="none" playsinline controls poster="{{ cover }}" aria-label="Theory Builder in Lean. Eight chapters with English narration and captions." {% if not embedded %}src="theory-builder.mp4"{% endif %}></video>
+            <button type="button" id="play-cover" aria-label="Play Theory Builder in Lean">{{ icon("play") }}</button>
+          </div>
+          <div id="caption-band" hidden></div>
+        </div>
+        <nav class="chapters" aria-label="Film chapters">
+          {% for chapter in film %}
+          <button type="button" class="chapter" data-seek="{{ chapter.start }}" data-end="{{ chapter.end }}">
+            <time>{{ chapter.time }}</time><span>{{ chapter.name }}</span>{{ icon("play") }}
+          </button>
+          {% endfor %}
+        </nav>
+      </div>
+      <div class="film-links">
+        <button class="text-link" type="button" id="script-toggle" aria-controls="script-body" aria-expanded="false">{{ icon("page") }}<span>Read transcript</span>{{ icon("down") }}</button>
+        <button class="text-link" type="button" id="toggle-cc" aria-pressed="false" title="English captions"><span class="cc">CC</span><span id="cc-action">Show captions</span></button>
+        {{ get("theory-builder.mp4","Save film · " ~ video_mb ~ " MB") }}
+        {{ get("theory-builder.en.vtt","WebVTT") }}
+      </div>
+      <section id="script-body" aria-label="Timed transcript">
+        <div class="transcript-tools">
+          {{ get("theory-builder-transcript.md","Transcript · Markdown") }}
+          {{ get("theory-builder.en.srt","Subtitles · SRT") }}
+        </div>
+        {% for ch in film %}
+        <h3>{{ ch.name }}</h3>
+        {% for b in ch.beats %}
+        <div class="spoken"><button type="button" data-seek="{{ b.start }}" aria-label="Play at {{ b.time }}">{{ b.time }}</button><p>{{ b.text }}</p></div>
+        {% endfor %}
+        {% endfor %}
+      </section>
+      <p class="credit">Animated with Mojo-Manim. Original score and locally generated English narration. {{ read("publication/transcript.md","Film text","inline-link") }}</p>
+    </div>
+  </section>
+  {% include "skills.html.j2" %}
+  {% include "research.html.j2" %}
+  {% include "evals.html.j2" %}
+</main>
+<footer class="site-footer">
+  <div class="page">
+    <div class="footer-main">
+      <div><a class="brand" href="#top">{{ mark() }}<span>Lean Theory</span></a>
+      <p>A research notebook on questions, definitions and the proofs they make possible.</p></div>
+      <div><h3>Library</h3>
+        <a href="#doc/REPORT.md">Research report</a>
+        <a href="#doc/docs/research-brief.md">Original brief</a>
+        <a href="#files/formal/">Lean sources</a>
+        <a href="#library">Browse all files</a></div>
+      <div><h3>Reproduce</h3>
+        <a href="#doc/skills/README.md">Install the skills</a>
+        <a href="#doc/evidence/README.md">Verification</a>
+        <a href="#doc/publication/SHA256SUMS">Archive checksums</a></div>
+      <div><h3>Credits</h3>
+        <a href="#doc/publication/site/assets/illustration.md">Illustration &amp; prompt</a>
+        <a href="#doc/LICENSE">MIT License</a>
+        <a href="#files/publication/licenses/">Font licenses</a>
+        <a href="#doc/publication/Probe.lean">Interactive example</a>
+        <a href="#doc/publication/transcript.md">Film transcript</a></div>
+    </div>
+    <div class="colophon"><span>14 December 2026 &nbsp; · &nbsp; Lean 4.36.0</span><a href="#top">Back to top {{ icon("up") }}</a></div>
+  </div>
+</footer>
+{% include "reader.html.j2" %}
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script id="data" type="application/json">{{ data }}</script>
+<script id="documents" type="application/json">{{ readers }}</script>
+{% for file,contents in attachments.items() %}
+<script type="application/octet-stream" id="asset:{{ file }}">{{ contents }}</script>
+{% endfor %}
+<script>
+{{ javascript }}
+</script>
+{% if embedded %}
+<script type="application/octet-stream" id="asset:theory-builder.mp4">{{ video }}</script>
+{% endif %}
+</body>
+</html>

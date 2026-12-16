@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 1200 840" role="img" aria-labelledby="title description" stroke-linecap="round" stroke-linejoin="round"><title id="title">Which positions can ever match?</title><desc id="description">The diagonal band has a projection of six positions on the longer input. The first six columns have at least one reachable cell. The remaining two can never participate.</desc>
+<rect x="0" y="0" width="1200" height="840" rx="0" fill="#f8faff" stroke="none" stroke-width="1"/>
+<path d="M0 3 L1200 3" stroke="#1647b8" stroke-width="6" fill="none" />
+<path d="M0 3 L1200 3" stroke="#fa632e" stroke-width="6" fill="none" />
+<circle cx="62" cy="53" r="8" fill="#fa632e"/>
+<text x="83" y="60" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1.8">THEORY BUILDER    /    MOJO     ·     06    /    COST GEOMETRY</text>
+<text x="53" y="125" fill="#102957" font-family="Georgia, Bitstream Charter, Times New Roman, serif" font-size="53" font-weight="700" text-anchor="start" letter-spacing="-1.3">Which positions can ever match?</text>
+<g transform="translate(978 6) scale(.92)">
+<circle cx="119" cy="78" r="43" fill="#fa632e"/>
+<ellipse cx="110" cy="78" rx="113" ry="31" transform="rotate(-23 110 78)" stroke="#91acd9" fill="none" stroke-width="1.4"/>
+<circle cx="202" cy="23" r="4" fill="#1647b8"/>
+<circle cx="11" cy="125" r="5" fill="#fa632e"/>
+<path d="M9 85 Q46 99 84 80 Q57 66 44 14 Q69 42 100 48 Q119 54 130 72 Q156 65 166 81 L185 89 L164 89 Q142 106 108 95 Q110 123 61 147 Q79 127 79 100 Q52 102 25 127 L51 98 Z" stroke="#1647b8" stroke-width="1" fill="#1647b8" />
+<path d="M78 86 Q100 88 146 80 Q152 90 164 88 Q142 103 110 93 Q90 88 78 86Z" stroke="#102957" stroke-width="1" fill="#102957" />
+<path d="M112 92 Q125 95 141 87 Q144 94 156 92 Q140 103 112 92" stroke="#ffffff" stroke-width="1" fill="#ffffff" />
+<path d="M51 27 Q67 46 97 54" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M55 34 Q71 52 100 60" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M59 41 Q75 58 103 66" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M63 48 Q79 64 106 72" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M67 55 Q83 70 109 78" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M86 100 Q88 117 71 135" stroke="#8fb9ff" stroke-width="1.5" fill="none" />
+<path d="M91 100 Q93 117 77 133" stroke="#8fb9ff" stroke-width="1.5" fill="none" />
+<path d="M96 100 Q98 117 83 131" stroke="#8fb9ff" stroke-width="1.5" fill="none" />
+<path d="M101 100 Q103 117 89 129" stroke="#8fb9ff" stroke-width="1.5" fill="none" />
+<circle cx="157" cy="80" r="2.4" fill="#ffffff"/>
+</g>
+<text x="55" y="174" fill="#486182" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="500" text-anchor="start" letter-spacing="0">Each row is a position in “bar”. A legal partner in “cabrxxar” must be at most 3 places away.</text>
+<path d="M55 201 L1145 201" stroke="#c2d1ed" stroke-width="2" fill="none" />
+<text x="146" y="252" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="34" font-weight="700" text-anchor="middle" letter-spacing="0">c</text>
+<text x="72" y="321" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="34" font-weight="700" text-anchor="middle" letter-spacing="0">b</text>
+<rect x="112" y="277" width="69" height="69" rx="6" fill="#e2ebff" stroke="#abc1ef" stroke-width="1.5"/>
+<circle cx="146" cy="311" r="4" fill="#7f9bd9"/>
+<text x="72" y="397" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="34" font-weight="700" text-anchor="middle" letter-spacing="0">a</text>
+<rect x="112" y="353" width="69" height="69" rx="6" fill="#e2ebff" stroke="#abc1ef" stroke-width="1.5"/>
+<circle cx="146" cy="387" r="4" fill="#7f9bd9"/>
+<text x="72" y="473" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="34" font-weight="700" text-anchor="middle" letter-spacing="0">r</text>
+<rect x="112" y="429" width="69" height="69" rx="6" fill="#e2ebff" stroke="#abc1ef" stroke-width="1.5"/>
+<circle cx="146" cy="463" r="4" fill="#7f9bd9"/>
+<text x="222" y="252" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="34" font-weight="700" text-anchor="middle" letter-spacing="0">a</text>
+<rect x="188" y="277" width="69" height="69" rx="6" fill="#e2ebff" stroke="#abc1ef" stroke-width="1.5"/>
+<circle cx="222" cy="311" r="4" fill="#7f9bd9"/>
+<rect x="188" y="353" width="69" height="69" rx="6" fill="#1647b8" stroke="#abc1ef" stroke-width="1.5"/>
+<path d="M208 388 l11 11 l20 -23" stroke="#ffffff" stroke-width="5" fill="none" />
+<rect x="188" y="429" width="69" height="69" rx="6" fill="#e2ebff" stroke="#abc1ef" stroke-width="1.5"/>
+<circle cx="222" cy="463" r="4" fill="#7f9bd9"/>
+<text x="298" y="252" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="34" font-weight="700" text-anchor="middle" letter-spacing="0">b</text>
+<rect x="264" y="277" width="69" height="69" rx="6" fill="#1647b8" stroke="#abc1ef" stroke-width="1.5"/>
+<path d="M284 312 l11 11 l20 -23" stroke="#ffffff" stroke-width="5" fill="none" />
+<rect x="264" y="353" width="69" height="69" rx="6" fill="#e2ebff" stroke="#abc1ef" stroke-width="1.5"/>
+<circle cx="298" cy="387" r="4" fill="#7f9bd9"/>
+<rect x="264" y="429" width="69" height="69" rx="6" fill="#e2ebff" stroke="#abc1ef" stroke-width="1.5"/>
+<circle cx="298" cy="463" r="4" fill="#7f9bd9"/>
+<text x="374" y="252" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="34" font-weight="700" text-anchor="middle" letter-spacing="0">r</text>
+<rect x="340" y="277" width="69" height="69" rx="6" fill="#e2ebff" stroke="#abc1ef" stroke-width="1.5"/>
+<circle cx="374" cy="311" r="4" fill="#7f9bd9"/>
+<rect x="340" y="353" width="69" height="69" rx="6" fill="#e2ebff" stroke="#abc1ef" stroke-width="1.5"/>
+<circle cx="374" cy="387" r="4" fill="#7f9bd9"/>
+<rect x="340" y="429" width="69" height="69" rx="6" fill="#1647b8" stroke="#abc1ef" stroke-width="1.5"/>
+<path d="M360 464 l11 11 l20 -23" stroke="#ffffff" stroke-width="5" fill="none" />
+<text x="450" y="252" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="34" font-weight="700" text-anchor="middle" letter-spacing="0">x</text>
+<rect x="416" y="277" width="69" height="69" rx="6" fill="#ffffff" stroke="#c2d1ed" stroke-width="1.5"/>
+<rect x="416" y="353" width="69" height="69" rx="6" fill="#e2ebff" stroke="#abc1ef" stroke-width="1.5"/>
+<circle cx="450" cy="387" r="4" fill="#7f9bd9"/>
+<rect x="416" y="429" width="69" height="69" rx="6" fill="#e2ebff" stroke="#abc1ef" stroke-width="1.5"/>
+<circle cx="450" cy="463" r="4" fill="#7f9bd9"/>
+<text x="526" y="252" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="34" font-weight="700" text-anchor="middle" letter-spacing="0">x</text>
+<rect x="492" y="277" width="69" height="69" rx="6" fill="#ffffff" stroke="#c2d1ed" stroke-width="1.5"/>
+<rect x="492" y="353" width="69" height="69" rx="6" fill="#ffffff" stroke="#c2d1ed" stroke-width="1.5"/>
+<rect x="492" y="429" width="69" height="69" rx="6" fill="#e2ebff" stroke="#abc1ef" stroke-width="1.5"/>
+<circle cx="526" cy="463" r="4" fill="#7f9bd9"/>
+<text x="602" y="252" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="34" font-weight="700" text-anchor="middle" letter-spacing="0">a</text>
+<rect x="568" y="277" width="69" height="69" rx="6" fill="#fff0e5" stroke="#f7b493" stroke-width="1.5"/>
+<rect x="568" y="353" width="69" height="69" rx="6" fill="#fff0e5" stroke="#f7b493" stroke-width="1.5"/>
+<rect x="568" y="429" width="69" height="69" rx="6" fill="#fff0e5" stroke="#f7b493" stroke-width="1.5"/>
+<text x="678" y="252" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="34" font-weight="700" text-anchor="middle" letter-spacing="0">r</text>
+<rect x="644" y="277" width="69" height="69" rx="6" fill="#fff0e5" stroke="#f7b493" stroke-width="1.5"/>
+<rect x="644" y="353" width="69" height="69" rx="6" fill="#fff0e5" stroke="#f7b493" stroke-width="1.5"/>
+<rect x="644" y="429" width="69" height="69" rx="6" fill="#fff0e5" stroke="#f7b493" stroke-width="1.5"/>
+<path d="M112 517 v13 h449 v-13" stroke="#1647b8" stroke-width="3" fill="none" />
+<path d="M568 517 v13 h145 v-13" stroke="#fa632e" stroke-width="3" fill="none" />
+<text x="337" y="570" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="650" text-anchor="middle" letter-spacing="0">6 reachable positions</text>
+<text x="640" y="570" fill="#b23c16" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="650" text-anchor="middle" letter-spacing="0">Skip 2</text>
+<text x="764" y="257" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1.8">REACHABLE LENGTH</text>
+<text x="764" y="316" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="33" font-weight="700" text-anchor="start" letter-spacing="0">min(L, S + w)</text>
+<text x="764" y="373" fill="#1647b8" font-family="Cousine, Courier New, monospace" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0">L</text>
+<text x="809" y="373" fill="#102957" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" letter-spacing="0">Longer length</text>
+<text x="764" y="417" fill="#1647b8" font-family="Cousine, Courier New, monospace" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0">S</text>
+<text x="809" y="417" fill="#102957" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" letter-spacing="0">Shorter length</text>
+<text x="764" y="461" fill="#1647b8" font-family="Cousine, Courier New, monospace" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0">w</text>
+<text x="809" y="461" fill="#102957" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" letter-spacing="0">Original radius</text>
+<text x="764" y="537" fill="#1647b8" font-family="Cousine, Courier New, monospace" font-size="28" font-weight="700" text-anchor="start" letter-spacing="0">min(8, 3 + 3) = 6</text>
+<rect x="55" y="626" width="1090" height="89" rx="8" fill="#e2ebff" stroke="none" stroke-width="1"/>
+<text x="600" y="680" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="600" text-anchor="middle" letter-spacing="0">A position can be in reach even if its letter never matches.</text>
+<rect x="0" y="755" width="1200" height="85" rx="0" fill="#102957" stroke="none" stroke-width="1"/>
+<text x="53" y="805" fill="#ff9b70" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1.8">Jaro.Cost.projection</text>
+<text x="1147" y="806" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="end" letter-spacing="0">The window sets a limit before we compare any letters.</text>
+</svg>

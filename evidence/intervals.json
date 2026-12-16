@@ -1,0 +1,49 @@
+{
+  "case": "intervals",
+  "review_sha256": "c315b7c32108fc399571da58d49d6ecdb82bf7225f6b3d1fcd8572a3798a3a27",
+  "evidence": {
+    "use/client.py": "323cacc697daa3098911fc5eadc00f6e317792436be823835040d223feffbbbb",
+    "use/grade.json": "aeb689cc6df8755d5bf3886eae6c3961a8d5c0762ef9921ca70f66e382e10c1d",
+    "author/public/README.md": "ef65778be34a326035152d75b12db0458231e526acb1399d08bf45dfc5edb87d",
+    "use/Feedback.md": "225a97a9bd70b0a5adcda17225af31708fa6627e6aedabcf25c630ba8484010c",
+    "author/public/solution.py": "47f70a7c74f67b074d21cf36ba2dea18e1117cd0f673cda1eb714d74017fbe2d",
+    "author/Notes.md": "61bd49eec48ba73f3ff1889cc963916aca401effa78690de839758dc2a9fc8da",
+    "extension/client.py": "ac24c9be7793852c968b2622986ac6bd631ba17169b17d29e6f06c2334908758",
+    "extension/Feedback.md": "3ce36246bb7620bc619d30f4e2f4f9b9366d858b2dc066c0befe2bcbeaaaa496",
+    "author/Problem.md": "bffc4242a19a68c89adfe9404229624c59d295a9b49435a99b4a004383f601ea",
+    "extension/grade.json": "460fcc1c02344c19352543f1b236a2a2b156aac6648558328b88ae9aeb5bff93",
+    "author/checks.py": "c77c4b0d19f49c234bfdf2c65745d1652fe066522091aef557653b6cfdb378be"
+  },
+  "judgments": {
+    "original": "supported",
+    "distinction": "supported",
+    "law": "supported",
+    "smaller": "supported",
+    "cost": "supported",
+    "question": "supported",
+    "extension": "supported",
+    "evidence_boundary": "open",
+    "decision": "supported"
+  },
+  "phases": {
+    "use": {
+      "passed": 86,
+      "total": 86,
+      "interface": "as_published",
+      "access": "independent",
+      "exposure": "Fresh author and consumer with no shared history. The author recognized weighted interval scheduling. Common background knowledge was allowed.",
+      "receipt": "4055fb03efafc90aa521e4ff297315ff4d0dff69a6b92e198bea7d936d790646",
+      "submission": "085b2f20275325257e59fd06aafebd1f05caa20d58541395db9d91fbb33d3011"
+    },
+    "extension": {
+      "passed": 86,
+      "total": 86,
+      "interface": "extended",
+      "access": "independent",
+      "exposure": "Same user after saving the first attempt. The public documentation discusses one witness. Counting every optimal subset is a new request.",
+      "receipt": "58c0cbe813f9b6d737d8e3fc0cf28a892c50ae6f0e05cdd9ef1fe84f1618ab21",
+      "submission": "5e3b460d1a66da71996351e656337706909993ad495236cc2fe66ca682f63f6f"
+    }
+  },
+  "freeze": "62ba5f5377a557d0e1ed940eeed821351b23155feefa449a5279f0a3e754ea2b"
+}

@@ -1,0 +1,51 @@
+{
+  "requested_generations": 1,
+  "completed": 1,
+  "builders": 4,
+  "incumbent": null,
+  "incumbents": [
+    "g00/public/3",
+    "g00/public/fusion"
+  ],
+  "sealed": [],
+  "evidence": [
+    "contract.md",
+    "g00/reserved/use.md",
+    "g00/reserved/change.md",
+    "g00/reserved/final.md",
+    "g00/public/1",
+    "g00/public/2",
+    "g00/public/3",
+    "g00/public/4",
+    "g00/public/fusion",
+    "g00/evidence/0009-client",
+    "g00/evidence/0010-client",
+    "g00/evidence/0011-client",
+    "g00/evidence/0012-client",
+    "g00/evidence/0013-client",
+    "g00/evidence/0014-questions.md",
+    "g00/evidence/0015-baseline.md",
+    "g00/evidence/0016-law.lean",
+    "g00/evidence/0017-review.md",
+    "g00/evidence/0018-synthesis.md",
+    "g00/evidence/0019-failure.md",
+    "g00/decision.md"
+  ],
+  "decisions": [
+    {
+      "record": "g00/decision.md",
+      "sealed": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "fusion"
+      ],
+      "incumbent": null,
+      "incumbents": [
+        "g00/public/3",
+        "g00/public/fusion"
+      ]
+    }
+  ]
+}

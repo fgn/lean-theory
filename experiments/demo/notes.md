@@ -1,0 +1,1 @@
+Coordinator's exposed demonstration. An isolated proof distinguishes itself from both other classes. Pairing a cancellation or a blocker with a proof distinguishes those two. A running and crashed worker remain indistinguishable regardless of their peers. Any client requiring the difference will need more information.

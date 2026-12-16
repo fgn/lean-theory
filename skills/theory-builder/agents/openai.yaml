@@ -1,0 +1,3 @@
+interface:
+  display_name: "Theory Builder"
+  short_description: "Compare new theories by proof and independent use"

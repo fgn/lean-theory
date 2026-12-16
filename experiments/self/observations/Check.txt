@@ -1,0 +1,33 @@
+Equal status and incumbent packet. Archived minima {1,2} versus {1}.
+Both incumbents pass. Direct prior entry 2 rejected in the new generation.
+Reconstructed singleton notebook resumes with the same packet.
+Repeated --keep separates both histories. Both tied entries export correctly.
+Three runs. Every pair allows a shared choice. No choice fits all three.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+@Choices.common_action : ∀ {X C A : Type} (code : X → C) (ok : X → A → Prop),
+  Choices.Supports code ok ↔ ∀ (c : C), ∃ a, ∀ (x : X), code x = c → ok x a
+'Choices.common_action' depends on axioms: [Classical.choice]
+Checked axiom reports for 1 declarations.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+@Choices.menu_fixed : ∀ {X C A : Type} (code : X → C) (ok : X → A → Prop),
+  (∃ menu, ∀ (x : X) (a : A), menu (code x) a ↔ ok x a) ↔ ∀ (x y : X), code x = code y → ∀ (a : A), ok x a ↔ ok y a
+'Choices.menu_fixed' does not depend on any axioms
+Choices.partial_nontransitive : Choices.compatible (some false) none ∧
+  Choices.compatible none (some true) ∧ ¬Choices.compatible (some false) (some true)
+'Choices.partial_nontransitive' does not depend on any axioms
+Choices.pairwise : ∀ (i j : Choices.Entry), ∃ a, Choices.eligible i a ∧ Choices.eligible j a
+'Choices.pairwise' does not depend on any axioms
+Choices.no_constant_pick : ¬Choices.Supports (fun x => ()) Choices.eligible
+'Choices.no_constant_pick' does not depend on any axioms
+Choices.first_split : Choices.Supports Choices.isolateOne Choices.eligible
+'Choices.first_split' does not depend on any axioms
+Choices.second_split : Choices.Supports Choices.isolateTwo Choices.eligible
+'Choices.second_split' does not depend on any axioms
+@Choices.no_coarsest : ∀ {C : Type} (code : Choices.Entry → C),
+  Choices.Supports code Choices.eligible →
+    ¬∀ (other : Choices.Entry → Bool),
+        Choices.Supports other Choices.eligible → ∀ (i j : Choices.Entry), other i = other j → code i = code j
+'Choices.no_coarsest' does not depend on any axioms
+Checked axiom reports for 7 declarations.
+replaying Choices with --fresh
+Fresh kernel replay passed.

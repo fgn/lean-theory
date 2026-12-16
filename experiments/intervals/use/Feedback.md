@@ -1,0 +1,27 @@
+# Room-use trial
+
+## Before inspecting the interface
+
+For every finite list, choose any subset of input positions whose time spans are pairwise disjoint and maximize the sum of their values. Input order carries identity only. A job may start exactly when another finishes. Return just the maximum integer, allowing zero from the empty subset. For [0,1,1] and [1,2,2] I expect 3. Moving the first end to 2 invalidates the pair and reduces the optimum to 2. I will check by enumerating subsets of positions and testing all pairs on the raw rows. I will measure the cost of the general representation separately from this finite oracle and give a proof covering every list.
+
+Exposure at this point consists of the assignment, this task and input file, and the theory-frogs skill and stress sheet. I know standard scheduling algorithms. I have seen no author explanation, reference answers or later task.
+
+## Result and provenance
+
+**Solved.** Every answer is the public `solve(row["input"])` result. The public README and solution provide the representation, proof strategy, witness links and examples. I made no interface changes, used no private attributes, received no other assistance, introduced no new primitive and had no obstacle for the requested value. The full subset oracle and deliberately faulty algorithm are separate checks. They supply no answers. No bypass. The first operational constraint for incremental use is that even an offer of no benefit sets the minimum allowed next finish. For arbitrary order, the supplied batch API already performs the necessary sort.
+
+## Why the representation suffices
+
+Process by nondecreasing end, preserving the original index. Let F(t) denote the best total ending by deadline t. The empty history gives the constant 0. Store just (0,0) and the strict increases of F. A lookup takes the last point at or before the deadline. The latest processed finish is a separate scalar needed to enforce the update contract.
+
+With a new row (s,e,v), earlier deadlines are unaffected. For any deadline at least e, omission gives the old maximum. Inclusion forces every other selected row to end by s, since a positive-length later row would end after e. The best feasible inclusion therefore earns F(s)+v, attained by appending to an optimizer at s. Touching is admissible. Taking the larger value preserves the invariant by induction, including ties and equal finishes. At most the point at e needs replacement or insertion. At a fixed finish bound T, this function also distinguishes exactly the histories separable by common continuations sorted by finish from T onward. Equality is preserved by each update. A discrepancy at s can be read back by appending (s,max(s,T)+1,M) with M above both totals. This is a distinction of information, with no byte-optimality claim.
+
+Keeping only the current winner fails even when retaining its finish and identity. Histories [(0,1,1),(0,2,2)] and [(0,1,0),(0,2,2)] share the unique winning second row. Adding (1,2,2) yields 3 and 2, respectively. The winner-only rule returns 2 for both. In the first history removing any one of the three rows removes the discrepancy. Two rows always suffice for that rule to compare all possibilities. By contrast, adding (2,3,2) instead yields 4 for both. The lost distinction concerns availability at time 1. Nor can one append in arbitrary order using F alone. Single rows (0,2,1) and (1,2,1) give the same F, but inserting (0,1,1) gives 1 and 2.
+
+To recover an occurrence list from the state alone, F loses essential identity. The two orders of [(0,1,1),(0,1,0)] have the same F with disjoint optimal index lists [0] and [1]. An extra index and predecessor per improving slot suffice. In the first three-row example slot 2 initially names row 1 and links to zero. Appending row 2 changes the same slot to name row 2 with predecessor slot 1, giving [0,2]. Only the last slot can be overwritten and every predecessor is strictly earlier, so no incoming link can be invalidated. An equal-value duplicate can keep the old link. Replaying a returned list checks feasibility and value, while the independent oracle checks optimality.
+
+## Evidence and cost
+
+Ran `python3.12 -B client.py` in this directory with Python 3.12.3, exit 0. All 86 packet rows and all 6,175 ordered lists of length 0 through 3 with endpoints in 0 through 3 and values in 0 through 2 agreed with exhaustive subset enumeration. Checked deadline values around every end, replayed occurrence lists, tested the failing rule and checked rejection of a decreasing end after a zero-gain update. The two initial examples gave 3 and 2. Saved answers round-tripped exactly. These bounded tests cannot establish the universal result or resource bounds. The argument above supplies the general justification.
+
+For n rows and k strict rises, sorting costs O(n log(n+1)) time and O(n) space. A sorted stream takes O(k+1) words with amortized O(log(k+2)) per update, the same time per deadline lookup and constant time to read the scalar result. Witness links take O(k+1) extra words and replay of m entries takes O(m+1) time with a set for uniqueness. Counts assume unit-cost integers. The separate oracle takes O(2^n (n+1)^2) time and O(n+1) working words. The file harness also buffers the input and outputs. No missing operation for this task. A separate question is what observer beyond one chosen optimum would force keeping ties.

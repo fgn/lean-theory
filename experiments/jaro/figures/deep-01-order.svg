@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 1200 840" role="img" aria-labelledby="title description" stroke-linecap="round" stroke-linejoin="round"><title id="title">Two matches, two different scores</title><desc id="description">The first a can reach only index 1. Taking b at 0 gives the correct Jaro score of two thirds. Taking b at 2 preserves the match count but changes the score to five sixths.</desc>
+<rect x="0" y="0" width="1200" height="840" rx="0" fill="#f8faff" stroke="none" stroke-width="1"/>
+<path d="M0 3 L1200 3" stroke="#1647b8" stroke-width="6" fill="none" />
+<path d="M0 3 L200 3" stroke="#fa632e" stroke-width="6" fill="none" />
+<circle cx="62" cy="53" r="8" fill="#fa632e"/>
+<text x="83" y="60" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1.8">THEORY BUILDER    /    MOJO     ·     01    /    JARO   /   CHOICE</text>
+<text x="53" y="125" fill="#102957" font-family="Georgia, Bitstream Charter, Times New Roman, serif" font-size="53" font-weight="700" text-anchor="start" letter-spacing="-1.3">Two matches, two different scores</text>
+<g transform="translate(978 6) scale(.92)">
+<circle cx="119" cy="78" r="43" fill="#fa632e"/>
+<ellipse cx="110" cy="78" rx="113" ry="31" transform="rotate(-23 110 78)" stroke="#91acd9" fill="none" stroke-width="1.4"/>
+<circle cx="202" cy="23" r="4" fill="#1647b8"/>
+<circle cx="11" cy="125" r="5" fill="#fa632e"/>
+<path d="M9 85 Q46 99 84 80 Q57 66 44 14 Q69 42 100 48 Q119 54 130 72 Q156 65 166 81 L185 89 L164 89 Q142 106 108 95 Q110 123 61 147 Q79 127 79 100 Q52 102 25 127 L51 98 Z" stroke="#1647b8" stroke-width="1" fill="#1647b8" />
+<path d="M78 86 Q100 88 146 80 Q152 90 164 88 Q142 103 110 93 Q90 88 78 86Z" stroke="#102957" stroke-width="1" fill="#102957" />
+<path d="M112 92 Q125 95 141 87 Q144 94 156 92 Q140 103 112 92" stroke="#ffffff" stroke-width="1" fill="#ffffff" />
+<path d="M51 27 Q67 46 97 54" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M55 34 Q71 52 100 60" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M59 41 Q75 58 103 66" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M63 48 Q79 64 106 72" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M67 55 Q83 70 109 78" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M86 100 Q88 117 71 135" stroke="#8fb9ff" stroke-width="1.5" fill="none" />
+<path d="M91 100 Q93 117 77 133" stroke="#8fb9ff" stroke-width="1.5" fill="none" />
+<path d="M96 100 Q98 117 83 131" stroke="#8fb9ff" stroke-width="1.5" fill="none" />
+<path d="M101 100 Q103 117 89 129" stroke="#8fb9ff" stroke-width="1.5" fill="none" />
+<circle cx="157" cy="80" r="2.4" fill="#ffffff"/>
+</g>
+<text x="55" y="174" fill="#486182" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="500" text-anchor="start" letter-spacing="0">Match “ab” against “baba” with radius 1. The second letter has two legal partners.</text>
+<path d="M55 201 L1145 201" stroke="#c2d1ed" stroke-width="2" fill="none" />
+<text x="57" y="254" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1.8">FIRST AVAILABLE   /   JARO</text>
+<rect x="133" y="293" width="70" height="70" rx="7" fill="#1647b8" stroke="#1647b8" stroke-width="2"/>
+<text x="168" y="341.64" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="47.12" font-weight="700" text-anchor="middle" letter-spacing="0">a</text>
+<rect x="209" y="293" width="70" height="70" rx="7" fill="#1647b8" stroke="#1647b8" stroke-width="2"/>
+<text x="244" y="341.64" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="47.12" font-weight="700" text-anchor="middle" letter-spacing="0">b</text>
+<rect x="57" y="456" width="70" height="70" rx="7" fill="#1647b8" stroke="#1647b8" stroke-width="2"/>
+<text x="92" y="504.64" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="47.12" font-weight="700" text-anchor="middle" letter-spacing="0">b</text>
+<rect x="133" y="456" width="70" height="70" rx="7" fill="#1647b8" stroke="#1647b8" stroke-width="2"/>
+<text x="168" y="504.64" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="47.12" font-weight="700" text-anchor="middle" letter-spacing="0">a</text>
+<rect x="209" y="456" width="70" height="70" rx="7" fill="#ffffff" stroke="#c2d1ed" stroke-width="2"/>
+<text x="244" y="504.64" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="47.12" font-weight="700" text-anchor="middle" letter-spacing="0">b</text>
+<rect x="285" y="456" width="70" height="70" rx="7" fill="#ffffff" stroke="#c2d1ed" stroke-width="2"/>
+<text x="320" y="504.64" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="47.12" font-weight="700" text-anchor="middle" letter-spacing="0">a</text>
+<path d="M168 366 C168 404 168 413 168 451" stroke="#1647b8" stroke-width="3" fill="none" />
+<circle cx="168" cy="366" r="4.5" fill="#1647b8"/>
+<circle cx="168" cy="451" r="4.5" fill="#1647b8"/>
+<path d="M244 366 C244 404 92 413 92 451" stroke="#fa632e" stroke-width="3" fill="none" />
+<circle cx="244" cy="366" r="4.5" fill="#fa632e"/>
+<circle cx="92" cy="451" r="4.5" fill="#fa632e"/>
+<text x="403" y="365" fill="#486182" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="600" text-anchor="start" letter-spacing="0">A order</text>
+<text x="403" y="408" fill="#1647b8" font-family="Cousine, Courier New, monospace" font-size="34" font-weight="700" text-anchor="start" letter-spacing="0">a b</text>
+<text x="403" y="468" fill="#486182" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="600" text-anchor="start" letter-spacing="0">B order</text>
+<text x="403" y="511" fill="#1647b8" font-family="Cousine, Courier New, monospace" font-size="34" font-weight="700" text-anchor="start" letter-spacing="0">b a</text>
+<text x="57" y="589" fill="#102957" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="550" text-anchor="start" letter-spacing="0">2 mismatches  →  1 transposition</text>
+<rect x="57" y="620" width="527" height="86" rx="8" fill="#e2ebff" stroke="none" stroke-width="1"/>
+<text x="80" y="674" fill="#1647b8" font-family="Cousine, Courier New, monospace" font-size="33" font-weight="700" text-anchor="start" letter-spacing="0">Jaro  =  2 / 3</text>
+<text x="613" y="254" fill="#b23c16" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1.8">LAST AVAILABLE   /   WRONG</text>
+<rect x="689" y="293" width="70" height="70" rx="7" fill="#b23c16" stroke="#b23c16" stroke-width="2"/>
+<text x="724" y="341.64" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="47.12" font-weight="700" text-anchor="middle" letter-spacing="0">a</text>
+<rect x="765" y="293" width="70" height="70" rx="7" fill="#b23c16" stroke="#b23c16" stroke-width="2"/>
+<text x="800" y="341.64" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="47.12" font-weight="700" text-anchor="middle" letter-spacing="0">b</text>
+<rect x="613" y="456" width="70" height="70" rx="7" fill="#ffffff" stroke="#c2d1ed" stroke-width="2"/>
+<text x="648" y="504.64" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="47.12" font-weight="700" text-anchor="middle" letter-spacing="0">b</text>
+<rect x="689" y="456" width="70" height="70" rx="7" fill="#b23c16" stroke="#b23c16" stroke-width="2"/>
+<text x="724" y="504.64" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="47.12" font-weight="700" text-anchor="middle" letter-spacing="0">a</text>
+<rect x="765" y="456" width="70" height="70" rx="7" fill="#b23c16" stroke="#b23c16" stroke-width="2"/>
+<text x="800" y="504.64" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="47.12" font-weight="700" text-anchor="middle" letter-spacing="0">b</text>
+<rect x="841" y="456" width="70" height="70" rx="7" fill="#ffffff" stroke="#c2d1ed" stroke-width="2"/>
+<text x="876" y="504.64" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="47.12" font-weight="700" text-anchor="middle" letter-spacing="0">a</text>
+<path d="M724 366 C724 404 724 413 724 451" stroke="#b23c16" stroke-width="3" fill="none" />
+<circle cx="724" cy="366" r="4.5" fill="#b23c16"/>
+<circle cx="724" cy="451" r="4.5" fill="#b23c16"/>
+<path d="M800 366 C800 404 800 413 800 451" stroke="#fa632e" stroke-width="3" fill="none" />
+<circle cx="800" cy="366" r="4.5" fill="#fa632e"/>
+<circle cx="800" cy="451" r="4.5" fill="#fa632e"/>
+<text x="959" y="365" fill="#486182" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="600" text-anchor="start" letter-spacing="0">A order</text>
+<text x="959" y="408" fill="#b23c16" font-family="Cousine, Courier New, monospace" font-size="34" font-weight="700" text-anchor="start" letter-spacing="0">a b</text>
+<text x="959" y="468" fill="#486182" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="600" text-anchor="start" letter-spacing="0">B order</text>
+<text x="959" y="511" fill="#b23c16" font-family="Cousine, Courier New, monospace" font-size="34" font-weight="700" text-anchor="start" letter-spacing="0">a b</text>
+<text x="613" y="589" fill="#102957" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="550" text-anchor="start" letter-spacing="0">0 mismatches  →  0 transpositions</text>
+<rect x="613" y="620" width="527" height="86" rx="8" fill="#fff0e5" stroke="none" stroke-width="1"/>
+<text x="636" y="674" fill="#b23c16" font-family="Cousine, Courier New, monospace" font-size="33" font-weight="700" text-anchor="start" letter-spacing="0">Jaro  =  5 / 6</text>
+<path d="M598 237 L598 707" stroke="#c2d1ed" stroke-width="2" fill="none" />
+<rect x="0" y="755" width="1200" height="85" rx="0" fill="#102957" stroke="none" stroke-width="1"/>
+<text x="53" y="805" fill="#ff9b70" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1.8">JaroRaw.decisions</text>
+<text x="1147" y="806" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="end" letter-spacing="0">Preserve the chosen positions. A match count alone loses order.</text>
+</svg>

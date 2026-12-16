@@ -1,0 +1,20 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Decision.prospectiveThreshold : ∀ (paid remaining uses saving : Nat),
+  0 < saving → (Decision.worthSwitching paid remaining uses saving ↔ remaining / saving + 1 ≤ uses)
+'Decision.prospectiveThreshold' depends on axioms: [propext]
+Decision.aggregateInsufficient : ¬∃ choose,
+    ∀ (paid remaining uses saving : Nat),
+      choose (paid + remaining) uses saving ↔ Decision.worthSwitching paid remaining uses saving
+'Decision.aggregateInsufficient' does not depend on any axioms
+Decision.sameDecision : ∀ (a b : Bool), Decision.runBoth a b = Decision.runBoth b a
+'Decision.sameDecision' does not depend on any axioms
+Decision.cheaperOrder : ∀ (a b pa fa pb fb : Nat),
+  pa + fa = pb + fb → (Decision.spend a b pa fa ≤ Decision.spend b a pb fb ↔ fb * a ≤ fa * b)
+'Decision.cheaperOrder' depends on axioms: [propext]
+Decision.reversal : Decision.spend 75 60 1 1 < 240 ∧ 240 < Decision.spend 60 75 2 0
+'Decision.reversal' does not depend on any axioms
+Decision.logInsufficient : ¬∃ chooseA,
+    ∀ (rows : Decision.Workload), chooseA (Decision.logA rows) ↔ Decision.costA rows ≤ Decision.costB rows
+'Decision.logInsufficient' does not depend on any axioms
+Checked axiom reports for 6 declarations.
+replaying Decision with --fresh

@@ -1,0 +1,26 @@
+godel-process.md
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+WitnessOrder.noLoop : ¬∃ r η, r = η + 1 ∧ η = r
+'WitnessOrder.noLoop' does not depend on any axioms
+@WitnessOrder.compose : ∀ {U X V Y : Type} (A : U → X → Prop) (B : V → Y → Prop) (g : U) (p : U → V) (q : U → Y → X),
+  (∀ (x : X), A g x) → (∀ (f : U) (y : Y), A f (q f y) → B (p f) y) → ∀ (y : Y), B (p g) y
+'WitnessOrder.compose' does not depend on any axioms
+Checked axiom reports for 2 declarations.
+
+hairer-process.md
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+@orderIndependent : ∀ {State Event : Type} (step : State → Event → State),
+  (∀ (s : State) (xs ys : List Event), xs.Perm ys → List.foldl step s xs = List.foldl step s ys) ↔
+    ∀ (s : State) (a b : Event), step (step s a) b = step (step s b) a
+'orderIndependent' depends on axioms: [propext]
+Checked axiom reports for 1 declarations.
+
+logic-analysis.md
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+@BudgetObservation.criterion : ∀ {α : Type} (s t : Nat × α),
+  BudgetObservation.preserves s t ↔ t.fst ≤ s.fst ∧ t.snd = s.snd
+'BudgetObservation.criterion' does not depend on any axioms
+@BudgetObservation.recover : ∀ {α : Type} (s t : Nat × α),
+  (∀ (b : Nat), BudgetObservation.run s b = BudgetObservation.run t b) → s = t
+'BudgetObservation.recover' does not depend on any axioms
+Checked axiom reports for 2 declarations.

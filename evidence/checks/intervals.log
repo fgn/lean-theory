@@ -1,0 +1,6 @@
+Packet: 86 matched oracle, deadlines and witnesses checked.
+Small ordered lists checked: 6175. Counterexamples and boundary checks passed.
+use reproduced 86/86 with matching bytes
+Packet: 86 matched oracle, including deadline checks.
+Small ordered lists checked: 111151. Counterexamples and boundary checks passed.
+extension reproduced 86/86 with matching bytes

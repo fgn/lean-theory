@@ -1,0 +1,8 @@
+3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]
+continuations: 343 histories, 19 profiles, 1372 probes
+all 111151 ordered inputs and 250 seeded cases passed
+functional tests took 1.961s
+touching profile 0.01837s peak 2880852B
+touching schedule 0.03278s peak 15775956B
+same end profile 0.01338s peak 800240B
+same end schedule 0.01879s peak 4925626B

@@ -1,0 +1,14 @@
+release 78 78
+updates 53 167
+delivery 40 195
+arithmetic 46 107
+coverage 43 42
+preparation 39 39
+verdict 47 50
+fairness 40 72
+quotient 38 38
+spill 61 61
+certificate 209 212
+intervals 38 38
+1831 answers agreed, use then extension
+4096 mailbox subset pairs agreed, 7 retained states

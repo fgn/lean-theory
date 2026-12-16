@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 1200 840" role="img" aria-labelledby="title description" stroke-linecap="round" stroke-linejoin="round"><title id="title">Faster searches in Mojo</title><desc id="description">Ranking 56 file paths ran 4.33 times faster for longest common substring similarity and 3.73 times faster for Ratcliff. All seven affected ASCII benchmark groups improved.</desc>
+<rect x="0" y="0" width="1200" height="840" rx="0" fill="#f8faff" stroke="none" stroke-width="1"/>
+<path d="M0 3 L1200 3" stroke="#1647b8" stroke-width="6" fill="none" />
+<path d="M0 3 L1200 3" stroke="#fa632e" stroke-width="6" fill="none" />
+<circle cx="62" cy="53" r="8" fill="#fa632e"/>
+<text x="83" y="60" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1.8">THEORY BUILDER    /    MOJO     ·     05    /    THE RESULTS</text>
+<text x="53" y="125" fill="#102957" font-family="Georgia, Bitstream Charter, Times New Roman, serif" font-size="53" font-weight="700" text-anchor="start" letter-spacing="-1.3">Faster searches in Mojo</text>
+<g transform="translate(978 6) scale(.92)">
+<circle cx="119" cy="78" r="43" fill="#fa632e"/>
+<ellipse cx="110" cy="78" rx="113" ry="31" transform="rotate(-23 110 78)" stroke="#91acd9" fill="none" stroke-width="1.4"/>
+<circle cx="202" cy="23" r="4" fill="#1647b8"/>
+<circle cx="11" cy="125" r="5" fill="#fa632e"/>
+<path d="M9 85 Q46 99 84 80 Q57 66 44 14 Q69 42 100 48 Q119 54 130 72 Q156 65 166 81 L185 89 L164 89 Q142 106 108 95 Q110 123 61 147 Q79 127 79 100 Q52 102 25 127 L51 98 Z" stroke="#1647b8" stroke-width="1" fill="#1647b8" />
+<path d="M78 86 Q100 88 146 80 Q152 90 164 88 Q142 103 110 93 Q90 88 78 86Z" stroke="#102957" stroke-width="1" fill="#102957" />
+<path d="M112 92 Q125 95 141 87 Q144 94 156 92 Q140 103 112 92" stroke="#ffffff" stroke-width="1" fill="#ffffff" />
+<path d="M51 27 Q67 46 97 54" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M55 34 Q71 52 100 60" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M59 41 Q75 58 103 66" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M63 48 Q79 64 106 72" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M67 55 Q83 70 109 78" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M86 100 Q88 117 71 135" stroke="#8fb9ff" stroke-width="1.5" fill="none" />
+<path d="M91 100 Q93 117 77 133" stroke="#8fb9ff" stroke-width="1.5" fill="none" />
+<path d="M96 100 Q98 117 83 131" stroke="#8fb9ff" stroke-width="1.5" fill="none" />
+<path d="M101 100 Q103 117 89 129" stroke="#8fb9ff" stroke-width="1.5" fill="none" />
+<circle cx="157" cy="80" r="2.4" fill="#ffffff"/>
+</g>
+<text x="55" y="174" fill="#486182" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="500" text-anchor="start" letter-spacing="0">Median time on one Intel Core i9-14900HX performance core, logical CPU 10.</text>
+<path d="M55 201 L1145 201" stroke="#c2d1ed" stroke-width="2" fill="none" />
+<text x="55" y="242" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1.8">3,080 PATH PAIRS  /  7 RUNS</text>
+<text x="586" y="242" fill="#486182" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="end" letter-spacing="1.8">ORIGINAL</text>
+<text x="796" y="242" fill="#486182" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="end" letter-spacing="1.8">OPTIMIZED</text>
+<text x="1143" y="242" fill="#486182" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="end" letter-spacing="1.8">SPEEDUP</text>
+<text x="55" y="293" fill="#102957" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start" letter-spacing="0">LCSStr</text>
+<text x="586" y="293" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="500" text-anchor="end" letter-spacing="0">4.231 ms</text>
+<text x="796" y="293" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="700" text-anchor="end" letter-spacing="0">0.977 ms</text>
+<rect x="840" y="275" width="176" height="14" rx="3" fill="#dde6f9" stroke="none" stroke-width="1"/>
+<rect x="840" y="275" width="108.92121210105829" height="14" rx="3" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="1143" y="293" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="end" letter-spacing="0">4.33×</text>
+<text x="55" y="341" fill="#102957" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start" letter-spacing="0">Ratcliff–Obershelp</text>
+<text x="586" y="341" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="500" text-anchor="end" letter-spacing="0">9.409 ms</text>
+<text x="796" y="341" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="700" text-anchor="end" letter-spacing="0">2.526 ms</text>
+<rect x="840" y="323" width="176" height="14" rx="3" fill="#dde6f9" stroke="none" stroke-width="1"/>
+<rect x="840" y="323" width="93.64814861517632" height="14" rx="3" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="1143" y="341" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="end" letter-spacing="0">3.72×</text>
+<path d="M55 363 L1145 363" stroke="#c2d1ed" stroke-width="2" fill="none" />
+<text x="55" y="402" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1.8">ASCII  /  5 RUNS</text>
+<text x="586" y="402" fill="#486182" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="end" letter-spacing="1.8">ORIGINAL</text>
+<text x="796" y="402" fill="#486182" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="end" letter-spacing="1.8">OPTIMIZED</text>
+<text x="1143" y="402" fill="#486182" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="end" letter-spacing="1.8">SPEEDUP</text>
+<text x="357" y="402" fill="#486182" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end" letter-spacing="1.8">LENGTH</text>
+<text x="55" y="450" fill="#102957" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start" letter-spacing="0">LCSStr</text>
+<text x="357" y="450" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="23" font-weight="500" text-anchor="end" letter-spacing="0">8</text>
+<text x="586" y="450" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="500" text-anchor="end" letter-spacing="0">121.3 ns</text>
+<text x="796" y="450" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="700" text-anchor="end" letter-spacing="0">74.4 ns</text>
+<rect x="840" y="432" width="176" height="14" rx="3" fill="#dde6f9" stroke="none" stroke-width="1"/>
+<rect x="840" y="432" width="41.02577737477283" height="14" rx="3" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="1143" y="450" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="end" letter-spacing="0">1.63×</text>
+<text x="55" y="495" fill="#102957" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start" letter-spacing="0">LCSStr</text>
+<text x="357" y="495" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="23" font-weight="500" text-anchor="end" letter-spacing="0">32</text>
+<text x="586" y="495" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="500" text-anchor="end" letter-spacing="0">947.6 ns</text>
+<text x="796" y="495" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="700" text-anchor="end" letter-spacing="0">203.4 ns</text>
+<rect x="840" y="477" width="176" height="14" rx="3" fill="#dde6f9" stroke="none" stroke-width="1"/>
+<rect x="840" y="477" width="117.13473549512624" height="14" rx="3" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="1143" y="495" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="end" letter-spacing="0">4.66×</text>
+<text x="55" y="540" fill="#102957" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start" letter-spacing="0">LCSStr</text>
+<text x="357" y="540" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="23" font-weight="500" text-anchor="end" letter-spacing="0">128</text>
+<text x="586" y="540" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="500" text-anchor="end" letter-spacing="0">15.514 µs</text>
+<text x="796" y="540" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="700" text-anchor="end" letter-spacing="0">3.457 µs</text>
+<rect x="840" y="522" width="176" height="14" rx="3" fill="#dde6f9" stroke="none" stroke-width="1"/>
+<rect x="840" y="522" width="112.84317813870678" height="14" rx="3" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="1143" y="540" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="end" letter-spacing="0">4.49×</text>
+<text x="55" y="585" fill="#102957" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start" letter-spacing="0">LCSStr</text>
+<text x="357" y="585" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="23" font-weight="500" text-anchor="end" letter-spacing="0">512</text>
+<text x="586" y="585" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="500" text-anchor="end" letter-spacing="0">351.776 µs</text>
+<text x="796" y="585" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="700" text-anchor="end" letter-spacing="0">50.245 µs</text>
+<rect x="840" y="567" width="176" height="14" rx="3" fill="#dde6f9" stroke="none" stroke-width="1"/>
+<rect x="840" y="567" width="176" height="14" rx="3" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="1143" y="585" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="end" letter-spacing="0">7.00×</text>
+<text x="55" y="630" fill="#102957" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start" letter-spacing="0">Ratcliff–Obershelp</text>
+<text x="357" y="630" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="23" font-weight="500" text-anchor="end" letter-spacing="0">8</text>
+<text x="586" y="630" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="500" text-anchor="end" letter-spacing="0">123.4 ns</text>
+<text x="796" y="630" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="700" text-anchor="end" letter-spacing="0">77.3 ns</text>
+<rect x="840" y="612" width="176" height="14" rx="3" fill="#dde6f9" stroke="none" stroke-width="1"/>
+<rect x="840" y="612" width="40.13967728099625" height="14" rx="3" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="1143" y="630" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="end" letter-spacing="0">1.60×</text>
+<text x="55" y="675" fill="#102957" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start" letter-spacing="0">Ratcliff–Obershelp</text>
+<text x="357" y="675" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="23" font-weight="500" text-anchor="end" letter-spacing="0">32</text>
+<text x="586" y="675" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="500" text-anchor="end" letter-spacing="0">2.163 µs</text>
+<text x="796" y="675" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="700" text-anchor="end" letter-spacing="0">0.494 µs</text>
+<rect x="840" y="657" width="176" height="14" rx="3" fill="#dde6f9" stroke="none" stroke-width="1"/>
+<rect x="840" y="657" width="110.13336896966459" height="14" rx="3" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="1143" y="675" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="end" letter-spacing="0">4.38×</text>
+<text x="55" y="720" fill="#102957" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start" letter-spacing="0">Ratcliff–Obershelp</text>
+<text x="357" y="720" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="23" font-weight="500" text-anchor="end" letter-spacing="0">128</text>
+<text x="586" y="720" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="500" text-anchor="end" letter-spacing="0">31.838 µs</text>
+<text x="796" y="720" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="24" font-weight="700" text-anchor="end" letter-spacing="0">6.976 µs</text>
+<rect x="840" y="702" width="176" height="14" rx="3" fill="#dde6f9" stroke="none" stroke-width="1"/>
+<rect x="840" y="702" width="114.74412514683574" height="14" rx="3" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="1143" y="720" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="end" letter-spacing="0">4.56×</text>
+<rect x="0" y="755" width="1200" height="85" rx="0" fill="#102957" stroke="none" stroke-width="1"/>
+<text x="53" y="805" fill="#ff9b70" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1.8">3f22c1d → 3a6f8d6</text>
+<text x="1147" y="806" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="end" letter-spacing="0">The path runs rank each of 56 files against the other 55.</text>
+</svg>

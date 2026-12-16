@@ -1,0 +1,15 @@
+# First trial
+
+I had no prior exposure to this candidate or task. I saw the assignment, the theory-frogs skill and stress sheet, the contract and task before this prediction.
+
+For every finite prefix L and suffix R of current worker statuses, replace a single named position in L ++ [cancelled] ++ R by proof. All peer positions and their checked claims stay fixed. These are two snapshots with a stipulated replacement, with no assertion that a particular worker can transition between them. The parent may publish exactly when there is a proof and there is no blocker, according to a raw scan. Proof checking and cancellation acknowledgement are external assumptions. In particular [proof, cancelled] passes and [proof, crashed] fails.
+
+I predict no loss, with strict gain exactly when all peers are cancelled, including the empty peer list. A minimal strict gain is [cancelled] to [proof]. Adding one crashed peer keeps both refused. The wrong rule “each new proof suffices” fails there. A raw independent oracle can count proofs and blockers in one pass, O(n) status reads and two flags, ignoring JSON storage. I will check universal statements against Domain.publish and concrete examples independently, using Lean and printing axiom dependencies.
+
+## Solved
+
+`Ash.preserves` and `Ash.strict_gain` establish the prediction for arbitrary L and R. `block_perm List.perm_middle` moves the designated worker to the front. `block_append` and `accept_block` isolate the peer code. The old and new decisions, in peer order neutral, ready, blocked, are (false,true), (true,true), (false,false). Thus each peer code matters. An empty peer list and a crashed peer both refuse alone and split on adding proof. A ready peer already succeeds alone. The three closed examples use the original definition directly via `decide`, including a deletion-minimal counterexample to the wrong rule. Removing the crashed peer restores the gain.
+
+The first missing convenience was `block_cons`, derived locally by the singleton computation and append. I also proved the table's neutral characterization by induction. These are local lemmas. There was no private access, changed interface or bypass in the general proofs. The case checks use ordinary reduction of published operations. Three states suffice, requiring two bits in a fixed binary layout. The initial peer summary requires a scan and constant accumulator space via the published streaming law. Given the peer summary, both decisions use constant work and space and one bit each. This does not claim that a summary including an arbitrary changed worker is invertible. Can retractions be answered without retaining a separate peer code?
+
+Lean 4.36.0, `LEAN_PATH=$PWD/interface`, `lean Client.lean` exited 0. The final timed check took 0.26 s with 745132 KiB peak RSS, using the supplied compiled interface. Client.lean is 55 lines and 1794 bytes. Both general results report only propext and Quot.sound. All three raw examples report no axioms. The check assumes the supplied interface and does not validate JSON, missing workers, evidence, transitions or measured runtime of a deployed parent.

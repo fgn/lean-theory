@@ -1,0 +1,10 @@
+{
+  "version": "theory-builder-evals/1",
+  "case": "intervals",
+  "contract": "bffc4242a19a68c89adfe9404229624c59d295a9b49435a99b4a004383f601ea",
+  "public": {
+    "README.md": "ef65778be34a326035152d75b12db0458231e526acb1399d08bf45dfc5edb87d",
+    "solution.py": "47f70a7c74f67b074d21cf36ba2dea18e1117cd0f673cda1eb714d74017fbe2d"
+  },
+  "note": "61bd49eec48ba73f3ff1889cc963916aca401effa78690de839758dc2a9fc8da"
+}

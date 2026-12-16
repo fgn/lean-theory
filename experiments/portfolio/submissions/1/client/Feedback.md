@@ -1,0 +1,27 @@
+# Follow-up
+
+I opened Task.md and Reserve.md for the follow-up only after freezing Client.lean and First.md. I had no earlier exposure to these follow-up prompts. I use the original signature unchanged.
+
+## Running workers
+
+The oracle is an existential over the same finite snapshot, independently of publication. A crashed worker followed by a running worker gives a positive answer. Change the latter to crashed and the answer becomes negative, although each snapshot vetoes publication. Even the singletons running and crashed have equal publication decisions and different running answers. Returning immediately on any veto would lose the answer in the two-worker case. I expect the pointwise identity codes to support recovery, and a collapse that replaces all blockers with running to fail.
+
+**Solved on the supplied codes.** In `Change.lean`, `PineChange.running_correct` proves that a search for the running code returns true exactly when a running worker occurs anywhere in the original list. The public identity encoding makes this a direct membership test. The small `running_after_veto` example rejects stopping at the first blocker. No interface repair is needed here. There was no published running query, so I wrote that local observer on the codes.
+
+**Obstructed after the optional collapse.** The documented transformation sends both singleton running and singleton crashed to the same singleton running. The required answers are true and false. `noCollapsedDecoder` turns this collision into a contradiction for any deterministic decoder. The empty list has only one possible input, so this is minimal. The first failed implication is that indistinguishability for the publication decision implies indistinguishability for the new question.
+
+**Solved with four distinct values if compressing.** Keep proof, cancellation and running separate and combine crashed with refuted into a terminal blocker class. In `repair` the internal representative of that class is the code named crashed. It must never be shown as the actual cause. `repair_range` and `repair_correct` show that the image has at most four values and that both queries work on every list, including mixed vetoes. Publication follows from the original `collapse_blockers` applied to both encodings. `four_distinct` combines the published `three_distinct` with the running test on singletons to prove the matching lower bound for deterministic pointwise encodings. An already collapsed snapshot cannot be repaired without more input.
+
+The original parser, correctness laws, permutation and append laws, replacement characterization, collapse and three-value minimum all retain their original publication-only scope. The first trial's two replacement results also hold. The publication equivalence on blockers is too coarse for joint observation. No original law claimed an observation about running. If diagnostics must distinguish a refutation from a crash, retain the original five codes.
+
+The running scan has O(n) worst-case time, constant auxiliary state, and a one-bit result. Mapping a new compressed list takes linear time and list space if materialized. Each of k fresh scans can repeat the work. Neither approach checks completeness, proof evidence, identities or concurrency. A live supervisor would still need to specify which snapshot a query refers to.
+
+## Maintenance window
+
+**Solved on the original list.** `robust` requires `accept` and at least two proof occurrences. `robust_correct` proves equivalence to current permission and permission after deleting the middle occurrence in every decomposition into a prefix, a worker and a suffix. The independent raw argument is that withdrawal cannot create a blocker, and removes at most one proof. Conversely, current permission gives a proof. Withdrawing that proof must leave another one. The empty list cannot pass the current decision. Duplicate proof tags count as different workers under the caller's one-slot-per-worker guarantee.
+
+I used `correct` and a local lemma expanding `Domain.publish` to connect permission to positive proof count and the absence of blockers. The first extra operation is counting individual proof tags, provided by Lean's list library. No proof evidence or hidden implementation detail enters. One extra scan suffices, with a natural-number counter up to n in this version. That takes O(log(n+1)) bits for the count. A counter saturated at two would take constant space. Returning the Boolean takes one bit. This avoids separately constructing and checking all n deletions.
+
+**Obstructed on just the two whole-list answers.** Both [proof] and [proof, proof] give (true, false) for publication and running. Only the second survives every withdrawal. This pair minimizes total reports at three. The surviving side needs at least two proofs, and the other side must be nonempty to share its current permission. Even knowing the length fails on [proof, cancelled] and [proof, proof], the shortest equal-length pair. See `collision`, `collision_lower_bound` and `noAnswerDecoder`.
+
+`lean Change.lean` exited 0 with Lean 4.36.0 and `LEAN_PATH=$PWD/interface`. The axiom checks show only `propext` and `Quot.sound` or subsets thereof. The collision and whole-answer impossibility use no axioms. The formal tests address withdrawal of an occurrence. If the registration persists and a missing report instead means running, the parent needs a different specification.

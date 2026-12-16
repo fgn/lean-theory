@@ -1,0 +1,263 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+@TheoryLab.Coverage.inverse : ∀ {K R : Type} (hit : K → R → Prop) (keys : R → List K),
+  TheoryLab.Coverage.IndexLaw hit keys →
+    ∀ (need : List K) (rows : List R),
+      TheoryLab.Coverage.Covers hit need rows ↔ ∀ (k : K), k ∈ need → k ∈ List.flatMap keys rows
+'TheoryLab.Coverage.inverse' depends on axioms: [propext, Quot.sound]
+@TheoryLab.Coverage.join : ∀ {K R : Type} (hit : K → R → Prop) (keys : R → List K),
+  TheoryLab.Coverage.IndexLaw hit keys →
+    ∀ (need : List K) (left right : List R),
+      TheoryLab.Coverage.Covers hit need (left ++ right) ↔
+        ∀ (k : K), k ∈ need → k ∈ List.flatMap keys left ∨ k ∈ List.flatMap keys right
+'TheoryLab.Coverage.join' depends on axioms: [propext, Quot.sound]
+@TheoryLab.Coverage.missing : ∀ {K R : Type} (hit : K → R → Prop) (keys : R → List K) [inst : DecidableEq K],
+  TheoryLab.Coverage.IndexLaw hit keys →
+    ∀ (need : List K) (rows : List R) (k : K),
+      k ∈ List.foldl (TheoryLab.Coverage.removeHits keys) need rows ↔ k ∈ need ∧ ¬∃ r, r ∈ rows ∧ hit k r
+'TheoryLab.Coverage.missing' depends on axioms: [propext, Quot.sound]
+@TheoryLab.Coverage.complete : ∀ {K R : Type} (hit : K → R → Prop) (keys : R → List K) [inst : DecidableEq K],
+  TheoryLab.Coverage.IndexLaw hit keys →
+    ∀ (need : List K) (rows : List R),
+      List.foldl (TheoryLab.Coverage.removeHits keys) need rows = [] ↔ TheoryLab.Coverage.Covers hit need rows
+'TheoryLab.Coverage.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TheoryLab.Coverage.equality_keys : ∀ {K : Type}, TheoryLab.Coverage.IndexLaw (fun k r => k = r) fun r => [r]
+'TheoryLab.Coverage.equality_keys' depends on axioms: [propext]
+TheoryLab.Coverage.order_lost : (∀ (need : List Nat),
+    TheoryLab.Coverage.Covers (fun x1 x2 => x1 = x2) need [1, 2] ↔
+      TheoryLab.Coverage.Covers (fun x1 x2 => x1 = x2) need [2, 1]) ∧
+  [1, 2].head? ≠ [2, 1].head?
+'TheoryLab.Coverage.order_lost' depends on axioms: [propext, Quot.sound]
+TheoryLab.Delivery.duplicate : ∀ (s : TheoryLab.Delivery.Facts) (e : TheoryLab.Delivery.Event),
+  TheoryLab.Delivery.ingest (TheoryLab.Delivery.ingest s e) e = TheoryLab.Delivery.ingest s e
+'TheoryLab.Delivery.duplicate' does not depend on any axioms
+TheoryLab.Delivery.swap : ∀ (s : TheoryLab.Delivery.Facts) (e f : TheoryLab.Delivery.Event),
+  TheoryLab.Delivery.ingest (TheoryLab.Delivery.ingest s e) f =
+    TheoryLab.Delivery.ingest (TheoryLab.Delivery.ingest s f) e
+'TheoryLab.Delivery.swap' does not depend on any axioms
+TheoryLab.Delivery.reorder : ∀ (s : TheoryLab.Delivery.Facts) (xs ys : List TheoryLab.Delivery.Event),
+  xs.Perm ys → List.foldl TheoryLab.Delivery.ingest s xs = List.foldl TheoryLab.Delivery.ingest s ys
+'TheoryLab.Delivery.reorder' depends on axioms: [propext]
+TheoryLab.Delivery.insufficient : ¬TheoryLab.Delivery.live.Adequate TheoryLab.Delivery.snapshot
+'TheoryLab.Delivery.insufficient' does not depend on any axioms
+TheoryLab.Delivery.late_crash : have s := { validated := true, returned := true };
+TheoryLab.Delivery.snapshot s = TheoryLab.Publication.View.proof ∧
+  TheoryLab.Delivery.snapshot (TheoryLab.Delivery.ingest s TheoryLab.Delivery.Event.crashed) =
+      TheoryLab.Publication.View.veto ∧
+    (TheoryLab.Delivery.ingest s TheoryLab.Delivery.Event.crashed).validated = true
+'TheoryLab.Delivery.late_crash' does not depend on any axioms
+TheoryLab.Delivery.agrees : ∀ (s : TheoryLab.Delivery.Facts),
+  TheoryLab.Delivery.read (TheoryLab.Delivery.summarize s) = TheoryLab.Delivery.snapshot s
+'TheoryLab.Delivery.agrees' does not depend on any axioms
+TheoryLab.Delivery.step : ∀ (s : TheoryLab.Delivery.Facts) (e : TheoryLab.Delivery.Event),
+  TheoryLab.Delivery.summarize (TheoryLab.Delivery.ingest s e) =
+    TheoryLab.Delivery.update (TheoryLab.Delivery.summarize s) e
+'TheoryLab.Delivery.step' depends on axioms: [propext]
+TheoryLab.Delivery.replay : ∀ (s : TheoryLab.Delivery.Facts) (es : List TheoryLab.Delivery.Event),
+  TheoryLab.Delivery.summarize (List.foldl TheoryLab.Delivery.ingest s es) =
+    List.foldl TheoryLab.Delivery.update (TheoryLab.Delivery.summarize s) es
+'TheoryLab.Delivery.replay' depends on axioms: [propext]
+TheoryLab.Delivery.probes : ∀ (m n : TheoryLab.Delivery.Memory),
+  TheoryLab.Delivery.read m = TheoryLab.Delivery.read n →
+    TheoryLab.Delivery.read (TheoryLab.Delivery.update m TheoryLab.Delivery.Event.ack) =
+        TheoryLab.Delivery.read (TheoryLab.Delivery.update n TheoryLab.Delivery.Event.ack) →
+      m = n
+'TheoryLab.Delivery.probes' depends on axioms: [propext]
+TheoryLab.Delivery.seven : TheoryLab.Delivery.live.Minimal TheoryLab.Delivery.summarize
+'TheoryLab.Delivery.seven' depends on axioms: [propext]
+TheoryLab.Delivery.reachable : Function.Surjective TheoryLab.Delivery.summarize
+'TheoryLab.Delivery.reachable' does not depend on any axioms
+@TheoryLab.Family.canonical : ∀ {X I : Type} (o : TheoryLab.Family X I), o.Minimal o.compress
+'TheoryLab.Family.canonical' depends on axioms: [propext, Quot.sound]
+@TheoryLab.Family.observe_compress : ∀ {X I : Type} (o : TheoryLab.Family X I) (i : I) (x : X),
+  o.observe i (o.compress x) = o.ask i x
+'TheoryLab.Family.observe_compress' does not depend on any axioms
+@TheoryLab.Family.factor : ∀ {X I R : Type} (o : TheoryLab.Family X I) (f : X → R),
+  o.Adequate f ↔ ∃ d, ∀ (x : X), d (TheoryLab.Family.code f x) = o.compress x
+'TheoryLab.Family.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TheoryLab.Family.factor_unique : ∀ {X I R : Type} (o : TheoryLab.Family X I) (f : X → R)
+  (d e : TheoryLab.Family.Image f → o.Summary),
+  (∀ (x : X), d (TheoryLab.Family.code f x) = o.compress x) →
+    (∀ (x : X), e (TheoryLab.Family.code f x) = o.compress x) → d = e
+'TheoryLab.Family.factor_unique' depends on axioms: [Quot.sound]
+@TheoryLab.Family.same_plus : ∀ {X I J : Type} (o : TheoryLab.Family X I) (p : TheoryLab.Family X J) (x y : X),
+  (o.plus p).Same x y ↔ o.Same x y ∧ p.Same x y
+'TheoryLab.Family.same_plus' does not depend on any axioms
+@TheoryLab.Family.reuse_iff : ∀ {X I J R : Type} (o : TheoryLab.Family X I) (p : TheoryLab.Family X J) (f : X → R),
+  o.Minimal f → ((o.plus p).Adequate f ↔ ∀ (x y : X), o.Same x y → p.Same x y)
+'TheoryLab.Family.reuse_iff' does not depend on any axioms
+@TheoryLab.Family.forget_compress : ∀ {X I J : Type} (o : TheoryLab.Family X I) (p : TheoryLab.Family X J) (x : X),
+  o.forget p ((o.plus p).compress x) = o.compress x
+'TheoryLab.Family.forget_compress' depends on axioms: [propext, Quot.sound]
+@TheoryLab.Family.strict : ∀ {X I J : Type} (o : TheoryLab.Family X I) (p : TheoryLab.Family X J) (x y : X),
+  o.Same x y → ¬p.Same x y → o.compress x = o.compress y ∧ (o.plus p).compress x ≠ (o.plus p).compress y
+'TheoryLab.Family.strict' depends on axioms: [propext, Quot.sound]
+@TheoryLab.Family.future_stable : ∀ {X I A : Type} (o : TheoryLab.Family X I) (step : X → A → X),
+  TheoryLab.Family.Stable step (o.future step).compress
+'TheoryLab.Family.future_stable' depends on axioms: [propext, Quot.sound]
+@TheoryLab.Family.future_least : ∀ {X I R A : Type} (o : TheoryLab.Family X I) (step : X → A → X) (f : X → R),
+  o.Adequate f → TheoryLab.Family.Stable step f → (o.future step).Adequate f
+'TheoryLab.Family.future_least' does not depend on any axioms
+@TheoryLab.Family.future_iff : ∀ {X I A : Type} (o : TheoryLab.Family X I) (step : X → A → X),
+  (o.future step).Adequate o.compress ↔ TheoryLab.Family.Stable step o.compress
+'TheoryLab.Family.future_iff' depends on axioms: [propext, Quot.sound]
+@TheoryLab.Family.advance_compress : ∀ {X I A : Type} (o : TheoryLab.Family X I) (step : X → A → X) (a : A) (x : X),
+  o.advance step a ((o.future step).compress x) = (o.future step).compress (step x a)
+'TheoryLab.Family.advance_compress' depends on axioms: [propext, Quot.sound]
+TheoryLab.Publication.publish_iff : ∀ (ws : List TheoryLab.Publication.Worker),
+  TheoryLab.Publication.publish ws = true ↔
+    (∀ (w : TheoryLab.Publication.Worker),
+        w ∈ ws → w = TheoryLab.Publication.Worker.proof ∨ w = TheoryLab.Publication.Worker.cancelled) ∧
+      TheoryLab.Publication.Worker.proof ∈ ws
+'TheoryLab.Publication.publish_iff' depends on axioms: [propext, Quot.sound]
+TheoryLab.Publication.veto : ∀ (ws : List TheoryLab.Publication.Worker) (w : TheoryLab.Publication.Worker),
+  w ∈ ws →
+    w = TheoryLab.Publication.Worker.crashed ∨
+        w = TheoryLab.Publication.Worker.refuted ∨ w = TheoryLab.Publication.Worker.running →
+      TheoryLab.Publication.publish ws = false
+'TheoryLab.Publication.veto' depends on axioms: [propext, Quot.sound]
+TheoryLab.Publication.erase_view : ∀ (x : TheoryLab.Publication.Worker),
+  TheoryLab.Publication.eraseWait (TheoryLab.Publication.view x) = TheoryLab.Publication.decision x
+'TheoryLab.Publication.erase_view' depends on axioms: [propext]
+TheoryLab.Publication.publish_map : ∀ (ws : List TheoryLab.Publication.Worker),
+  TheoryLab.Publication.publishFrom (List.map TheoryLab.Publication.decision ws) = TheoryLab.Publication.publish ws
+'TheoryLab.Publication.publish_map' depends on axioms: [propext, Quot.sound]
+TheoryLab.Publication.waiting_map : ∀ (ws : List TheoryLab.Publication.Worker),
+  ((List.map TheoryLab.Publication.view ws).any fun x => x == TheoryLab.Publication.View.waiting) =
+    TheoryLab.Publication.waiting ws
+'TheoryLab.Publication.waiting_map' depends on axioms: [propext, Quot.sound]
+TheoryLab.Publication.three : TheoryLab.Publication.release.Minimal TheoryLab.Publication.decision
+'TheoryLab.Publication.three' depends on axioms: [propext, Quot.sound]
+TheoryLab.Publication.four : (TheoryLab.Publication.release.plus TheoryLab.Publication.progress).Minimal
+  TheoryLab.Publication.view
+'TheoryLab.Publication.four' depends on axioms: [propext, Quot.sound]
+TheoryLab.Publication.progress_lost : ¬TheoryLab.Publication.progress.Adequate TheoryLab.Publication.decision
+'TheoryLab.Publication.progress_lost' depends on axioms: [propext]
+TheoryLab.Publication.strict_extension : TheoryLab.Publication.release.compress TheoryLab.Publication.Worker.running =
+    TheoryLab.Publication.release.compress TheoryLab.Publication.Worker.crashed ∧
+  (TheoryLab.Publication.release.plus TheoryLab.Publication.progress).compress TheoryLab.Publication.Worker.running ≠
+    (TheoryLab.Publication.release.plus TheoryLab.Publication.progress).compress TheoryLab.Publication.Worker.crashed
+'TheoryLab.Publication.strict_extension' depends on axioms: [propext, Quot.sound]
+TheoryLab.Publication.diagnosis_lost : ¬TheoryLab.Publication.mathematicalVeto.Adequate TheoryLab.Publication.view
+'TheoryLab.Publication.diagnosis_lost' does not depend on any axioms
+TheoryLab.Staging.eval_fuse : ∀ (env : TheoryLab.Staging.Static) (s : TheoryLab.Staging.State)
+  (op : TheoryLab.Staging.Op) (x y : TheoryLab.Staging.Expr),
+  TheoryLab.Staging.eval env s (TheoryLab.Staging.fuse op x y) =
+    TheoryLab.Staging.applyOp op (TheoryLab.Staging.eval env s x) (TheoryLab.Staging.eval env s y)
+'TheoryLab.Staging.eval_fuse' depends on axioms: [propext]
+TheoryLab.Staging.preservation : ∀ (env replacement : TheoryLab.Staging.Static) (s : TheoryLab.Staging.State)
+  (e : TheoryLab.Staging.Expr),
+  TheoryLab.Staging.eval replacement s (TheoryLab.Staging.stage env e) = TheoryLab.Staging.eval env s e
+'TheoryLab.Staging.preservation' depends on axioms: [propext]
+TheoryLab.Staging.bound_fuse : ∀ (op : TheoryLab.Staging.Op) (x y : TheoryLab.Staging.Expr),
+  (TheoryLab.Staging.shape (TheoryLab.Staging.fuse op x y)).nodes ≤
+      (TheoryLab.Staging.shape x).nodes + (TheoryLab.Staging.shape y).nodes + 1 ∧
+    (TheoryLab.Staging.shape (TheoryLab.Staging.fuse op x y)).depth ≤
+      max (TheoryLab.Staging.shape x).depth (TheoryLab.Staging.shape y).depth + 1
+'TheoryLab.Staging.bound_fuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+TheoryLab.Staging.nonexpansion : ∀ (env : TheoryLab.Staging.Static) (e : TheoryLab.Staging.Expr),
+  (TheoryLab.Staging.shape (TheoryLab.Staging.stage env e)).nodes ≤ (TheoryLab.Staging.shape e).nodes ∧
+    (TheoryLab.Staging.shape (TheoryLab.Staging.stage env e)).depth ≤ (TheoryLab.Staging.shape e).depth
+'TheoryLab.Staging.nonexpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+TheoryLab.Staging.conditional_error : ∀ (env : TheoryLab.Staging.Static),
+  TheoryLab.Staging.eval env { number := env, flag := fun x => false }
+      (TheoryLab.Staging.stage env TheoryLab.Staging.dead) =
+    TheoryLab.Staging.Scalar.value 42
+'TheoryLab.Staging.conditional_error' depends on axioms: [propext]
+TheoryLab.Staging.demanded_error : TheoryLab.Staging.eval (fun x => 0) { number := fun x => 0, flag := fun x => true }
+    (TheoryLab.Staging.stage (fun x => 3) TheoryLab.Staging.dead) =
+  TheoryLab.Staging.Scalar.undefined
+'TheoryLab.Staging.demanded_error' depends on axioms: [propext]
+TheoryLab.Staging.cannot_cache_by_syntax : TheoryLab.Staging.eval (fun x => 1)
+    { number := fun x => 0, flag := fun x => false } (TheoryLab.Staging.Expr.fixed 0) ≠
+  TheoryLab.Staging.eval (fun x => 2) { number := fun x => 0, flag := fun x => false } (TheoryLab.Staging.Expr.fixed 0)
+'TheoryLab.Staging.cannot_cache_by_syntax' depends on axioms: [propext]
+@TheoryLab.Staging.improves_iff : ∀ {α : Type} (source target : TheoryLab.Staging.Plan α),
+  TheoryLab.Staging.Preserves source target ↔ target.answer = source.answer ∧ target.cost ≤ source.cost
+'TheoryLab.Staging.improves_iff' depends on axioms: [propext, Quot.sound]
+@TheoryLab.Staging.equal_budgets_equal_cost : ∀ {α : Type} (p q : TheoryLab.Staging.Plan α),
+  (∀ (b : Nat), TheoryLab.Staging.execute p b = TheoryLab.Staging.execute q b) → p.cost = q.cost
+'TheoryLab.Staging.equal_budgets_equal_cost' depends on axioms: [propext, Quot.sound]
+@TheoryLab.Updates.bridge : ∀ {n : Nat} (x batch : TheoryLab.Updates.Mask n),
+  TheoryLab.Publication.publish (TheoryLab.Updates.after x batch) = true ↔ TheoryLab.Updates.covers x batch
+'TheoryLab.Updates.bridge' depends on axioms: [propext, Quot.sound]
+@TheoryLab.Updates.difference : ∀ {n : Nat} (x b : TheoryLab.Updates.Mask n),
+  TheoryLab.Updates.covers b x →
+    ↑(TheoryLab.Updates.count (TheoryLab.Updates.remaining x b)) + ↑(TheoryLab.Updates.count b) =
+      ↑(TheoryLab.Updates.count x)
+'TheoryLab.Updates.difference' depends on axioms: [propext, Quot.sound]
+@TheoryLab.Updates.cleared : ∀ {n : Nat} (x b : TheoryLab.Updates.Mask n),
+  ↑(TheoryLab.Updates.count (TheoryLab.Updates.remaining x b)) = 0 ↔ TheoryLab.Updates.covers x b
+'TheoryLab.Updates.cleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TheoryLab.Updates.counter_suffices : ∀ {n : Nat}, TheoryLab.Updates.Exact TheoryLab.Updates.count
+'TheoryLab.Updates.counter_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TheoryLab.Updates.first_iff : ∀ {n : Nat} (k j : Fin (n + 1)),
+  TheoryLab.Updates.covers (TheoryLab.Updates.first k) (TheoryLab.Updates.first j) ↔ k ≤ j
+'TheoryLab.Updates.first_iff' depends on axioms: [propext, Quot.sound]
+@TheoryLab.Updates.reliable_lower : ∀ {n : Nat} {R : Type} (f : TheoryLab.Updates.Mask n → R),
+  TheoryLab.Updates.Exact f → Function.Injective (f ∘ TheoryLab.Updates.first)
+'TheoryLab.Updates.reliable_lower' depends on axioms: [propext, Quot.sound]
+@TheoryLab.Updates.retry_minimal : ∀ {n : Nat}, (TheoryLab.Updates.retry n).Minimal id
+'TheoryLab.Updates.retry_minimal' depends on axioms: [propext, Quot.sound]
+@TheoryLab.Updates.retry_lower : ∀ {n : Nat} {R : Type} (f : TheoryLab.Updates.Mask n → R),
+  (TheoryLab.Updates.retry n).Adequate f → Function.Injective f
+'TheoryLab.Updates.retry_lower' depends on axioms: [propext, Quot.sound]
+TheoryLab.Updates.retry_defeats_count : ¬(TheoryLab.Updates.retry 2).Adequate TheoryLab.Updates.count
+'TheoryLab.Updates.retry_defeats_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TheoryLab.Commit.greatest : ∀ {X E : Type} (step : X → E → X) (allowed : X → List E → Prop) (ok release : X → Prop),
+  (∀ (x : X), release x → TheoryLab.Commit.Durable step allowed ok x) ↔
+    ∀ (x : X) (es : List E), release x → allowed x es → ok (List.foldl step x es)
+'TheoryLab.Commit.greatest' does not depend on any axioms
+@TheoryLab.Commit.present : ∀ {X E : Type} (step : X → E → X) (allowed : X → List E → Prop) (ok : X → Prop) (x : X),
+  allowed x [] → TheoryLab.Commit.Durable step allowed ok x → ok x
+'TheoryLab.Commit.present' does not depend on any axioms
+@TheoryLab.Commit.stable : ∀ {X E : Type} (step : X → E → X) (allowed : X → List E → Prop) (ok : X → Prop) (x : X)
+  (pre : List E),
+  TheoryLab.Commit.Durable step allowed ok x →
+    (∀ (tail : List E), allowed (List.foldl step x pre) tail → allowed x (pre ++ tail)) →
+      TheoryLab.Commit.Durable step allowed ok (List.foldl step x pre)
+'TheoryLab.Commit.stable' depends on axioms: [propext, Quot.sound]
+TheoryLab.Commit.open_impossible : ∀ (allowed : TheoryLab.Delivery.Facts → List TheoryLab.Delivery.Event → Prop)
+  (x : TheoryLab.Delivery.Facts),
+  allowed x [TheoryLab.Delivery.Event.crashed] →
+    ¬TheoryLab.Commit.Durable TheoryLab.Delivery.ingest allowed TheoryLab.Commit.slotOK x
+'TheoryLab.Commit.open_impossible' depends on axioms: [propext]
+TheoryLab.Commit.proof_kept : ∀ (s : TheoryLab.Delivery.Facts) (e : TheoryLab.Delivery.Event),
+  TheoryLab.Commit.slotOK s →
+    e ≠ TheoryLab.Delivery.Event.crashed →
+      e ≠ TheoryLab.Delivery.Event.refuted → TheoryLab.Commit.slotOK (TheoryLab.Delivery.ingest s e)
+'TheoryLab.Commit.proof_kept' depends on axioms: [propext]
+TheoryLab.Commit.sealed_iff : ∀ (s : TheoryLab.Delivery.Facts),
+  TheoryLab.Commit.Durable TheoryLab.Delivery.ingest TheoryLab.Commit.closedAgainstVeto TheoryLab.Commit.slotOK s ↔
+    TheoryLab.Commit.slotOK s
+'TheoryLab.Commit.sealed_iff' depends on axioms: [propext]
+TheoryLab.Commit.evidence_only : ∀ (s : TheoryLab.Delivery.Facts),
+  s.validated = true →
+    TheoryLab.Commit.Durable TheoryLab.Delivery.ingest (fun x x_1 => True) (fun u => u.validated = true) s
+'TheoryLab.Commit.evidence_only' does not depend on any axioms
+TheoryLab.Commit.separating : ∃ s,
+  TheoryLab.Commit.slotOK s ∧
+    TheoryLab.Commit.Durable TheoryLab.Delivery.ingest (fun x x_1 => True) (fun u => u.validated = true) s ∧
+      ¬TheoryLab.Commit.Durable TheoryLab.Delivery.ingest (fun x x_1 => True) TheoryLab.Commit.slotOK s
+'TheoryLab.Commit.separating' depends on axioms: [propext]
+@TheoryLab.Certificate.members : ∀ {K : Type} [inst : DecidableEq K] (rows : Array K) (ks : List K)
+  (indices : List Nat), TheoryLab.Certificate.matchesAll rows ks indices = true → ∀ (k : K), k ∈ ks → k ∈ rows.toList
+'TheoryLab.Certificate.members' depends on axioms: [propext, Quot.sound]
+@TheoryLab.Certificate.sound : ∀ {K : Type} [inst : DecidableEq K] (need : List K) (rows : Array K)
+  (e : TheoryLab.Certificate.Evidence K) (b : Bool),
+  TheoryLab.Certificate.check need rows e = some b →
+    (b = true ↔ TheoryLab.Coverage.Covers (fun x1 x2 => x1 = x2) need rows.toList)
+'TheoryLab.Certificate.sound' depends on axioms: [propext, Quot.sound]
+@TheoryLab.Certificate.at_index : ∀ {K : Type} [inst : DecidableEq K] (need : List K) (rows : Array K)
+  (e : TheoryLab.Certificate.Evidence K) (b : Bool),
+  TheoryLab.Certificate.check need rows e = some b →
+    ∀ (i : Nat) (shape : Prop),
+      i ≠ 0 ∨ shape ∧ b = true ↔ i ≠ 0 ∨ shape ∧ TheoryLab.Coverage.Covers (fun x1 x2 => x1 = x2) need rows.toList
+'TheoryLab.Certificate.at_index' depends on axioms: [propext, Quot.sound]
+TheoryLab.Certificate.malformed : TheoryLab.Certificate.check [1, 2] #[1, 2]
+      (TheoryLab.Certificate.Evidence.positions [0, 0]) =
+    none ∧
+  TheoryLab.Certificate.check [1] #[1] (TheoryLab.Certificate.Evidence.positions [1]) = none ∧
+    TheoryLab.Certificate.check [1] #[1] (TheoryLab.Certificate.Evidence.absent 1) = none ∧
+      TheoryLab.Certificate.check [1] #[1] (TheoryLab.Certificate.Evidence.positions []) = none
+'TheoryLab.Certificate.malformed' depends on axioms: [propext]
+Checked axiom reports for 69 declarations.

@@ -1,0 +1,13 @@
+readme example passed
+{"jobs":[]} 0 0
+{"jobs":[[1,3,2],[0,2,2],[0,1,1]]} 3 0
+{"jobs":[[0,2,1],[0,2,1]]} 1 0
+6 touching; seconds per call, min of 3 runs
+direct 5.7486118748784065e-05
+compressed 2.0800060592591765e-06
+10 touching; seconds per call, min of 3 runs
+direct 0.0012371479533612728
+compressed 3.201589919626713e-06
+14 touching; seconds per call, min of 3 runs
+direct 0.025855898158624768
+compressed 4.234529100358486e-06

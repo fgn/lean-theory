@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 1200 840" role="img" aria-labelledby="title description" stroke-linecap="round" stroke-linejoin="round"><title id="title">Where does the new search pay?</title><desc id="description">Jaro runs faster on 67 length pairs and slower on ten. The ranges overlap on 23. Long and short inputs together benefit most from per-letter cursors.</desc>
+<rect x="0" y="0" width="1200" height="840" rx="0" fill="#f8faff" stroke="none" stroke-width="1"/>
+<path d="M0 3 L1200 3" stroke="#1647b8" stroke-width="6" fill="none" />
+<path d="M0 3 L1000 3" stroke="#fa632e" stroke-width="6" fill="none" />
+<circle cx="62" cy="53" r="8" fill="#fa632e"/>
+<text x="83" y="60" fill="#1647b8" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1.8">THEORY BUILDER    /    MOJO     ·     05    /    JARO   /   COST GEOMETRY</text>
+<text x="53" y="125" fill="#102957" font-family="Georgia, Bitstream Charter, Times New Roman, serif" font-size="53" font-weight="700" text-anchor="start" letter-spacing="-1.3">Where does the new search pay?</text>
+<g transform="translate(978 6) scale(.92)">
+<circle cx="119" cy="78" r="43" fill="#fa632e"/>
+<ellipse cx="110" cy="78" rx="113" ry="31" transform="rotate(-23 110 78)" stroke="#91acd9" fill="none" stroke-width="1.4"/>
+<circle cx="202" cy="23" r="4" fill="#1647b8"/>
+<circle cx="11" cy="125" r="5" fill="#fa632e"/>
+<path d="M9 85 Q46 99 84 80 Q57 66 44 14 Q69 42 100 48 Q119 54 130 72 Q156 65 166 81 L185 89 L164 89 Q142 106 108 95 Q110 123 61 147 Q79 127 79 100 Q52 102 25 127 L51 98 Z" stroke="#1647b8" stroke-width="1" fill="#1647b8" />
+<path d="M78 86 Q100 88 146 80 Q152 90 164 88 Q142 103 110 93 Q90 88 78 86Z" stroke="#102957" stroke-width="1" fill="#102957" />
+<path d="M112 92 Q125 95 141 87 Q144 94 156 92 Q140 103 112 92" stroke="#ffffff" stroke-width="1" fill="#ffffff" />
+<path d="M51 27 Q67 46 97 54" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M55 34 Q71 52 100 60" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M59 41 Q75 58 103 66" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M63 48 Q79 64 106 72" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M67 55 Q83 70 109 78" stroke="#8fb9ff" stroke-width="1.3" fill="none" />
+<path d="M86 100 Q88 117 71 135" stroke="#8fb9ff" stroke-width="1.5" fill="none" />
+<path d="M91 100 Q93 117 77 133" stroke="#8fb9ff" stroke-width="1.5" fill="none" />
+<path d="M96 100 Q98 117 83 131" stroke="#8fb9ff" stroke-width="1.5" fill="none" />
+<path d="M101 100 Q103 117 89 129" stroke="#8fb9ff" stroke-width="1.5" fill="none" />
+<circle cx="157" cy="80" r="2.4" fill="#ffffff"/>
+</g>
+<text x="55" y="174" fill="#486182" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="500" text-anchor="start" letter-spacing="0">Jaro speedup over previous Mojo. Read the first length down and the second across.</text>
+<path d="M55 201 L1145 201" stroke="#c2d1ed" stroke-width="2" fill="none" />
+<text x="55" y="244" fill="#486182" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1.8">A / B</text>
+<text x="108" y="294" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="20" font-weight="600" text-anchor="end" letter-spacing="0">8</text>
+<text x="160" y="243" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0">8</text>
+<rect x="126" y="266" width="69" height="42" rx="4" fill="#ffd3b9" stroke="none" stroke-width="1"/>
+<text x="160" y="295" fill="#b23c16" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">0.95</text>
+<text x="233" y="243" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0">16</text>
+<rect x="199" y="266" width="69" height="42" rx="4" fill="#ffd3b9" stroke="none" stroke-width="1"/>
+<text x="233" y="295" fill="#b23c16" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">0.97</text>
+<text x="306" y="243" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0">32</text>
+<rect x="272" y="266" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="306" y="295" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">0.99</text>
+<text x="379" y="243" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0">64</text>
+<rect x="345" y="266" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="379" y="295" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.00</text>
+<text x="452" y="243" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0">96</text>
+<rect x="418" y="266" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="452" y="295" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.01</text>
+<text x="525" y="243" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0">128</text>
+<rect x="491" y="266" width="69" height="42" rx="4" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="525" y="295" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">2.91</text>
+<text x="598" y="243" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0">256</text>
+<rect x="564" y="266" width="69" height="42" rx="4" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="598" y="295" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">2.55</text>
+<text x="671" y="243" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0">384</text>
+<rect x="637" y="266" width="69" height="42" rx="4" fill="#102957" stroke="none" stroke-width="1"/>
+<text x="671" y="295" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">3.12</text>
+<text x="744" y="243" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0">512</text>
+<rect x="710" y="266" width="69" height="42" rx="4" fill="#102957" stroke="none" stroke-width="1"/>
+<text x="744" y="295" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">3.65</text>
+<text x="817" y="243" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0">1024</text>
+<rect x="783" y="266" width="69" height="42" rx="4" fill="#102957" stroke="none" stroke-width="1"/>
+<text x="817" y="295" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">15.52</text>
+<text x="108" y="340" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="20" font-weight="600" text-anchor="end" letter-spacing="0">16</text>
+<rect x="126" y="312" width="69" height="42" rx="4" fill="#ffd3b9" stroke="none" stroke-width="1"/>
+<text x="160" y="341" fill="#b23c16" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">0.96</text>
+<rect x="199" y="312" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="233" y="341" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.04</text>
+<rect x="272" y="312" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="306" y="341" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.05</text>
+<rect x="345" y="312" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="379" y="341" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.06</text>
+<rect x="418" y="312" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="452" y="341" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.07</text>
+<rect x="491" y="312" width="69" height="42" rx="4" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="525" y="341" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.99</text>
+<rect x="564" y="312" width="69" height="42" rx="4" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="598" y="341" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.97</text>
+<rect x="637" y="312" width="69" height="42" rx="4" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="671" y="341" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">2.34</text>
+<rect x="710" y="312" width="69" height="42" rx="4" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="744" y="341" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">2.62</text>
+<rect x="783" y="312" width="69" height="42" rx="4" fill="#102957" stroke="none" stroke-width="1"/>
+<text x="817" y="341" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">11.44</text>
+<text x="108" y="386" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="20" font-weight="600" text-anchor="end" letter-spacing="0">32</text>
+<rect x="126" y="358" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="160" y="387" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.00</text>
+<rect x="199" y="358" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="233" y="387" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.05</text>
+<rect x="272" y="358" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="306" y="387" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.11</text>
+<rect x="345" y="358" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="379" y="387" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.10</text>
+<rect x="418" y="358" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="452" y="387" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.45</text>
+<rect x="491" y="358" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="525" y="387" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.44</text>
+<rect x="564" y="358" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="598" y="387" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.42</text>
+<rect x="637" y="358" width="69" height="42" rx="4" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="671" y="387" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.61</text>
+<rect x="710" y="358" width="69" height="42" rx="4" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="744" y="387" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.84</text>
+<rect x="783" y="358" width="69" height="42" rx="4" fill="#102957" stroke="none" stroke-width="1"/>
+<text x="817" y="387" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">6.45</text>
+<text x="108" y="432" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="20" font-weight="600" text-anchor="end" letter-spacing="0">64</text>
+<rect x="126" y="404" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="160" y="433" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.01</text>
+<rect x="199" y="404" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="233" y="433" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.06</text>
+<rect x="272" y="404" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="306" y="433" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.10</text>
+<rect x="345" y="404" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="379" y="433" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.12</text>
+<rect x="418" y="404" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="452" y="433" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.05</text>
+<rect x="491" y="404" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="525" y="433" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.12</text>
+<rect x="564" y="404" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="598" y="433" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.15</text>
+<rect x="637" y="404" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="671" y="433" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.23</text>
+<rect x="710" y="404" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="744" y="433" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.32</text>
+<rect x="783" y="404" width="69" height="42" rx="4" fill="#102957" stroke="none" stroke-width="1"/>
+<text x="817" y="433" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">3.84</text>
+<text x="108" y="478" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="20" font-weight="600" text-anchor="end" letter-spacing="0">96</text>
+<rect x="126" y="450" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="160" y="479" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.01</text>
+<rect x="199" y="450" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="233" y="479" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.08</text>
+<rect x="272" y="450" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="306" y="479" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.36</text>
+<rect x="345" y="450" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="379" y="479" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.04</text>
+<rect x="418" y="450" width="69" height="42" rx="4" fill="#ffd3b9" stroke="none" stroke-width="1"/>
+<text x="452" y="479" fill="#b23c16" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">0.99</text>
+<rect x="491" y="450" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="525" y="479" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.00</text>
+<rect x="564" y="450" width="69" height="42" rx="4" fill="#ffd3b9" stroke="none" stroke-width="1"/>
+<text x="598" y="479" fill="#b23c16" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">0.89</text>
+<rect x="637" y="450" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="671" y="479" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.01</text>
+<rect x="710" y="450" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="744" y="479" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.02</text>
+<rect x="783" y="450" width="69" height="42" rx="4" fill="#102957" stroke="none" stroke-width="1"/>
+<text x="817" y="479" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">3.18</text>
+<text x="108" y="524" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="20" font-weight="600" text-anchor="end" letter-spacing="0">128</text>
+<rect x="126" y="496" width="69" height="42" rx="4" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="160" y="525" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">2.87</text>
+<rect x="199" y="496" width="69" height="42" rx="4" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="233" y="525" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.97</text>
+<rect x="272" y="496" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="306" y="525" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.42</text>
+<rect x="345" y="496" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="379" y="525" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.12</text>
+<rect x="418" y="496" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="452" y="525" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.00</text>
+<rect x="491" y="496" width="69" height="42" rx="4" fill="#ffd3b9" stroke="none" stroke-width="1"/>
+<text x="525" y="525" fill="#b23c16" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">0.99</text>
+<rect x="564" y="496" width="69" height="42" rx="4" fill="#ffd3b9" stroke="none" stroke-width="1"/>
+<text x="598" y="525" fill="#b23c16" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">0.90</text>
+<rect x="637" y="496" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="671" y="525" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.00</text>
+<rect x="710" y="496" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="744" y="525" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">0.99</text>
+<rect x="783" y="496" width="69" height="42" rx="4" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="817" y="525" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">2.75</text>
+<text x="108" y="570" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="20" font-weight="600" text-anchor="end" letter-spacing="0">256</text>
+<rect x="126" y="542" width="69" height="42" rx="4" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="160" y="571" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">2.54</text>
+<rect x="199" y="542" width="69" height="42" rx="4" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="233" y="571" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.97</text>
+<rect x="272" y="542" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="306" y="571" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.48</text>
+<rect x="345" y="542" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="379" y="571" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.14</text>
+<rect x="418" y="542" width="69" height="42" rx="4" fill="#ffd3b9" stroke="none" stroke-width="1"/>
+<text x="452" y="571" fill="#b23c16" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">0.90</text>
+<rect x="491" y="542" width="69" height="42" rx="4" fill="#ffd3b9" stroke="none" stroke-width="1"/>
+<text x="525" y="571" fill="#b23c16" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">0.90</text>
+<rect x="564" y="542" width="69" height="42" rx="4" fill="#ffd3b9" stroke="none" stroke-width="1"/>
+<text x="598" y="571" fill="#b23c16" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">0.94</text>
+<rect x="637" y="542" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="671" y="571" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.00</text>
+<rect x="710" y="542" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="744" y="571" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">0.99</text>
+<rect x="783" y="542" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="817" y="571" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.01</text>
+<text x="108" y="616" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="20" font-weight="600" text-anchor="end" letter-spacing="0">384</text>
+<rect x="126" y="588" width="69" height="42" rx="4" fill="#102957" stroke="none" stroke-width="1"/>
+<text x="160" y="617" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">3.13</text>
+<rect x="199" y="588" width="69" height="42" rx="4" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="233" y="617" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">2.35</text>
+<rect x="272" y="588" width="69" height="42" rx="4" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="306" y="617" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.65</text>
+<rect x="345" y="588" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="379" y="617" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.22</text>
+<rect x="418" y="588" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="452" y="617" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.02</text>
+<rect x="491" y="588" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="525" y="617" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.00</text>
+<rect x="564" y="588" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="598" y="617" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.00</text>
+<rect x="637" y="588" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="671" y="617" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.00</text>
+<rect x="710" y="588" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="744" y="617" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.00</text>
+<rect x="783" y="588" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="817" y="617" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.00</text>
+<text x="108" y="662" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="20" font-weight="600" text-anchor="end" letter-spacing="0">512</text>
+<rect x="126" y="634" width="69" height="42" rx="4" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="160" y="663" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">2.00</text>
+<rect x="199" y="634" width="69" height="42" rx="4" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="233" y="663" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">2.66</text>
+<rect x="272" y="634" width="69" height="42" rx="4" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="306" y="663" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.79</text>
+<rect x="345" y="634" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="379" y="663" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.33</text>
+<rect x="418" y="634" width="69" height="42" rx="4" fill="#cfdfff" stroke="none" stroke-width="1"/>
+<text x="452" y="663" fill="#102957" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.02</text>
+<rect x="491" y="634" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="525" y="663" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.00</text>
+<rect x="564" y="634" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="598" y="663" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.00</text>
+<rect x="637" y="634" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="671" y="663" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.00</text>
+<rect x="710" y="634" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="744" y="663" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.00</text>
+<rect x="783" y="634" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="817" y="663" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">0.99</text>
+<text x="108" y="708" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="20" font-weight="600" text-anchor="end" letter-spacing="0">1024</text>
+<rect x="126" y="680" width="69" height="42" rx="4" fill="#102957" stroke="none" stroke-width="1"/>
+<text x="160" y="709" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">15.73</text>
+<rect x="199" y="680" width="69" height="42" rx="4" fill="#102957" stroke="none" stroke-width="1"/>
+<text x="233" y="709" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">10.41</text>
+<rect x="272" y="680" width="69" height="42" rx="4" fill="#102957" stroke="none" stroke-width="1"/>
+<text x="306" y="709" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">6.43</text>
+<rect x="345" y="680" width="69" height="42" rx="4" fill="#102957" stroke="none" stroke-width="1"/>
+<text x="379" y="709" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">3.99</text>
+<rect x="418" y="680" width="69" height="42" rx="4" fill="#102957" stroke="none" stroke-width="1"/>
+<text x="452" y="709" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">3.18</text>
+<rect x="491" y="680" width="69" height="42" rx="4" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="525" y="709" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">2.89</text>
+<rect x="564" y="680" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="598" y="709" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.01</text>
+<rect x="637" y="680" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="671" y="709" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.00</text>
+<rect x="710" y="680" width="69" height="42" rx="4" fill="#e4e9f2" stroke="none" stroke-width="1"/>
+<text x="744" y="709" fill="#486182" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">1.00</text>
+<rect x="783" y="680" width="69" height="42" rx="4" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="817" y="709" fill="#ffffff" font-family="Cousine, Courier New, monospace" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">2.88</text>
+<text x="885" y="243" fill="#486182" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1.8">100 LENGTH PAIRS</text>
+<rect x="885" y="281" width="22" height="22" rx="5" fill="#1647b8" stroke="none" stroke-width="1"/>
+<text x="923" y="303" fill="#102957" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start" letter-spacing="0">67 faster</text>
+<rect x="885" y="332" width="22" height="22" rx="5" fill="#fa632e" stroke="none" stroke-width="1"/>
+<text x="923" y="354" fill="#102957" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start" letter-spacing="0">10 slower</text>
+<rect x="885" y="383" width="22" height="22" rx="5" fill="#90a4bf" stroke="none" stroke-width="1"/>
+<text x="923" y="405" fill="#102957" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start" letter-spacing="0">23 overlap</text>
+<path d="M885 449 L1145 449" stroke="#c2d1ed" stroke-width="2" fill="none" />
+<text x="885" y="497" fill="#102957" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="600" text-anchor="start" letter-spacing="0">1024 × 8 bytes</text>
+<text x="884" y="550" fill="#1647b8" font-family="Georgia, Bitstream Charter, Times New Roman, serif" font-size="42" font-weight="700" text-anchor="start" letter-spacing="0">15.73×</text>
+<text x="885" y="607" fill="#102957" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="600" text-anchor="start" letter-spacing="0">96 × 256 bytes</text>
+<text x="884" y="660" fill="#102957" font-family="Georgia, Bitstream Charter, Times New Roman, serif" font-size="42" font-weight="700" text-anchor="start" letter-spacing="0">0.89×</text>
+<rect x="0" y="755" width="1200" height="85" rx="0" fill="#102957" stroke="none" stroke-width="1"/>
+<text x="53" y="805" fill="#ff9b70" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1.8">7bbc341 → b845ab9</text>
+<text x="1147" y="806" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="500" text-anchor="end" letter-spacing="0">Each cell compares medians. Grey means the sample ranges overlap.</text>
+</svg>

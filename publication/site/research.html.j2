@@ -1,0 +1,54 @@
+<section class="section library-section" id="research" aria-labelledby="h-research">
+  <div class="page">
+    {{ kicker("04","Research") }}
+    <div class="section-top">
+      <h2 id="h-research">How mathematicians work</h2>
+      <a href="#files/research/" class="text-link">All 13 research chapters{{ icon('ne') }}</a>
+    </div>
+    <p class="intro">Ten profiles draw on notebooks, letters, interviews, papers and witnesses. Each separates the historical episode from a way to try the idea in a new problem.</p>
+    <p>The bird and frog are fictional characters with problem-solving prompts. They do not impersonate the researchers cited here. These references imply no affiliation, sponsorship or endorsement.</p>
+    <div class="switcher research-layout" data-tabs="research">
+      <div role="tablist" aria-label="Select a research profile" class="research-list" aria-orientation="vertical">
+        {% for prof in profiles %}
+          <button type="button" id="who-{{prof.id}}" role="tab" aria-selected="{{'true' if loop.first else 'false'}}" aria-controls="profile-{{prof.id}}">
+            <span class="index">{{ "%02d"|format(loop.index) }}</span><span>{{ prof.name }}</span>{{ icon('arrow') }}
+          </button>
+        {% endfor %}
+      </div>
+      {% for prof in profiles %}
+      {% set op = operations[prof.operation-1] %}
+      <article id="profile-{{ prof.id }}" role="tabpanel" aria-labelledby="who-{{prof.id}}" class="research-detail">
+        <div class="eyeline">{{ prof.method }}</div>
+        <h3>{{ prof.title }}</h3>
+        <p>{{ prof.account }}</p>
+        <p class="attribution">{{ prof.name }} &nbsp;·&nbsp; {{ prof.source }}</p>
+        <div class="experiment">
+          <h4>Try the idea</h4>
+          <p>{{ prof.application }}</p>
+        </div>
+        <div class="source-row">
+          {% for name,path in prof.links %}{{ read(path,name) }}{% endfor %}
+          <a class="text-link" href="#doc/skills/theory-birds/references/operations.md::{{ op[2] }}">Method {{ prof.operation }}{{ icon('ne') }}</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div id="methods">
+      <details class="proof-box instruction">
+        <summary><span>{{ icon('page') }}Explore all 16 research methods</span>{{ icon('down') }}</summary>
+        <p>The Theory Birds catalogue gives each method a trigger, a procedure, examples and a test that could rule it out.</p>
+        <div class="operations">
+          {% for _,name,id in operations %}
+          <a href="#doc/skills/theory-birds/references/operations.md::{{ id }}"><span class="index">{{ "%02d"|format(loop.index) }}</span>{{ name.split(". ",1)[1] }}{{ icon("ne") }}</a>
+          {% endfor %}
+        </div>
+      </details>
+    </div>
+    <div class="paper-links">
+      <span class="eyeline">Further reading</span>
+      {{ read("research/practice.md","Definition in practice") }}
+      {{ read("research/systems.md","Automated discovery") }}
+      {{ read("REPORT.md::8-annotated-reading-guide-and-case-index","Annotated bibliography") }}
+    </div>
+  </div>
+</section>

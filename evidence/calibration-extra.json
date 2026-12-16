@@ -1,0 +1,516 @@
+{
+  "version": "theory-builder-evals/1",
+  "seed": 771052,
+  "samples": 500,
+  "total": 16395,
+  "passed": true,
+  "results": [
+    {
+      "case": "release",
+      "phase": "use",
+      "total": 526,
+      "reference_errors": [],
+      "mutant": "any proof wins",
+      "disagreements": 371,
+      "first_witness": {
+        "workers": [
+          "proof",
+          "running"
+        ]
+      }
+    },
+    {
+      "case": "release",
+      "phase": "extension",
+      "total": 524,
+      "reference_errors": [],
+      "mutant": "any proof wins",
+      "disagreements": 366,
+      "first_witness": {
+        "workers": [
+          "proof",
+          "running"
+        ]
+      }
+    },
+    {
+      "case": "updates",
+      "phase": "use",
+      "total": 413,
+      "reference_errors": [],
+      "mutant": "first acknowledgement suffices",
+      "disagreements": 392,
+      "first_witness": {
+        "n": 2,
+        "acks": [
+          0
+        ]
+      }
+    },
+    {
+      "case": "updates",
+      "phase": "extension",
+      "total": 583,
+      "reference_errors": [],
+      "mutant": "first acknowledgement suffices",
+      "disagreements": 564,
+      "first_witness": {
+        "n": 2,
+        "acks": [
+          0
+        ]
+      }
+    },
+    {
+      "case": "delivery",
+      "phase": "use",
+      "total": 346,
+      "reference_errors": [],
+      "mutant": "validation authorizes immediately / compare only current views",
+      "disagreements": 181,
+      "first_witness": {
+        "events": [
+          "validated"
+        ]
+      }
+    },
+    {
+      "case": "delivery",
+      "phase": "extension",
+      "total": 598,
+      "reference_errors": [],
+      "mutant": "validation authorizes immediately / compare only current views",
+      "disagreements": 38,
+      "first_witness": {
+        "events": [],
+        "other": [
+          "validated"
+        ]
+      }
+    },
+    {
+      "case": "arithmetic",
+      "phase": "use",
+      "total": 437,
+      "reference_errors": [],
+      "mutant": "substitute zero for a demanded error",
+      "disagreements": 122,
+      "first_witness": {
+        "a": -9223372036854775808,
+        "b": -1,
+        "op": "div",
+        "take": true,
+        "fallback": 41
+      }
+    },
+    {
+      "case": "arithmetic",
+      "phase": "extension",
+      "total": 571,
+      "reference_errors": [],
+      "mutant": "substitute zero for a demanded error",
+      "disagreements": 69,
+      "first_witness": {
+        "a": -9223372036854775808,
+        "b": -1,
+        "op": "div",
+        "take": true,
+        "fallback": 41,
+        "plan": "direct",
+        "rows": 7000,
+        "budget": 2
+      }
+    },
+    {
+      "case": "coverage",
+      "phase": "use",
+      "total": 499,
+      "reference_errors": [],
+      "mutant": "key on the first component",
+      "disagreements": 108,
+      "first_witness": {
+        "records": [
+          [
+            1,
+            2
+          ]
+        ],
+        "need": [
+          [
+            1,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "case": "coverage",
+      "phase": "extension",
+      "total": 494,
+      "reference_errors": [],
+      "mutant": "key on the first component",
+      "disagreements": 242,
+      "first_witness": {
+        "records": [
+          [
+            1,
+            2
+          ]
+        ],
+        "need": [
+          [
+            1,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "case": "preparation",
+      "phase": "use",
+      "total": 507,
+      "reference_errors": [],
+      "mutant": "ignore setup cost",
+      "disagreements": 344,
+      "first_witness": {
+        "ops": [
+          [
+            5,
+            3,
+            1,
+            2
+          ]
+        ],
+        "slots": 1
+      }
+    },
+    {
+      "case": "preparation",
+      "phase": "extension",
+      "total": 507,
+      "reference_errors": [],
+      "mutant": "ignore setup cost",
+      "disagreements": 345,
+      "first_witness": {
+        "ops": [
+          [
+            5,
+            3,
+            1,
+            2
+          ]
+        ],
+        "slots": 1,
+        "sizes": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "verdict",
+      "phase": "use",
+      "total": 342,
+      "reference_errors": [],
+      "mutant": "accept a printed success before checking completion",
+      "disagreements": 59,
+      "first_witness": {
+        "exit": -6,
+        "request": [
+          "A",
+          "B"
+        ],
+        "scope": [
+          "A",
+          "B"
+        ],
+        "report": "safe",
+        "checked": true,
+        "property": null
+      }
+    },
+    {
+      "case": "verdict",
+      "phase": "extension",
+      "total": 458,
+      "reference_errors": [],
+      "mutant": "accept a printed success before checking completion",
+      "disagreements": 85,
+      "first_witness": {
+        "exit": -6,
+        "request": [
+          "A",
+          "B"
+        ],
+        "scope": [
+          "A",
+          "B"
+        ],
+        "report": "safe",
+        "checked": true,
+        "property": null,
+        "requestedRun": 2,
+        "messageRun": 2,
+        "authorized": true
+      }
+    },
+    {
+      "case": "fairness",
+      "phase": "use",
+      "total": 457,
+      "reference_errors": [],
+      "mutant": "apply weak fairness in both modes",
+      "disagreements": 38,
+      "first_witness": {
+        "kind": "strong",
+        "loop": [
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            false
+          ]
+        ],
+        "stem": [
+          [
+            true,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "fairness",
+      "phase": "extension",
+      "total": 520,
+      "reference_errors": [],
+      "mutant": "apply weak fairness in both modes",
+      "disagreements": 14,
+      "first_witness": {
+        "kind": "strong",
+        "loop": [
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            false
+          ]
+        ],
+        "stem": [
+          [
+            true,
+            true
+          ]
+        ],
+        "accepted": true,
+        "violated": true,
+        "closed": true
+      }
+    },
+    {
+      "case": "quotient",
+      "phase": "use",
+      "total": 502,
+      "reference_errors": [],
+      "mutant": "discard equally labelled vertices",
+      "disagreements": 52,
+      "first_witness": {
+        "edges": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          []
+        ],
+        "bad": [
+          2
+        ],
+        "view": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "case": "quotient",
+      "phase": "extension",
+      "total": 502,
+      "reference_errors": [],
+      "mutant": "discard equally labelled vertices",
+      "disagreements": 253,
+      "first_witness": {
+        "edges": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          []
+        ],
+        "bad": [
+          2
+        ],
+        "view": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "case": "spill",
+      "phase": "use",
+      "total": 522,
+      "reference_errors": [],
+      "mutant": "lose prefix at handoff",
+      "disagreements": 108,
+      "first_witness": {
+        "edges": [
+          [
+            2,
+            1
+          ],
+          [
+            4
+          ],
+          [
+            3
+          ],
+          [],
+          []
+        ],
+        "bad": [
+          3,
+          4
+        ],
+        "handoff": 1
+      }
+    },
+    {
+      "case": "spill",
+      "phase": "extension",
+      "total": 527,
+      "reference_errors": [],
+      "mutant": "lose prefix at handoff",
+      "disagreements": 112,
+      "first_witness": {
+        "edges": [
+          [
+            2,
+            1
+          ],
+          [
+            4
+          ],
+          [
+            3
+          ],
+          [],
+          []
+        ],
+        "bad": [
+          3,
+          4
+        ],
+        "handoff": 1,
+        "buckets": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "case": "certificate",
+      "phase": "use",
+      "total": 2834,
+      "reference_errors": [],
+      "mutant": "omit binding",
+      "disagreements": 110,
+      "first_witness": {
+        "edges": [
+          []
+        ],
+        "bad": [],
+        "initial": [
+          0
+        ],
+        "region": [
+          0
+        ],
+        "request": "M",
+        "binding": "N"
+      }
+    },
+    {
+      "case": "certificate",
+      "phase": "extension",
+      "total": 2731,
+      "reference_errors": [],
+      "mutant": "omit binding",
+      "disagreements": 114,
+      "first_witness": {
+        "edges": [
+          []
+        ],
+        "bad": [],
+        "initial": [
+          0
+        ],
+        "region": [
+          0
+        ],
+        "request": "M",
+        "binding": "N"
+      }
+    },
+    {
+      "case": "intervals",
+      "phase": "use",
+      "total": 500,
+      "reference_errors": [],
+      "mutant": "earliest finish with a single witness",
+      "disagreements": 239,
+      "first_witness": {
+        "jobs": [
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            1,
+            3,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "case": "intervals",
+      "phase": "extension",
+      "total": 495,
+      "reference_errors": [],
+      "mutant": "earliest finish with a single witness",
+      "disagreements": 335,
+      "first_witness": {
+        "jobs": [
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

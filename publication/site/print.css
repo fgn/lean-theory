@@ -1,0 +1,63 @@
+/* Offline reading copy of REPORT.md. Internal citations go to the local file key. */
+@page {
+  size: A4;
+  margin: 22mm 21mm 21mm;
+  @top-left {content:"LEAN THEORY";color:#23437c;font:550 8pt "JetBrains Mono";letter-spacing:.11em}
+  @top-right {content:"THEORY BUILDER";color:#475874;font:500 8pt "JetBrains Mono";letter-spacing:.08em}
+  @bottom-left {content:"RESEARCH AND ENGINEERING REPORT     /     14 DEC 2026";color:#475874;font:450 7.4pt "JetBrains Mono";letter-spacing:.03em}
+  @bottom-right {content:counter(page);color:#1644a7;font:550 9pt "JetBrains Mono"}
+}
+@page :first {
+  @top-left {content:none}
+  @top-right {content:none}
+  @bottom-left {content:none}
+  @bottom-right {content:none}
+}
+* {box-sizing:border-box}
+body {font:400 11.6pt/1.49 "Newsreader","STIX Two Math",serif;color:#172840;margin:0;orphans:3;widows:3}
+h1,h2,h3,h4 {font-weight:535;line-height:1.10;letter-spacing:-.025em;break-after:avoid;text-wrap:balance;color:#10203a}
+h2 {font-size:25pt;margin:1.38em 0 .58em}
+h3 {font-size:17pt;margin:1.3em 0 .47em}
+p {margin:.78em 0;text-wrap:pretty}
+ul,ol {padding-left:1.4em}
+li {margin-bottom:5pt}
+li::marker {color:#1745ae}
+a {color:#153fa6;text-underline-offset:.14em;text-decoration-thickness:.52pt;text-decoration-color:#8fa4cf}
+b,strong {font-weight:630}
+code,pre {font:400 .81em/1.48 "JetBrains Mono","STIX Two Math",monospace;color:#122844;overflow-wrap:anywhere;letter-spacing:-.012em}
+pre {padding:10pt 14pt;white-space:pre-wrap;background:#f0f3f8;border-radius:4pt;break-inside:avoid}
+pre code {font-size:1em}
+sup {font:550 .63em/0 "JetBrains Mono";vertical-align:super;letter-spacing:0}
+hr {border:none;border-bottom:1px solid #bec9d7}
+blockquote {margin-left:0;padding-left:13pt;border-left:1pt solid #ed5523}
+table {border-collapse:collapse;font:425 8.6pt/1.46 "Inter","STIX Two Math",sans-serif;letter-spacing:-.014em;width:100%;margin:12pt 0}
+th,td {padding:4.7pt 10pt 4.7pt 0;border-bottom:.48pt solid #c8d1d8;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+th {font-weight:590;font-size:8.5pt;letter-spacing:0;border-bottom:.8pt solid #1745ae;color:#164194}
+th:last-child,td:last-child {padding-right:0}
+th:first-child {min-width:76pt}
+thead {display:table-header-group}
+tr {break-inside:avoid}
+.toc,.key,main {break-before:page}
+.top {border-top:1pt solid #153fa6;padding-top:13pt;display:flex;justify-content:space-between}
+.small,.top {font:500 9pt/1.4 "JetBrains Mono";letter-spacing:.07em;color:#1745ae;text-transform:uppercase}
+.top span:last-child,.small {color:#af390e}
+.cover h1 {font-size:60pt;font-weight:485;letter-spacing:-.044em;margin:28pt 0 2pt}
+.cover h1 em {font-weight:455;color:#1745ae}
+.cover p {font:455 15.5pt/1.45 "Newsreader";letter-spacing:-.005em;max-width:330pt}
+.cover img {display:block;width:100%;height:auto;margin:22pt auto 34pt}
+.cover .foot {display:flex;justify-content:space-between;border-top:.6pt solid #acb8ca;padding-top:13pt}
+.toc h2,main>h2:first-child,.key h2 {margin-top:0}
+.toc a,.file-row {display:flex;align-items:baseline;border-top:.5pt solid #cbd4df;gap:12pt;padding:8pt 0;text-decoration:none}
+.toc a span:first-child {display:block;flex:1}
+.toc a b {font:480 10pt "JetBrains Mono";text-align:right}
+.toc p,.key p {font:425 10pt/1.6 "Inter";margin:13pt 0 26pt;color:#405169}
+.toc .guide {margin-top:36pt}
+.file-row {font:440 9pt/1.25 "JetBrains Mono";padding:5.7pt 0;break-inside:avoid;letter-spacing:0}
+.file-row span:first-child {color:#1745ae}
+.file-row span:last-child {overflow-wrap:anywhere;white-space:pre-line}
+main > h2:not(:first-child) {border-top:.65pt solid #90aad7;padding-top:19pt}
+main > h2 + h3 {margin-top:12pt}
+main h2,main h3 {break-inside:avoid}
+main p,main li {overflow-wrap:anywhere}
+main .local {text-decoration:none}
+main .local sup {margin-left:2pt;color:#1745ae}

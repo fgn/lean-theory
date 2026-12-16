@@ -1,0 +1,15 @@
+{
+  "version": "theory-builder-evals/1",
+  "case": "intervals",
+  "phase": "use",
+  "seed": 43019,
+  "samples": 80,
+  "total": 86,
+  "passed": 86,
+  "missing": [],
+  "wrong": [],
+  "all_passed": true,
+  "freeze": "62ba5f5377a557d0e1ed940eeed821351b23155feefa449a5279f0a3e754ea2b",
+  "receipt": "4055fb03efafc90aa521e4ff297315ff4d0dff69a6b92e198bea7d936d790646",
+  "submission": "085b2f20275325257e59fd06aafebd1f05caa20d58541395db9d91fbb33d3011"
+}

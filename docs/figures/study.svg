@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="416" viewBox="0 0 840 416" role="img" aria-labelledby="title desc">
+  <title id="title">How Theory Builder runs a study</title>
+  <desc id="desc">Keep a direct solution. Ask which answer matters, propose a representation, then let a fresh user test it. Compare the evidence with the direct solution. Revise if the new task exposes a gap.</desc>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#dbe3f5"/>
+    </pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M1 1L6 4L1 7" fill="none" stroke="#15409e" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect width="840" height="416" rx="18" fill="#f6f8fe"/>
+  <rect width="840" height="416" rx="18" fill="url(#grid)"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#102c60">
+    <rect x="20" y="18" width="800" height="56" rx="10" fill="#102f7e"/>
+    <circle cx="46" cy="46" r="7" fill="#ff622e"/>
+    <text x="64" y="53" font-size="21" font-weight="bold" fill="#fff">Theory Builder</text>
+    <text x="795" y="52" text-anchor="end" font-size="18" fill="#f6f8ff">Keep the same task and a direct solution.</text>
+    <g fill="none" stroke="#15409e" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M140 74V109"/>
+      <path d="M229 156H330"/>
+      <path d="M510 156H611"/>
+      <path d="M700 291V322"/>
+    </g>
+    <g stroke="#15409e" stroke-width="2.5" fill="#fff" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="140" cy="156" r="35" stroke="#a2b9e8" stroke-dasharray="3 5"/>
+      <circle cx="140" cy="156" r="21"/>
+      <path d="M140 111V137M95 156H121M140 175V201M159 156H185"/>
+      <circle cx="140" cy="156" r="7" fill="#fa5522" stroke="none"/>
+      <path d="M373 171Q409 161 414 120Q437 136 467 147L431 157L407 188L409 164Z" fill="#e1ebff"/>
+      <path d="M373 171L431 157L414 120M467 147L409 164M407 188L431 157"/>
+      <circle cx="431" cy="157" r="5" fill="#fa5522" stroke="none"/>
+      <path d="M667 127H721V181H667ZM685 127V181M703 127V181M667 145H721M667 163H721" stroke-width="2"/>
+      <path d="M686 146H702V162H686Z" fill="#ff602c" stroke="none"/>
+      <circle cx="709" cy="163" r="23" fill="none" stroke-width="3"/>
+      <path d="M726 180L743 197" stroke-width="6"/>
+    </g>
+    <g text-anchor="middle" font-weight="bold" font-size="22" fill="#103582">
+      <text x="140" y="228">Theory Questions</text>
+      <text x="420" y="228">Theory Birds</text>
+      <text x="700" y="228">Theory Frogs</text>
+    </g>
+    <g text-anchor="middle" font-size="18">
+      <text x="140" y="256">Which decision could<tspan x="140" dy="23">change the design?</tspan></text>
+      <text x="420" y="256">Propose a new model.<tspan x="420" dy="23">State when it works.</tspan></text>
+      <text x="700" y="256">Test it on a fresh case.<tspan x="700" dy="23">Change one requirement.</tspan></text>
+    </g>
+    <rect x="20" y="331" width="800" height="65" rx="10" fill="#fff" stroke="#b6c8ed"/>
+    <path d="M45 365L53 373L68 354" fill="none" stroke="#e94b17" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="84" y="371" font-size="20" font-weight="bold">Compare answers and costs.</text>
+    <text x="795" y="370" font-size="18" text-anchor="end">Keep the result or revise the model.</text>
+    <path d="M420 331V297" fill="none" stroke="#15409e" stroke-dasharray="4 4" stroke-width="2" marker-end="url(#arrow)"/>
+  </g>
+</svg>

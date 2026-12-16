@@ -1,0 +1,49 @@
+<dialog id="reader" aria-labelledby="reader-title">
+  <div class="reader-shell">
+    <header class="reader-bar">
+      <button class="quiet" type="button" aria-label="Previous document" id="reader-back">{{ icon("back") }}</button>
+      <a href="#library" class="reader-home">{{ icon("page") }}<span>Library</span></a>
+      <span class="reader-name" id="reader-title">Study files</span>
+      <button type="button" id="reader-search" class="quiet" aria-label="Search library">{{ icon("magnify") }}</button>
+      <button type="button" id="reader-dismiss" class="quiet" aria-label="Close library">{{icon("x")}}</button>
+    </header>
+    <div class="reader-scroll" id="reader-scroll" tabindex="-1">
+      <section id="catalog" class="catalog" hidden aria-labelledby="catalog-title">
+        <h2 id="catalog-title">Study library</h2>
+        <div class="query-row">{{ icon("magnify") }}<input id="query" type="search" aria-label="Search documents and code" placeholder="Search reports, sources and proofs…" autocomplete="off" spellcheck="false"></div>
+        <div class="filters">
+          <label><span>Collection</span><span class="select"><select id="library-kind">
+            <option value="">All collections</option>
+            {% for cat in ['Overview','Research','Skills','Experiments','Lean','Evaluations','Testbed','Evidence','Tests','Tools','Film & credits'] %}
+            <option value="{{ cat }}">{{ cat }}</option>
+            {% endfor %}
+          </select>{{ icon('down') }}</span></label>
+          <label><span>Format</span><span class="select"><select id="library-type">
+            <option value="">All formats</option>
+            {% for kind in docs.values()|map(attribute="kind")|unique|sort %}<option>{{ kind }}</option>{% endfor %}
+          </select>{{ icon('down') }}</span></label>
+        </div>
+        <div class="catalog-summary"><span id="results-count" role="status"></span><button type="button" class="quiet" id="reset-search">Clear filters</button></div>
+        <div id="results"></div>
+        <button id="more-docs" type="button" class="small-action">Show more files {{ icon('down') }}</button>
+      </section>
+      <section id="read-paper" class="document" hidden aria-label="Document reader">
+        <aside class="article-menu">
+          <div class="menu-tools">
+            <button type="button" id="article-raw" class="quiet">{{ icon("source") }}<span>Source</span></button>
+            <button type="button" id="article-copy" class="quiet">{{ icon("copy") }}Copy</button>
+            <button type="button" id="article-save" class="quiet">{{ icon("download") }}Save</button>
+          </div>
+          <nav id="paper-contents" aria-label="In this document"></nav>
+          <div id="related"></div>
+        </aside>
+        <div class="reading">
+          <div id="paper-path" class="path"></div>
+          <article id="paper-text" class="prose"></article>
+          <div id="article-foot"><button type="button" id="reader-top" class="quiet">{{ icon('up') }}Document start</button><a href="#library" class="quiet">{{icon("magnify")}}Browse library</a></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div role="status" id="reader-toast" class="toast"></div>
+</dialog>

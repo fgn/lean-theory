@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="354" viewBox="0 0 840 354" role="img" aria-labelledby="title desc">
+  <title id="title">Choose a skill and give it a problem</title>
+  <desc id="desc">Start with $theory-builder and a question. Optional settings specify the target and time budget. Call theory-questions, theory-birds or theory-frogs directly for a single task.</desc>
+  <rect width="840" height="354" rx="18" fill="#f4f7ff"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#163b90">
+    <text x="42" y="36">Skill</text>
+    <text x="277" y="36">Optional settings</text>
+    <text x="666" y="36">Your question</text>
+    <rect x="20" y="65" width="800" height="102" rx="10" fill="#10285c"/>
+    <g fill="none" stroke="#6383c8" stroke-width="2">
+      <path d="M63 44V80M345 44V80M728 44V129H622"/>
+    </g>
+    <circle cx="63" cy="80" r="4" fill="#ff8657"/>
+    <circle cx="345" cy="80" r="4" fill="#b5d5ff"/>
+    <circle cx="622" cy="129" r="4" fill="#fff"/>
+  </g>
+  <g font-family="DejaVu Sans Mono, Consolas, monospace" font-size="20">
+    <text x="42" y="107" fill="#ff9e74" font-weight="bold">$theory-builder</text>
+    <text x="249" y="107" fill="#b5d5ff">target=theory budget=30m</text>
+    <text x="42" y="141" fill="#fff">What must a scheduler remember to count ties?</text>
+    <g font-size="19" fill="#123886" font-weight="bold">
+      <text x="44" y="217">$theory-questions</text>
+      <text x="44" y="269">$theory-birds</text>
+      <text x="44" y="321">$theory-frogs</text>
+    </g>
+  </g>
+  <g stroke="#c7d4ee"><path d="M42 237H798M42 289H798"/></g>
+  <g fill="none" stroke="#ed582a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M274 211H297M291 205L297 211L291 217M274 263H297M291 257L297 263L291 269M274 315H297M291 309L297 315L291 321"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#102c60">
+    <text x="330" y="217">Which new request would change the design?</text>
+    <text x="330" y="269">Find two ways to represent the schedule.</text>
+    <text x="330" y="321">Find the smallest case that breaks this rule.</text>
+  </g>
+</svg>

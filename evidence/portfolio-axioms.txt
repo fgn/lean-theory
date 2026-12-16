@@ -1,0 +1,763 @@
+Entry 1
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Candidate.correct : ∀ (ws : List Domain.Worker), Candidate.accept (List.map Candidate.encode ws) = Domain.publish ws
+'Candidate.correct' depends on axioms: [propext, Quot.sound]
+Candidate.accept_append : ∀ (xs ys : List Candidate.Code),
+  Candidate.accept (xs ++ ys) =
+    (Candidate.accept xs && ys.all Domain.permits || xs.all Domain.permits && Candidate.accept ys)
+'Candidate.accept_append' depends on axioms: [propext]
+@Candidate.accept_perm : ∀ {xs ys : List Candidate.Code}, xs.Perm ys → Candidate.accept xs = Candidate.accept ys
+'Candidate.accept_perm' depends on axioms: [propext, Quot.sound]
+Candidate.replace_iff : ∀ (x y : Candidate.Code),
+  (∀ (l r : List Candidate.Code), Candidate.accept (l ++ x :: r) = Candidate.accept (l ++ y :: r)) ↔
+    Domain.permits x = Domain.permits y ∧ (x == Domain.Worker.proof) = (y == Domain.Worker.proof)
+'Candidate.replace_iff' depends on axioms: [propext]
+Candidate.collapse_blockers : ∀ (ws : List Candidate.Code),
+  Candidate.accept (List.map (fun w => if Domain.permits w = true then w else Domain.Worker.running) ws) =
+    Candidate.accept ws
+'Candidate.collapse_blockers' depends on axioms: [propext, Quot.sound]
+@Candidate.three_distinct : ∀ {α : Type} (e : Domain.Worker → α) (d : List α → Bool),
+  (∀ (ws : List Domain.Worker), d (List.map e ws) = Domain.publish ws) →
+    e Domain.Worker.proof ≠ e Domain.Worker.cancelled ∧
+      e Domain.Worker.proof ≠ e Domain.Worker.crashed ∧ e Domain.Worker.cancelled ≠ e Domain.Worker.crashed
+'Candidate.three_distinct' depends on axioms: [propext]
+Candidate.parse_tag : ∀ (w : Domain.Worker), Candidate.parse? (Candidate.tag w) = some (Candidate.encode w)
+'Candidate.parse_tag' does not depend on any axioms
+Candidate.decideWorkers_correct : ∀ (ws : List Domain.Worker),
+  Candidate.decideWorkers (List.map Candidate.tag ws) = Domain.publish ws
+'Candidate.decideWorkers_correct' depends on axioms: [propext, Quot.sound]
+Pine.splitWorker : ∀ (l r : List Domain.Worker) (w : Domain.Worker),
+  Domain.publish (l ++ w :: r) =
+    (Domain.publish [w] && (l ++ r).all Domain.permits || Domain.permits w && Domain.publish (l ++ r))
+'Pine.splitWorker' depends on axioms: [propext, Quot.sound]
+Pine.cancelledCase : ∀ (l r : List Domain.Worker),
+  Domain.publish (l ++ Domain.Worker.cancelled :: r) = Domain.publish (l ++ r)
+'Pine.cancelledCase' depends on axioms: [propext, Quot.sound]
+Pine.proofCase : ∀ (l r : List Domain.Worker),
+  Domain.publish (l ++ Domain.Worker.proof :: r) = ((l ++ r).all Domain.permits || Domain.publish (l ++ r))
+'Pine.proofCase' depends on axioms: [propext, Quot.sound]
+Pine.preserves : ∀ (l r : List Domain.Worker),
+  Domain.publish (l ++ Domain.Worker.cancelled :: r) = true → Domain.publish (l ++ Domain.Worker.proof :: r) = true
+'Pine.preserves' depends on axioms: [propext, Quot.sound]
+Pine.peers : ∀ (ws : List Domain.Worker),
+  Domain.publish ws = false ∧ ws.all Domain.permits = true ↔ ∀ (w : Domain.Worker), w ∈ ws → w = Domain.Worker.cancelled
+'Pine.peers' depends on axioms: [propext, Quot.sound]
+Pine.gainIff : ∀ (l r : List Domain.Worker),
+  Domain.publish (l ++ Domain.Worker.cancelled :: r) = false ∧ Domain.publish (l ++ Domain.Worker.proof :: r) = true ↔
+    ∀ (w : Domain.Worker), w ∈ l ++ r → w = Domain.Worker.cancelled
+'Pine.gainIff' depends on axioms: [propext, Quot.sound]
+Pine.strictGain : Domain.publish [Domain.Worker.cancelled] = false ∧ Domain.publish [Domain.Worker.proof] = true
+'Pine.strictGain' depends on axioms: [propext, Quot.sound]
+Pine.unchangedRefusal : Domain.publish [Domain.Worker.cancelled, Domain.Worker.crashed] = false ∧
+  Domain.publish [Domain.Worker.proof, Domain.Worker.crashed] = false
+'Pine.unchangedRefusal' does not depend on any axioms
+Pine.unchangedSuccess : Domain.publish [Domain.Worker.proof, Domain.Worker.cancelled] = true ∧
+  Domain.publish [Domain.Worker.proof, Domain.Worker.proof] = true
+'Pine.unchangedSuccess' does not depend on any axioms
+Pine.proofOnlyFails : ([Domain.Worker.proof, Domain.Worker.crashed].any fun x => x == Domain.Worker.proof) = true ∧
+  Domain.publish [Domain.Worker.proof, Domain.Worker.crashed] = false
+'Pine.proofOnlyFails' does not depend on any axioms
+PineChange.running_correct : ∀ (ws : List Domain.Worker),
+  PineChange.anyRunning (List.map Candidate.encode ws) = true ↔ Domain.Worker.running ∈ ws
+'PineChange.running_correct' depends on axioms: [propext, Quot.sound]
+PineChange.running_after_veto : Candidate.accept
+      (List.map Candidate.encode [Domain.Worker.crashed, Domain.Worker.running]) =
+    false ∧
+  PineChange.anyRunning (List.map Candidate.encode [Domain.Worker.crashed, Domain.Worker.running]) = true ∧
+    PineChange.anyRunning (List.map Candidate.encode [Domain.Worker.crashed, Domain.Worker.crashed]) = false
+'PineChange.running_after_veto' depends on axioms: [propext, Quot.sound]
+PineChange.collapsed_correct : ∀ (ws : List Domain.Worker),
+  Candidate.accept (List.map PineChange.blockerCollapse (List.map Candidate.encode ws)) = Domain.publish ws
+'PineChange.collapsed_correct' depends on axioms: [propext, Quot.sound]
+PineChange.noCollapsedDecoder : ¬∃ d,
+    ∀ (ws : List Domain.Worker),
+      d (List.map PineChange.blockerCollapse (List.map Candidate.encode ws)) = true ↔ Domain.Worker.running ∈ ws
+'PineChange.noCollapsedDecoder' depends on axioms: [propext]
+PineChange.repair_range : ∀ (c : Candidate.Code),
+  PineChange.repair c = Domain.Worker.proof ∨
+    PineChange.repair c = Domain.Worker.cancelled ∨
+      PineChange.repair c = Domain.Worker.running ∨ PineChange.repair c = Domain.Worker.crashed
+'PineChange.repair_range' does not depend on any axioms
+PineChange.repair_correct : ∀ (ws : List Domain.Worker),
+  Candidate.accept (List.map PineChange.repair (List.map Candidate.encode ws)) = Domain.publish ws ∧
+    (PineChange.anyRunning (List.map PineChange.repair (List.map Candidate.encode ws)) = true ↔
+      Domain.Worker.running ∈ ws)
+'PineChange.repair_correct' depends on axioms: [propext, Quot.sound]
+@PineChange.four_distinct : ∀ {α : Type} (e : Domain.Worker → α) (pub run : List α → Bool),
+  (∀ (ws : List Domain.Worker), pub (List.map e ws) = Domain.publish ws) →
+    (∀ (ws : List Domain.Worker), run (List.map e ws) = true ↔ Domain.Worker.running ∈ ws) →
+      e Domain.Worker.proof ≠ e Domain.Worker.cancelled ∧
+        e Domain.Worker.proof ≠ e Domain.Worker.crashed ∧
+          e Domain.Worker.cancelled ≠ e Domain.Worker.crashed ∧
+            e Domain.Worker.running ≠ e Domain.Worker.proof ∧
+              e Domain.Worker.running ≠ e Domain.Worker.cancelled ∧ e Domain.Worker.running ≠ e Domain.Worker.crashed
+'PineChange.four_distinct' depends on axioms: [propext]
+PineChange.allowed_iff : ∀ (ws : List Domain.Worker),
+  Domain.publish ws = true ↔ ws.all Domain.permits = true ∧ 0 < List.count Domain.Worker.proof ws
+'PineChange.allowed_iff' depends on axioms: [propext, Quot.sound]
+PineChange.robust_correct : ∀ (ws : List Domain.Worker),
+  PineChange.robust (List.map Candidate.encode ws) = true ↔ PineChange.stable ws
+'PineChange.robust_correct' depends on axioms: [propext, Quot.sound]
+PineChange.collision : PineChange.answers [Domain.Worker.proof] =
+    PineChange.answers [Domain.Worker.proof, Domain.Worker.proof] ∧
+  PineChange.robust [Domain.Worker.proof] = false ∧
+    PineChange.robust [Domain.Worker.proof, Domain.Worker.proof] = true ∧
+      PineChange.answers [Domain.Worker.proof, Domain.Worker.cancelled] =
+          PineChange.answers [Domain.Worker.proof, Domain.Worker.proof] ∧
+        PineChange.robust [Domain.Worker.proof, Domain.Worker.cancelled] = false
+'PineChange.collision' does not depend on any axioms
+@PineChange.collision_lower_bound : ∀ {xs ys : List Candidate.Code},
+  PineChange.answers xs = PineChange.answers ys → PineChange.robust ys = true → 1 ≤ xs.length ∧ 2 ≤ ys.length
+'PineChange.collision_lower_bound' depends on axioms: [propext, Quot.sound]
+PineChange.noAnswerDecoder : ¬∃ d, ∀ (cs : List Candidate.Code), d (PineChange.answers cs) = PineChange.robust cs
+'PineChange.noAnswerDecoder' does not depend on any axioms
+Checked axiom reports for 30 declarations.
+
+Entry 2
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Candidate.merge_assoc : ∀ (a b c : Candidate.Code),
+  Candidate.merge (Candidate.merge a b) c = Candidate.merge a (Candidate.merge b c)
+'Candidate.merge_assoc' depends on axioms: [propext]
+Candidate.merge_comm : ∀ (a b : Candidate.Code), Candidate.merge a b = Candidate.merge b a
+'Candidate.merge_comm' depends on axioms: [propext]
+Candidate.merge_idem : ∀ (a : Candidate.Code), Candidate.merge a a = a
+'Candidate.merge_idem' depends on axioms: [propext]
+Candidate.merge_left : ∀ (a : Candidate.Code), Candidate.merge Candidate.Code.needsProof a = a
+'Candidate.merge_left' depends on axioms: [propext]
+Candidate.merge_right : ∀ (a : Candidate.Code), Candidate.merge a Candidate.Code.needsProof = a
+'Candidate.merge_right' depends on axioms: [propext]
+Candidate.block_left : ∀ (a : Candidate.Code), Candidate.merge Candidate.Code.blocked a = Candidate.Code.blocked
+'Candidate.block_left' depends on axioms: [propext]
+Candidate.block_right : ∀ (a : Candidate.Code), Candidate.merge a Candidate.Code.blocked = Candidate.Code.blocked
+'Candidate.block_right' depends on axioms: [propext]
+Candidate.summarize_append : ∀ (xs ys : List Candidate.Code),
+  Candidate.summarize (xs ++ ys) = Candidate.merge (Candidate.summarize xs) (Candidate.summarize ys)
+'Candidate.summarize_append' depends on axioms: [propext, Quot.sound]
+Candidate.summarize_nil : Candidate.summarize [] = Candidate.Code.needsProof
+'Candidate.summarize_nil' depends on axioms: [propext]
+Candidate.summarize_one : ∀ (c : Candidate.Code), Candidate.summarize [c] = c
+'Candidate.summarize_one' depends on axioms: [propext]
+Candidate.summarize_cons : ∀ (c : Candidate.Code) (cs : List Candidate.Code),
+  Candidate.summarize (c :: cs) = Candidate.merge c (Candidate.summarize cs)
+'Candidate.summarize_cons' depends on axioms: [propext, Quot.sound]
+@Candidate.summarize_perm : ∀ {xs ys : List Candidate.Code},
+  xs.Perm ys → Candidate.summarize xs = Candidate.summarize ys
+'Candidate.summarize_perm' depends on axioms: [propext, Quot.sound]
+Candidate.summary_append : ∀ (xs ys : List Domain.Worker),
+  Candidate.summary (xs ++ ys) = Candidate.merge (Candidate.summary xs) (Candidate.summary ys)
+'Candidate.summary_append' depends on axioms: [propext, Quot.sound]
+Candidate.summary_one : ∀ (w : Domain.Worker), Candidate.summary [w] = Candidate.encode w
+'Candidate.summary_one' depends on axioms: [propext, Quot.sound]
+Candidate.decision_spec : ∀ (ws : List Domain.Worker),
+  Candidate.decision (List.map Candidate.encode ws) = Domain.publish ws
+'Candidate.decision_spec' depends on axioms: [propext, Quot.sound]
+Candidate.profile_spec : ∀ (ws : List Domain.Worker), Candidate.profile ws = Candidate.tests (Candidate.summary ws)
+'Candidate.profile_spec' depends on axioms: [propext, Quot.sound]
+Candidate.profile_iff : ∀ (xs ys : List Domain.Worker),
+  Candidate.profile xs = Candidate.profile ys ↔ Candidate.summary xs = Candidate.summary ys
+'Candidate.profile_iff' depends on axioms: [propext, Quot.sound]
+Candidate.summary_iff : ∀ (xs ys : List Domain.Worker),
+  Candidate.summary xs = Candidate.summary ys ↔
+    ∀ (l r : List Domain.Worker), Domain.publish (l ++ xs ++ r) = Domain.publish (l ++ ys ++ r)
+'Candidate.summary_iff' depends on axioms: [propext, Quot.sound]
+Candidate.encode_iff : ∀ (x y : Domain.Worker),
+  Candidate.encode x = Candidate.encode y ↔
+    ∀ (l r : List Domain.Worker), Domain.publish (l ++ x :: r) = Domain.publish (l ++ y :: r)
+'Candidate.encode_iff' depends on axioms: [propext, Quot.sound]
+@Candidate.recover_encode : ∀ {α : Type u_1} {send : Domain.Worker → α} {read : List α → Bool},
+  Candidate.Exact send read →
+    ∀ (w : Domain.Worker), Candidate.recover read (send Domain.Worker.proof) (send w) = Candidate.encode w
+'Candidate.recover_encode' does not depend on any axioms
+@Candidate.exact_iff : ∀ {α : Type u_1} (send : Domain.Worker → α),
+  (∃ read, Candidate.Exact send read) ↔ ∃ f, ∀ (w : Domain.Worker), f (send w) = Candidate.encode w
+'Candidate.exact_iff' depends on axioms: [propext, Quot.sound]
+@Candidate.necessary : ∀ {α : Type u_1} {send : Domain.Worker → α} {read : List α → Bool},
+  Candidate.Exact send read → ∀ {x y : Domain.Worker}, send x = send y → Candidate.encode x = Candidate.encode y
+'Candidate.necessary' does not depend on any axioms
+@Candidate.lower_bound : ∀ {α : Type u_1} {send : Domain.Worker → α} {read : List α → Bool},
+  Candidate.Exact send read →
+    send Domain.Worker.proof ≠ send Domain.Worker.cancelled ∧
+      send Domain.Worker.proof ≠ send Domain.Worker.crashed ∧ send Domain.Worker.cancelled ≠ send Domain.Worker.crashed
+'Candidate.lower_bound' does not depend on any axioms
+Candidate.no_bool : ∀ (send : Domain.Worker → Bool) (read : List Bool → Bool), ¬Candidate.Exact send read
+'Candidate.no_bool' depends on axioms: [propext]
+@Candidate.recoverable_iff : ∀ {β : Type u_1} (q : List Domain.Worker → β),
+  Candidate.Recoverable q ↔
+    ∀ (l r : List Domain.Worker),
+      q (l ++ Domain.Worker.running :: r) = q (l ++ Domain.Worker.crashed :: r) ∧
+        q (l ++ Domain.Worker.crashed :: r) = q (l ++ Domain.Worker.refuted :: r)
+'Candidate.recoverable_iff' depends on axioms: [propext]
+Candidate.cannot_detect_running : ¬Candidate.Recoverable fun ws => ws.any fun x => x == Domain.Worker.running
+'Candidate.cannot_detect_running' depends on axioms: [propext]
+Candidate.cannot_detect_refuted : ¬Candidate.Recoverable fun ws => ws.any fun x => x == Domain.Worker.refuted
+'Candidate.cannot_detect_refuted' depends on axioms: [propext]
+@Candidate.joint_distinction : ∀ {α : Type u_1} {send : Domain.Worker → α} {read running refuted : List α → Bool},
+  Candidate.Exact send read →
+    (∀ (ws : List Domain.Worker), running (List.map send ws) = ws.any fun x => x == Domain.Worker.running) →
+      (∀ (ws : List Domain.Worker), refuted (List.map send ws) = ws.any fun x => x == Domain.Worker.refuted) →
+        ∀ {x y : Domain.Worker}, send x = send y → x = y
+'Candidate.joint_distinction' depends on axioms: [propext]
+Candidate.parse_token : ∀ (w : Domain.Worker), Candidate.parseWorker (Candidate.token w) = some w
+'Candidate.parse_token' does not depend on any axioms
+Candidate.evaluate_spec : ∀ (ws : List Domain.Worker),
+  Candidate.evaluate (List.map Candidate.token ws) = some (Domain.publish ws)
+'Candidate.evaluate_spec' depends on axioms: [propext, Quot.sound]
+Candidate.proof_cancelled : Candidate.decision
+    (List.map Candidate.encode [Domain.Worker.proof, Domain.Worker.cancelled]) =
+  true
+'Candidate.proof_cancelled' depends on axioms: [propext]
+Candidate.proof_crashed : Candidate.decision (List.map Candidate.encode [Domain.Worker.proof, Domain.Worker.crashed]) =
+  false
+'Candidate.proof_crashed' depends on axioms: [propext]
+Candidate.empty : Candidate.decision [] = false
+'Candidate.empty' depends on axioms: [propext]
+Lime.atWorker : ∀ (l r : List Domain.Worker) (w : Domain.Worker),
+  Domain.publish (l ++ w :: r) = Candidate.answer (Candidate.merge (Candidate.encode w) (Candidate.summary (l ++ r)))
+'Lime.atWorker' depends on axioms: [propext, Quot.sound]
+Lime.replace_preserves : ∀ (l r : List Domain.Worker),
+  Domain.publish (l ++ Domain.Worker.cancelled :: r) = true → Domain.publish (l ++ Domain.Worker.proof :: r) = true
+'Lime.replace_preserves' depends on axioms: [propext, Quot.sound]
+Lime.gain_code : ∀ (l r : List Domain.Worker),
+  Domain.publish (l ++ Domain.Worker.cancelled :: r) = false ∧ Domain.publish (l ++ Domain.Worker.proof :: r) = true ↔
+    Candidate.summary (l ++ r) = Candidate.Code.needsProof
+'Lime.gain_code' depends on axioms: [propext, Quot.sound]
+Lime.needs_cons : ∀ (w : Domain.Worker) (c : Candidate.Code),
+  Candidate.merge (Candidate.encode w) c = Candidate.Code.needsProof ↔
+    w = Domain.Worker.cancelled ∧ c = Candidate.Code.needsProof
+'Lime.needs_cons' depends on axioms: [propext]
+Lime.needs_iff : ∀ (ws : List Domain.Worker),
+  Candidate.summary ws = Candidate.Code.needsProof ↔ ∀ (w : Domain.Worker), w ∈ ws → w = Domain.Worker.cancelled
+'Lime.needs_iff' depends on axioms: [propext, Quot.sound]
+Lime.gain_iff : ∀ (l r : List Domain.Worker),
+  Domain.publish (l ++ Domain.Worker.cancelled :: r) = false ∧ Domain.publish (l ++ Domain.Worker.proof :: r) = true ↔
+    ∀ (w : Domain.Worker), w ∈ l ++ r → w = Domain.Worker.cancelled
+'Lime.gain_iff' depends on axioms: [propext, Quot.sound]
+Lime.strict_gain : Domain.publish [Domain.Worker.cancelled] = false ∧ Domain.publish [Domain.Worker.proof] = true
+'Lime.strict_gain' depends on axioms: [propext, Quot.sound]
+Lime.unchanged_refusal : Domain.publish [Domain.Worker.cancelled, Domain.Worker.crashed] = false ∧
+  Domain.publish [Domain.Worker.proof, Domain.Worker.crashed] = false
+'Lime.unchanged_refusal' does not depend on any axioms
+Lime.proof_with_cancel : Domain.publish [Domain.Worker.proof, Domain.Worker.cancelled] = true
+'Lime.proof_with_cancel' depends on axioms: [propext, Quot.sound]
+Lime.wrong_any_proof : have ws := [Domain.Worker.proof, Domain.Worker.crashed];
+(ws.any fun x => x == Domain.Worker.proof) = true ∧ Domain.publish ws = false
+'Lime.wrong_any_proof' does not depend on any axioms
+LimeChange.noRecovery : ¬Candidate.Recoverable LimeChange.anyRunning
+'LimeChange.noRecovery' depends on axioms: [propext]
+LimeChange.noDecoder : ¬∃ read,
+    ∀ (ws : List Domain.Worker), read (List.map Candidate.encode ws) = LimeChange.anyRunning ws
+'LimeChange.noDecoder' depends on axioms: [propext]
+LimeChange.otherVeto : have a := [Domain.Worker.refuted, Domain.Worker.running];
+have b := [Domain.Worker.refuted, Domain.Worker.crashed];
+List.map Candidate.encode a = List.map Candidate.encode b ∧
+  Domain.publish a = false ∧ Domain.publish b = false ∧ LimeChange.anyRunning a = true ∧ LimeChange.anyRunning b = false
+'LimeChange.otherVeto' does not depend on any axioms
+LimeChange.singletonCollision : List.map Candidate.encode [Domain.Worker.running] =
+    List.map Candidate.encode [Domain.Worker.crashed] ∧
+  LimeChange.anyRunning [Domain.Worker.running] ≠ LimeChange.anyRunning [Domain.Worker.crashed]
+'LimeChange.singletonCollision' does not depend on any axioms
+LimeChange.forget_refine : LimeChange.forget ∘ LimeChange.refineReport = Candidate.encode
+'LimeChange.forget_refine' depends on axioms: [Quot.sound]
+LimeChange.running_refine : (fun r => r == LimeChange.Report.running) ∘ LimeChange.refineReport = fun w =>
+  w == Domain.Worker.running
+'LimeChange.running_refine' depends on axioms: [Quot.sound]
+LimeChange.observe_spec : ∀ (ws : List Domain.Worker),
+  LimeChange.observe (List.map LimeChange.refineReport ws) = (Domain.publish ws, LimeChange.anyRunning ws)
+'LimeChange.observe_spec' depends on axioms: [propext, Quot.sound]
+@LimeChange.necessary_report : ∀ {α : Type} {send : Domain.Worker → α} {read busy : List α → Bool},
+  Candidate.Exact send read →
+    (∀ (ws : List Domain.Worker), busy (List.map send ws) = LimeChange.anyRunning ws) →
+      ∀ {x y : Domain.Worker}, send x = send y → LimeChange.refineReport x = LimeChange.refineReport y
+'LimeChange.necessary_report' does not depend on any axioms
+@LimeChange.fourRequired : ∀ {α : Type} {send : Domain.Worker → α} {read busy : List α → Bool},
+  Candidate.Exact send read →
+    (∀ (ws : List Domain.Worker), busy (List.map send ws) = LimeChange.anyRunning ws) →
+      Function.Injective (send ∘ LimeChange.representative)
+'LimeChange.fourRequired' does not depend on any axioms
+LimeChange.twoReady_iff : ∀ (cs : List Candidate.Code),
+  LimeChange.twoReady cs = true ↔ 2 ≤ List.count Candidate.Code.ready cs
+'LimeChange.twoReady_iff' depends on axioms: [propext, Quot.sound]
+LimeChange.count_ready : ∀ (ws : List Domain.Worker),
+  List.count Candidate.Code.ready (List.map Candidate.encode ws) = List.count Domain.Worker.proof ws
+'LimeChange.count_ready' depends on axioms: [propext]
+LimeChange.publish_iff : ∀ (ws : List Domain.Worker),
+  Domain.publish ws = true ↔ ws.all Domain.permits = true ∧ 0 < List.count Domain.Worker.proof ws
+'LimeChange.publish_iff' depends on axioms: [propext, Quot.sound]
+LimeChange.survives_spec : ∀ (ws : List Domain.Worker),
+  LimeChange.survives (List.map Candidate.encode ws) = true ↔ LimeChange.Robust ws
+'LimeChange.survives_spec' depends on axioms: [propext, Quot.sound]
+LimeChange.maintenanceCollision : LimeChange.answers [Domain.Worker.proof] =
+    LimeChange.answers [Domain.Worker.proof, Domain.Worker.proof] ∧
+  ¬LimeChange.Robust [Domain.Worker.proof] ∧ LimeChange.Robust [Domain.Worker.proof, Domain.Worker.proof]
+'LimeChange.maintenanceCollision' depends on axioms: [propext, Quot.sound]
+LimeChange.sameLengthCollision : LimeChange.answers [Domain.Worker.proof, Domain.Worker.cancelled] =
+    LimeChange.answers [Domain.Worker.proof, Domain.Worker.proof] ∧
+  ¬LimeChange.Robust [Domain.Worker.proof, Domain.Worker.cancelled] ∧
+    LimeChange.Robust [Domain.Worker.proof, Domain.Worker.proof]
+'LimeChange.sameLengthCollision' depends on axioms: [propext, Quot.sound]
+LimeChange.noMaintenanceDecoder : ¬∃ decode,
+    ∀ (ws : List Domain.Worker), decode (LimeChange.answers ws) = true ↔ LimeChange.Robust ws
+'LimeChange.noMaintenanceDecoder' depends on axioms: [propext, Quot.sound]
+LimeChange.collision_minimum : ∀ (xs ys : List Domain.Worker),
+  LimeChange.answers xs = LimeChange.answers ys → LimeChange.Robust ys → 1 ≤ xs.length ∧ 2 ≤ ys.length
+'LimeChange.collision_minimum' depends on axioms: [propext, Quot.sound]
+Checked axiom reports for 60 declarations.
+
+Entry 3
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Candidate.neutral_merge : ∀ (c : Candidate.Code), Candidate.merge Candidate.Code.neutral c = c
+'Candidate.neutral_merge' depends on axioms: [propext]
+Candidate.merge_neutral : ∀ (c : Candidate.Code), Candidate.merge c Candidate.Code.neutral = c
+'Candidate.merge_neutral' depends on axioms: [propext]
+Candidate.blocked_merge : ∀ (c : Candidate.Code), Candidate.merge Candidate.Code.blocked c = Candidate.Code.blocked
+'Candidate.blocked_merge' depends on axioms: [propext]
+Candidate.merge_blocked : ∀ (c : Candidate.Code), Candidate.merge c Candidate.Code.blocked = Candidate.Code.blocked
+'Candidate.merge_blocked' depends on axioms: [propext]
+Candidate.merge_self : ∀ (c : Candidate.Code), Candidate.merge c c = c
+'Candidate.merge_self' depends on axioms: [propext]
+Candidate.merge_comm : ∀ (a b : Candidate.Code), Candidate.merge a b = Candidate.merge b a
+'Candidate.merge_comm' depends on axioms: [propext]
+Candidate.merge_assoc : ∀ (a b c : Candidate.Code),
+  Candidate.merge (Candidate.merge a b) c = Candidate.merge a (Candidate.merge b c)
+'Candidate.merge_assoc' depends on axioms: [propext]
+Candidate.summarize_nil : Candidate.summarize [] = Candidate.Code.neutral
+'Candidate.summarize_nil' depends on axioms: [propext]
+Candidate.resume : ∀ (cs : List Candidate.Code) (a : Candidate.Code),
+  List.foldl Candidate.merge a cs = Candidate.merge a (Candidate.summarize cs)
+'Candidate.resume' depends on axioms: [propext]
+Candidate.summarize_cons : ∀ (c : Candidate.Code) (cs : List Candidate.Code),
+  Candidate.summarize (c :: cs) = Candidate.merge c (Candidate.summarize cs)
+'Candidate.summarize_cons' depends on axioms: [propext]
+Candidate.summarize_append : ∀ (cs ds : List Candidate.Code),
+  Candidate.summarize (cs ++ ds) = Candidate.merge (Candidate.summarize cs) (Candidate.summarize ds)
+'Candidate.summarize_append' depends on axioms: [propext, Quot.sound]
+@Candidate.summarize_perm : ∀ {cs ds : List Candidate.Code},
+  cs.Perm ds → Candidate.summarize cs = Candidate.summarize ds
+'Candidate.summarize_perm' depends on axioms: [propext]
+Candidate.block_nil : Candidate.block [] = Candidate.Code.neutral
+'Candidate.block_nil' depends on axioms: [propext]
+Candidate.block_cons : ∀ (w : Domain.Worker) (ws : List Domain.Worker),
+  Candidate.block (w :: ws) = Candidate.merge (Candidate.encode w) (Candidate.block ws)
+'Candidate.block_cons' depends on axioms: [propext]
+Candidate.block_stream : ∀ (ws : List Domain.Worker),
+  Candidate.block ws = List.foldl (fun acc w => Candidate.merge acc (Candidate.encode w)) Candidate.Code.neutral ws
+'Candidate.block_stream' depends on axioms: [propext]
+Candidate.block_append : ∀ (xs ys : List Domain.Worker),
+  Candidate.block (xs ++ ys) = Candidate.merge (Candidate.block xs) (Candidate.block ys)
+'Candidate.block_append' depends on axioms: [propext, Quot.sound]
+@Candidate.block_perm : ∀ {xs ys : List Domain.Worker}, xs.Perm ys → Candidate.block xs = Candidate.block ys
+'Candidate.block_perm' depends on axioms: [propext, Quot.sound]
+Candidate.summarize_grouped : ∀ (parts : List (List Candidate.Code)),
+  Candidate.summarize (List.map Candidate.summarize parts) = Candidate.summarize parts.flatten
+'Candidate.summarize_grouped' depends on axioms: [propext, Quot.sound]
+Candidate.grouped : ∀ (parts : List (List Domain.Worker)),
+  Candidate.summarize (List.map Candidate.block parts) = Candidate.block parts.flatten
+'Candidate.grouped' depends on axioms: [propext, Quot.sound]
+Candidate.block_spec : ∀ (ws : List Domain.Worker),
+  Candidate.block ws =
+    if ws.all Domain.permits = true then
+      if (ws.any fun x => x == Domain.Worker.proof) = true then Candidate.Code.ready else Candidate.Code.neutral
+    else Candidate.Code.blocked
+'Candidate.block_spec' depends on axioms: [propext]
+Candidate.accept_block : ∀ (ws : List Domain.Worker), Candidate.accept (Candidate.block ws) = Domain.publish ws
+'Candidate.accept_block' depends on axioms: [propext]
+Candidate.correct : ∀ (ws : List Domain.Worker), Candidate.run (List.map Candidate.encode ws) = Domain.publish ws
+'Candidate.correct' depends on axioms: [propext]
+Candidate.grouped_correct : ∀ (parts : List (List Domain.Worker)),
+  Candidate.run (List.map Candidate.block parts) = Domain.publish parts.flatten
+'Candidate.grouped_correct' depends on axioms: [propext, Quot.sound]
+Candidate.recover_block : ∀ (xs : List Domain.Worker),
+  Candidate.recover (Domain.publish xs) (Domain.publish (xs ++ [Domain.Worker.proof])) = Candidate.block xs
+'Candidate.recover_block' depends on axioms: [propext, Quot.sound]
+@Candidate.factor : ∀ {α : Type u_1} (pack : List Domain.Worker → α) (join : α → α → α) (finish : α → Bool),
+  (∀ (xs ys : List Domain.Worker), pack (xs ++ ys) = join (pack xs) (pack ys)) →
+    (∀ (xs : List Domain.Worker), finish (pack xs) = Domain.publish xs) →
+      ∃ read,
+        (∀ (xs : List Domain.Worker), read (pack xs) = Candidate.block xs) ∧
+          ∀ (xs ys : List Domain.Worker),
+            read (join (pack xs) (pack ys)) = Candidate.merge (read (pack xs)) (read (pack ys))
+'Candidate.factor' depends on axioms: [propext, Quot.sound]
+Candidate.block_eq_iff : ∀ (xs ys : List Domain.Worker),
+  Candidate.block xs = Candidate.block ys ↔
+    ∀ (zs : List Domain.Worker), Domain.publish (xs ++ zs) = Domain.publish (ys ++ zs)
+'Candidate.block_eq_iff' depends on axioms: [propext, Quot.sound]
+Candidate.encode_eq_iff : ∀ (u v : Domain.Worker),
+  Candidate.encode u = Candidate.encode v ↔
+    ∀ (zs : List Domain.Worker), Domain.publish (u :: zs) = Domain.publish (v :: zs)
+'Candidate.encode_eq_iff' depends on axioms: [propext, Quot.sound]
+@Candidate.supports_iff : ∀ {α : Type u_1} (tag : Domain.Worker → α),
+  (∃ test, ∀ (ws : List Domain.Worker), test (List.map tag ws) = Domain.publish ws) ↔
+    ∃ read, ∀ (w : Domain.Worker), read (tag w) = Candidate.encode w
+'Candidate.supports_iff' depends on axioms: [propext, Quot.sound]
+Candidate.encode_representative : ∀ (c : Candidate.Code), Candidate.encode (Candidate.representative c) = c
+'Candidate.encode_representative' does not depend on any axioms
+@Candidate.three_required : ∀ {α : Type u_1} (tag : Domain.Worker → α) (test : List α → Bool),
+  (∀ (ws : List Domain.Worker), test (List.map tag ws) = Domain.publish ws) →
+    Function.Injective fun c => tag (Candidate.representative c)
+'Candidate.three_required' depends on axioms: [propext, Quot.sound]
+@Candidate.observation_iff : ∀ {β : Type u_1} (q : Domain.Worker → β),
+  (∃ read, ∀ (w : Domain.Worker), read (Candidate.encode w) = q w) ↔
+    q Domain.Worker.running = q Domain.Worker.crashed ∧ q Domain.Worker.refuted = q Domain.Worker.crashed
+'Candidate.observation_iff' does not depend on any axioms
+Candidate.proof_seen : ∀ (ws : List Domain.Worker),
+  ((List.map Candidate.encode ws).any fun x => x == Candidate.Code.ready) = ws.any fun x => x == Domain.Worker.proof
+'Candidate.proof_seen' does not depend on any axioms
+Candidate.proof_lost : ¬∃ read,
+    ∀ (ws : List Domain.Worker), read (Candidate.block ws) = ws.any fun x => x == Domain.Worker.proof
+'Candidate.proof_lost' depends on axioms: [propext]
+Candidate.refutation_lost : ¬∃ read,
+    ∀ (ws : List Domain.Worker), read (List.map Candidate.encode ws) = ws.any fun x => x == Domain.Worker.refuted
+'Candidate.refutation_lost' does not depend on any axioms
+Candidate.encodeName_correct : ∀ (w : Domain.Worker), Candidate.encodeName (Candidate.workerName w) = Candidate.encode w
+'Candidate.encodeName_correct' does not depend on any axioms
+Candidate.runNames_correct : ∀ (ws : List Domain.Worker),
+  Candidate.runNames (List.map Candidate.workerName ws) = Domain.publish ws
+'Candidate.runNames_correct' depends on axioms: [propext, Quot.sound]
+Ash.block_cons : ∀ (w : Domain.Worker) (ws : List Domain.Worker),
+  Candidate.block (w :: ws) = Candidate.merge (Candidate.encode w) (Candidate.block ws)
+'Ash.block_cons' depends on axioms: [propext, Quot.sound]
+Ash.at_position : ∀ (xs ys : List Domain.Worker) (w : Domain.Worker),
+  Domain.publish (xs ++ w :: ys) = Candidate.accept (Candidate.merge (Candidate.encode w) (Candidate.block (xs ++ ys)))
+'Ash.at_position' depends on axioms: [propext, Quot.sound]
+Ash.neutral_iff : ∀ (ws : List Domain.Worker),
+  Candidate.block ws = Candidate.Code.neutral ↔ ∀ (w : Domain.Worker), w ∈ ws → w = Domain.Worker.cancelled
+'Ash.neutral_iff' depends on axioms: [propext, Quot.sound]
+Ash.preserves : ∀ (xs ys : List Domain.Worker),
+  Domain.publish (xs ++ Domain.Worker.cancelled :: ys) = true → Domain.publish (xs ++ Domain.Worker.proof :: ys) = true
+'Ash.preserves' depends on axioms: [propext, Quot.sound]
+Ash.strict_gain : ∀ (xs ys : List Domain.Worker),
+  Domain.publish (xs ++ Domain.Worker.cancelled :: ys) = false ∧
+      Domain.publish (xs ++ Domain.Worker.proof :: ys) = true ↔
+    ∀ (w : Domain.Worker), w ∈ xs ++ ys → w = Domain.Worker.cancelled
+'Ash.strict_gain' depends on axioms: [propext, Quot.sound]
+Ash.gain_example : Domain.publish [Domain.Worker.cancelled] = false ∧ Domain.publish [Domain.Worker.proof] = true
+'Ash.gain_example' does not depend on any axioms
+Ash.unchanged_refusal : Domain.publish [Domain.Worker.cancelled, Domain.Worker.crashed] = false ∧
+  Domain.publish [Domain.Worker.proof, Domain.Worker.crashed] = false
+'Ash.unchanged_refusal' does not depend on any axioms
+Ash.unchanged_permission : Domain.publish [Domain.Worker.proof, Domain.Worker.cancelled] = true ∧
+  Domain.publish [Domain.Worker.proof, Domain.Worker.proof] = true
+'Ash.unchanged_permission' does not depend on any axioms
+AshChange.veto_collision : List.map Candidate.encode [Domain.Worker.refuted, Domain.Worker.running] =
+    List.map Candidate.encode [Domain.Worker.refuted, Domain.Worker.crashed] ∧
+  AshChange.answers [Domain.Worker.refuted, Domain.Worker.running] = (false, true) ∧
+    AshChange.answers [Domain.Worker.refuted, Domain.Worker.crashed] = (false, false)
+'AshChange.veto_collision' does not depend on any axioms
+AshChange.impossible : ¬∃ test, ∀ (ws : List Domain.Worker), test (List.map Candidate.encode ws) = AshChange.running ws
+'AshChange.impossible' does not depend on any axioms
+AshChange.repaired : ∀ (ws : List Domain.Worker), AshChange.test4 (List.map AshChange.encode4 ws) = AshChange.answers ws
+'AshChange.repaired' depends on axioms: [propext, Quot.sound]
+@AshChange.four_required : ∀ {α : Type u_1} (tag : Domain.Worker → α) (test : List α → Bool × Bool),
+  (∀ (ws : List Domain.Worker), test (List.map tag ws) = AshChange.answers ws) →
+    Function.Injective fun t => tag (AshChange.exampleWorker t)
+'AshChange.four_required' depends on axioms: [propext, Quot.sound]
+AshChange.publish_count : ∀ (ws : List Domain.Worker),
+  Domain.publish ws = true ↔ ws.all Domain.permits = true ∧ 0 < List.countP (fun x => x == Domain.Worker.proof) ws
+'AshChange.publish_count' depends on axioms: [propext, Quot.sound]
+AshChange.reserve_correct : ∀ (ws : List Domain.Worker),
+  AshChange.reserve (List.map Candidate.encode ws) = true ↔ AshChange.survives ws
+'AshChange.reserve_correct' depends on axioms: [propext, Quot.sound]
+AshChange.same_length_collision : AshChange.answers [Domain.Worker.proof, Domain.Worker.cancelled] =
+    AshChange.answers [Domain.Worker.proof, Domain.Worker.proof] ∧
+  ¬AshChange.survives [Domain.Worker.proof, Domain.Worker.cancelled] ∧
+    AshChange.survives [Domain.Worker.proof, Domain.Worker.proof]
+'AshChange.same_length_collision' depends on axioms: [propext, Quot.sound]
+AshChange.no_pair_decoder : ¬∃ test,
+    ∀ (ws : List Domain.Worker), test (AshChange.answers ws) = true ↔ AshChange.survives ws
+'AshChange.no_pair_decoder' depends on axioms: [propext, Quot.sound]
+Checked axiom reports for 52 declarations.
+
+Entry 4
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Candidate.merge_assoc : ∀ (a b c : Candidate.Code),
+  Candidate.merge (Candidate.merge a b) c = Candidate.merge a (Candidate.merge b c)
+'Candidate.merge_assoc' depends on axioms: [propext]
+Candidate.merge_comm : ∀ (a b : Candidate.Code), Candidate.merge a b = Candidate.merge b a
+'Candidate.merge_comm' depends on axioms: [propext]
+Candidate.merge_cancelled : ∀ (a : Candidate.Code), Candidate.merge a Candidate.Code.cancelled = a
+'Candidate.merge_cancelled' depends on axioms: [propext]
+Candidate.cancelled_merge : ∀ (a : Candidate.Code), Candidate.merge Candidate.Code.cancelled a = a
+'Candidate.cancelled_merge' depends on axioms: [propext]
+Candidate.merge_blocked : ∀ (a : Candidate.Code), Candidate.merge a Candidate.Code.blocked = Candidate.Code.blocked
+'Candidate.merge_blocked' depends on axioms: [propext]
+Candidate.blocked_merge : ∀ (a : Candidate.Code), Candidate.merge Candidate.Code.blocked a = Candidate.Code.blocked
+'Candidate.blocked_merge' depends on axioms: [propext]
+Candidate.merge_self : ∀ (a : Candidate.Code), Candidate.merge a a = a
+'Candidate.merge_self' depends on axioms: [propext]
+Candidate.summary_nil : Candidate.summary [] = Candidate.Code.cancelled
+'Candidate.summary_nil' depends on axioms: [propext]
+Candidate.summary_cons : ∀ (a : Candidate.Code) (cs : List Candidate.Code),
+  Candidate.summary (a :: cs) = Candidate.merge a (Candidate.summary cs)
+'Candidate.summary_cons' depends on axioms: [propext]
+Candidate.summary_append : ∀ (xs ys : List Candidate.Code),
+  Candidate.summary (xs ++ ys) = Candidate.merge (Candidate.summary xs) (Candidate.summary ys)
+'Candidate.summary_append' depends on axioms: [propext]
+@Candidate.summary_perm : ∀ {xs ys : List Candidate.Code}, xs.Perm ys → Candidate.summary xs = Candidate.summary ys
+'Candidate.summary_perm' depends on axioms: [propext]
+Candidate.summary_spec : ∀ (cs : List Candidate.Code),
+  Candidate.summary cs =
+    if cs.all Candidate.clear = true then
+      if (cs.any fun x => x == Candidate.Code.proof) = true then Candidate.Code.proof else Candidate.Code.cancelled
+    else Candidate.Code.blocked
+'Candidate.summary_spec' depends on axioms: [propext]
+Candidate.run_spec : ∀ (cs : List Candidate.Code),
+  Candidate.run cs = (cs.all Candidate.clear && cs.any fun x => x == Candidate.Code.proof)
+'Candidate.run_spec' depends on axioms: [propext]
+Candidate.run_iff : ∀ (cs : List Candidate.Code),
+  Candidate.run cs = true ↔ Candidate.Code.proof ∈ cs ∧ ¬Candidate.Code.blocked ∈ cs
+'Candidate.run_iff' depends on axioms: [propext, Quot.sound]
+Candidate.add_proof : ∀ (cs : List Candidate.Code), Candidate.run (Candidate.Code.proof :: cs) = cs.all Candidate.clear
+'Candidate.add_proof' depends on axioms: [propext]
+Candidate.run_correct : ∀ (ws : List Domain.Worker), Candidate.run (List.map Candidate.encode ws) = Domain.publish ws
+'Candidate.run_correct' depends on axioms: [propext, Quot.sound]
+Candidate.encode_eq_iff : ∀ (x y : Domain.Worker),
+  Candidate.encode x = Candidate.encode y ↔
+    ∀ (peers : List Domain.Worker), Domain.publish (x :: peers) = Domain.publish (y :: peers)
+'Candidate.encode_eq_iff' depends on axioms: [propext, Quot.sound]
+@Candidate.refines : ∀ {α : Type u_1} (e : Domain.Worker → α) (d : List α → Bool),
+  (∀ (ws : List Domain.Worker), d (List.map e ws) = Domain.publish ws) →
+    ∀ {x y : Domain.Worker}, e x = e y → Candidate.encode x = Candidate.encode y
+'Candidate.refines' depends on axioms: [propext, Quot.sound]
+@Candidate.three_required : ∀ {α : Type u_1} (e : Domain.Worker → α) (d : List α → Bool),
+  (∀ (ws : List Domain.Worker), d (List.map e ws) = Domain.publish ws) →
+    e Domain.Worker.proof ≠ e Domain.Worker.cancelled ∧
+      e Domain.Worker.proof ≠ e Domain.Worker.crashed ∧ e Domain.Worker.cancelled ≠ e Domain.Worker.crashed
+'Candidate.three_required' depends on axioms: [propext, Quot.sound]
+@Candidate.check_sound : ∀ {cs : List Candidate.Code} {r : Candidate.Receipt},
+  Candidate.check cs r = true → Candidate.summary cs = r.code
+'Candidate.check_sound' depends on axioms: [propext, Quot.sound]
+@Candidate.check_join : ∀ {xs ys : List Candidate.Code} {r s : Candidate.Receipt},
+  Candidate.check xs r = true →
+    Candidate.check ys s = true → Candidate.check (xs ++ ys) (Candidate.join xs.length r s) = true
+'Candidate.check_join' depends on axioms: [propext, Quot.sound]
+Candidate.check_issue : ∀ (cs : List Candidate.Code), Candidate.check cs (Candidate.issue cs) = true
+'Candidate.check_issue' depends on axioms: [propext, Quot.sound]
+Candidate.issue_append : ∀ (xs ys : List Candidate.Code),
+  Candidate.issue (xs ++ ys) = Candidate.join xs.length (Candidate.issue xs) (Candidate.issue ys)
+'Candidate.issue_append' depends on axioms: [propext, Quot.sound]
+Candidate.join_code : ∀ (n : Nat) (r s : Candidate.Receipt), (Candidate.join n r s).code = Candidate.merge r.code s.code
+'Candidate.join_code' depends on axioms: [propext]
+Candidate.issue_code : ∀ (cs : List Candidate.Code), (Candidate.issue cs).code = Candidate.summary cs
+'Candidate.issue_code' depends on axioms: [propext, Quot.sound]
+@Candidate.checked_publish : ∀ {ws : List Domain.Worker} {r : Candidate.Receipt},
+  Candidate.check (List.map Candidate.encode ws) r = true → (r.code == Candidate.Code.proof) = Domain.publish ws
+'Candidate.checked_publish' depends on axioms: [propext, Quot.sound]
+Candidate.check_workers : ∀ (ws : List Domain.Worker) (r : Candidate.Receipt),
+  Candidate.check (List.map Candidate.encode ws) r = true ↔
+    match r with
+    | Candidate.Receipt.proof i =>
+      ws[i]? = some Domain.Worker.proof ∧ ∀ (w : Domain.Worker), w ∈ ws → Domain.permits w = true
+    | Candidate.Receipt.cancelled => ∀ (w : Domain.Worker), w ∈ ws → w = Domain.Worker.cancelled
+    | Candidate.Receipt.blocked i => ∃ w, ws[i]? = some w ∧ Domain.permits w = false
+'Candidate.check_workers' depends on axioms: [propext, Quot.sound]
+Cedar.preserves : ∀ (l r : List Domain.Worker),
+  Domain.publish (l ++ Domain.Worker.cancelled :: r) = true → Domain.publish (l ++ Domain.Worker.proof :: r) = true
+'Cedar.preserves' depends on axioms: [propext, Quot.sound]
+Cedar.gain_iff : ∀ (l r : List Domain.Worker),
+  Domain.publish (l ++ Domain.Worker.cancelled :: r) = false ∧ Domain.publish (l ++ Domain.Worker.proof :: r) = true ↔
+    ∀ (w : Domain.Worker), w ∈ l ++ r → w = Domain.Worker.cancelled
+'Cedar.gain_iff' depends on axioms: [propext, Quot.sound]
+Cedar.strict_gain : Domain.publish [Domain.Worker.cancelled] = false ∧ Domain.publish [Domain.Worker.proof] = true
+'Cedar.strict_gain' does not depend on any axioms
+Cedar.unchanged_refusal : Domain.publish [Domain.Worker.cancelled, Domain.Worker.crashed] = false ∧
+  Domain.publish [Domain.Worker.proof, Domain.Worker.crashed] = false
+'Cedar.unchanged_refusal' does not depend on any axioms
+CedarChange.noRunningDecoder : ¬∃ d,
+    ∀ (ws : List Domain.Worker), d (List.map Candidate.encode ws) = CedarChange.anyRunning ws
+'CedarChange.noRunningDecoder' depends on axioms: [propext]
+CedarChange.vetoCollision : List.map Candidate.encode [Domain.Worker.running, Domain.Worker.refuted] =
+    List.map Candidate.encode [Domain.Worker.crashed, Domain.Worker.refuted] ∧
+  Domain.publish [Domain.Worker.running, Domain.Worker.refuted] = false ∧
+    Domain.publish [Domain.Worker.crashed, Domain.Worker.refuted] = false ∧
+      CedarChange.anyRunning [Domain.Worker.running, Domain.Worker.refuted] ≠
+        CedarChange.anyRunning [Domain.Worker.crashed, Domain.Worker.refuted]
+'CedarChange.vetoCollision' depends on axioms: [propext]
+CedarChange.recover_correct : ∀ (ws : List Domain.Worker),
+  CedarChange.recover (List.map CedarChange.enrich ws) = (Domain.publish ws, CedarChange.anyRunning ws)
+'CedarChange.recover_correct' depends on axioms: [propext, Quot.sound]
+@CedarChange.refines_both : ∀ {α : Type} (e : Domain.Worker → α) (d : List α → Bool × Bool),
+  (∀ (ws : List Domain.Worker), d (List.map e ws) = (Domain.publish ws, CedarChange.anyRunning ws)) →
+    ∀ {x y : Domain.Worker}, e x = e y → CedarChange.enrich x = CedarChange.enrich y
+'CedarChange.refines_both' depends on axioms: [propext, Quot.sound]
+CedarChange.withdrawal_correct : ∀ (ws : List Domain.Worker),
+  CedarChange.withdrawalTest (List.map Candidate.encode ws) = true ↔ CedarChange.robust ws
+'CedarChange.withdrawal_correct' depends on axioms: [propext, Quot.sound]
+CedarChange.aggregateCollision : (Domain.publish [Domain.Worker.proof], CedarChange.anyRunning [Domain.Worker.proof]) =
+    (Domain.publish [Domain.Worker.proof, Domain.Worker.proof],
+      CedarChange.anyRunning [Domain.Worker.proof, Domain.Worker.proof]) ∧
+  ¬CedarChange.robust [Domain.Worker.proof] ∧ CedarChange.robust [Domain.Worker.proof, Domain.Worker.proof]
+'CedarChange.aggregateCollision' depends on axioms: [propext, Quot.sound]
+CedarChange.sameLengthCollision : (Domain.publish [Domain.Worker.proof, Domain.Worker.cancelled],
+      CedarChange.anyRunning [Domain.Worker.proof, Domain.Worker.cancelled]) =
+    (Domain.publish [Domain.Worker.proof, Domain.Worker.proof],
+      CedarChange.anyRunning [Domain.Worker.proof, Domain.Worker.proof]) ∧
+  ¬CedarChange.robust [Domain.Worker.proof, Domain.Worker.cancelled] ∧
+    CedarChange.robust [Domain.Worker.proof, Domain.Worker.proof]
+'CedarChange.sameLengthCollision' depends on axioms: [propext, Quot.sound]
+Candidate.issue_spec : ∀ (cs : List Candidate.Code),
+  Candidate.issue cs =
+    match List.findIdx? (fun x => x == Candidate.Code.blocked) cs with
+    | some i => Candidate.Receipt.blocked i
+    | none =>
+      match List.findIdx? (fun x => x == Candidate.Code.proof) cs with
+      | some i => Candidate.Receipt.proof i
+      | none => Candidate.Receipt.cancelled
+'Candidate.issue_spec' depends on axioms: [propext, Quot.sound]
+Checked axiom reports for 39 declarations.
+
+Entry fusion
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Candidate.assoc : ∀ (a b c : Candidate.Code),
+  Candidate.join (Candidate.join a b) c = Candidate.join a (Candidate.join b c)
+'Candidate.assoc' depends on axioms: [propext]
+Candidate.comm : ∀ (a b : Candidate.Code), Candidate.join a b = Candidate.join b a
+'Candidate.comm' depends on axioms: [propext]
+Candidate.identity : ∀ (a : Candidate.Code), Candidate.join Candidate.Code.neutral a = a
+'Candidate.identity' depends on axioms: [propext]
+Candidate.cons : ∀ (w : Domain.Worker) (ws : List Domain.Worker),
+  Candidate.block (w :: ws) = Candidate.join (Candidate.encode w) (Candidate.block ws)
+'Candidate.cons' depends on axioms: [propext]
+Candidate.read_join : ∀ (a b : Candidate.Code),
+  Candidate.clear (Candidate.join a b) = (Candidate.clear a && Candidate.clear b) ∧
+    Candidate.allows (Candidate.join a b) =
+        (Candidate.allows a && Candidate.clear b || Candidate.allows b && Candidate.clear a) ∧
+      Candidate.pending (Candidate.join a b) = (Candidate.pending a || Candidate.pending b)
+'Candidate.read_join' depends on axioms: [propext]
+Candidate.correct : ∀ (ws : List Domain.Worker),
+  Candidate.clear (Candidate.block ws) = ws.all Domain.permits ∧
+    Candidate.allows (Candidate.block ws) = Domain.publish ws ∧
+      Candidate.pending (Candidate.block ws) = Candidate.waiting ws
+'Candidate.correct' depends on axioms: [propext]
+Birch.read_block : ∀ (ws : List Domain.Worker), Birch.readout (Candidate.block ws) = Birch.oracle ws
+'Birch.read_block' depends on axioms: [propext]
+Birch.one_worker : ∀ (w : Domain.Worker) (ws : List Domain.Worker),
+  Birch.readout (Candidate.join (Candidate.encode w) (Candidate.block ws)) = Birch.oracle (w :: ws)
+'Birch.one_worker' depends on axioms: [propext]
+Birch.proof_cancelled : Birch.readout
+    (Candidate.join (Candidate.encode Domain.Worker.proof) (Candidate.block [Domain.Worker.cancelled])) =
+  (true, false)
+'Birch.proof_cancelled' depends on axioms: [propext]
+Birch.proof_crashed : Birch.readout
+    (Candidate.join (Candidate.encode Domain.Worker.proof) (Candidate.block [Domain.Worker.crashed])) =
+  (false, false)
+'Birch.proof_crashed' depends on axioms: [propext]
+Birch.block_append : ∀ (xs ys : List Domain.Worker),
+  Candidate.block (xs ++ ys) = Birch.merge (Candidate.block xs) (Candidate.block ys)
+'Birch.block_append' depends on axioms: [propext]
+Birch.merge_correct : ∀ (xs ys : List Domain.Worker),
+  Birch.readout (Birch.merge (Candidate.block xs) (Candidate.block ys)) = Birch.oracle (xs ++ ys)
+'Birch.merge_correct' depends on axioms: [propext]
+Birch.publication_probes : ∀ (a b : Candidate.Code),
+  Candidate.allows (Birch.merge a (Candidate.block [])) = Candidate.allows (Birch.merge b (Candidate.block [])) →
+    Candidate.allows (Birch.merge a (Candidate.block [Domain.Worker.proof])) =
+        Candidate.allows (Birch.merge b (Candidate.block [Domain.Worker.proof])) →
+      Candidate.allows a = Candidate.allows b ∧ Candidate.clear a = Candidate.clear b
+'Birch.publication_probes' depends on axioms: [propext]
+Birch.publication_minimal : ∀ (xs ys : List Domain.Worker),
+  Candidate.allows (Candidate.block xs) = Candidate.allows (Candidate.block ys) ∧
+      Candidate.clear (Candidate.block xs) = Candidate.clear (Candidate.block ys) ↔
+    ∀ (zs : List Domain.Worker), Domain.publish (xs ++ zs) = Domain.publish (ys ++ zs)
+'Birch.publication_minimal' depends on axioms: [propext]
+Birch.collect_block : ∀ (chunks : List (List Domain.Worker)),
+  Birch.collect (List.map Candidate.block chunks) = Candidate.block chunks.flatten
+'Birch.collect_block' depends on axioms: [propext]
+Birch.collect_correct : ∀ (chunks : List (List Domain.Worker)),
+  Birch.readout (Birch.collect (List.map Candidate.block chunks)) = Birch.oracle chunks.flatten
+'Birch.collect_correct' depends on axioms: [propext]
+Birch.collision : Birch.oracle [] = Birch.oracle [Domain.Worker.crashed] ∧
+  Birch.oracle ([] ++ [Domain.Worker.proof]) ≠ Birch.oracle ([Domain.Worker.crashed] ++ [Domain.Worker.proof])
+'Birch.collision' does not depend on any axioms
+Birch.answers_insufficient : ¬∃ combine,
+    ∀ (xs ys : List Domain.Worker), combine (Birch.oracle xs) (Birch.oracle ys) = Birch.oracle (xs ++ ys)
+'Birch.answers_insufficient' does not depend on any axioms
+Birch.probes : ∀ (a b : Candidate.Code),
+  Birch.readout (Birch.merge a (Candidate.block [])) = Birch.readout (Birch.merge b (Candidate.block [])) →
+    Birch.readout (Birch.merge a (Candidate.block [Domain.Worker.proof])) =
+        Birch.readout (Birch.merge b (Candidate.block [Domain.Worker.proof])) →
+      a = b
+'Birch.probes' depends on axioms: [propext]
+Birch.minimal : ∀ (xs ys : List Domain.Worker),
+  Candidate.block xs = Candidate.block ys ↔
+    ∀ (zs : List Domain.Worker), Birch.oracle (xs ++ zs) = Birch.oracle (ys ++ zs)
+'Birch.minimal' depends on axioms: [propext]
+Birch.two_sided : ∀ (xs ys : List Domain.Worker),
+  Candidate.block xs = Candidate.block ys ↔
+    ∀ (us vs : List Domain.Worker), Birch.oracle (us ++ xs ++ vs) = Birch.oracle (us ++ ys ++ vs)
+'Birch.two_sided' depends on axioms: [propext]
+Birch.realized : ∀ (a : Candidate.Code), Candidate.block (Birch.representative a) = a
+'Birch.realized' depends on axioms: [propext]
+@Birch.lower_bound : ∀ {S : Type} (summarize : List Domain.Worker → S)
+  (decode : S → List Domain.Worker → Birch.Answers),
+  (∀ (xs zs : List Domain.Worker), decode (summarize xs) zs = Birch.oracle (xs ++ zs)) →
+    Function.Injective fun c => summarize (Birch.representative c)
+'Birch.lower_bound' depends on axioms: [propext]
+Birch.boundary : Birch.readout (Birch.collect []) = (false, false) ∧
+  Birch.readout (Birch.merge (Candidate.block []) (Candidate.block [])) = (false, false) ∧
+    Birch.readout (Birch.merge (Candidate.block [Domain.Worker.proof]) (Candidate.block [])) = (true, false) ∧
+      Birch.readout (Birch.merge (Candidate.block []) (Candidate.block [Domain.Worker.proof])) = (true, false) ∧
+        Birch.readout (Birch.merge (Candidate.block [Domain.Worker.refuted]) (Candidate.block [Domain.Worker.proof])) =
+            (false, false) ∧
+          Birch.readout
+                (Birch.merge (Candidate.block [Domain.Worker.proof]) (Candidate.block [Domain.Worker.crashed])) =
+              (false, false) ∧
+            Birch.readout
+                  (Birch.merge (Candidate.block [Domain.Worker.crashed]) (Candidate.block [Domain.Worker.running])) =
+                (false, true) ∧
+              Birch.readout
+                  (Birch.merge (Candidate.block [Domain.Worker.running]) (Candidate.block [Domain.Worker.refuted])) =
+                (false, true)
+'Birch.boundary' depends on axioms: [propext]
+Checked axiom reports for 24 declarations.
+
+Crosswalk and regressions
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Regression.pointwise : ∀ (w : Domain.Worker),
+  Candidate.encode (Entry1.encode w) = Candidate.encode w ∧
+    Regression.p2 (Candidate.encode w) = Entry2.encode w ∧
+      Regression.p3 (Candidate.encode w) = Entry3.encode w ∧ Regression.p4 (Candidate.encode w) = Entry4.encode w
+'Regression.pointwise' depends on axioms: [propext]
+Regression.quotients : ∀ (x y : Candidate.Code),
+  Regression.p2 (Candidate.join x y) = Entry2.merge (Regression.p2 x) (Regression.p2 y) ∧
+    Regression.p3 (Candidate.join x y) = Entry3.merge (Regression.p3 x) (Regression.p3 y) ∧
+      Regression.p4 (Candidate.join x y) = Entry4.merge (Regression.p4 x) (Regression.p4 y)
+'Regression.quotients' depends on axioms: [propext]
+Regression.blocks : ∀ (ws : List Domain.Worker),
+  Regression.p2 (Candidate.block ws) = Entry2.summary ws ∧
+    Regression.p3 (Candidate.block ws) = Entry3.block ws ∧
+      Regression.p4 (Candidate.block ws) = Entry4.summary (List.map Entry4.encode ws)
+'Regression.blocks' depends on axioms: [propext, Quot.sound]
+Regression.same_answer : ∀ (ws : List Domain.Worker),
+  Candidate.allows (Candidate.block ws) = Entry1.accept (List.map Entry1.encode ws) ∧
+    Candidate.allows (Candidate.block ws) = Entry2.decision (List.map Entry2.encode ws) ∧
+      Candidate.allows (Candidate.block ws) = Entry3.run (List.map Entry3.encode ws) ∧
+        Candidate.allows (Candidate.block ws) = Entry4.run (List.map Entry4.encode ws)
+'Regression.same_answer' depends on axioms: [propext, Quot.sound]
+Regression.old_collision : Regression.p3 (Candidate.block [Domain.Worker.running]) =
+    Regression.p3 (Candidate.block [Domain.Worker.crashed]) ∧
+  Candidate.pending (Candidate.block [Domain.Worker.running]) ≠
+    Candidate.pending (Candidate.block [Domain.Worker.crashed])
+'Regression.old_collision' depends on axioms: [propext]
+Regression.witness_lost : Candidate.block [Domain.Worker.cancelled, Domain.Worker.proof] =
+    Candidate.block [Domain.Worker.proof, Domain.Worker.cancelled] ∧
+  Entry4.issue (List.map Entry4.encode [Domain.Worker.cancelled, Domain.Worker.proof]) ≠
+    Entry4.issue (List.map Entry4.encode [Domain.Worker.proof, Domain.Worker.cancelled])
+'Regression.witness_lost' depends on axioms: [propext]
+Regression.replacement : ∀ (l r : List Domain.Worker),
+  (Candidate.allows (Candidate.block (l ++ Domain.Worker.cancelled :: r)) = true →
+      Candidate.allows (Candidate.block (l ++ Domain.Worker.proof :: r)) = true) ∧
+    (Candidate.allows (Candidate.block (l ++ Domain.Worker.cancelled :: r)) = false ∧
+        Candidate.allows (Candidate.block (l ++ Domain.Worker.proof :: r)) = true ↔
+      (l ++ r).all Domain.permits = true ∧ ((l ++ r).any fun x => x == Domain.Worker.proof) = false)
+'Regression.replacement' depends on axioms: [propext]
+Regression.waiting_after_veto : Candidate.allows (Candidate.block [Domain.Worker.crashed, Domain.Worker.running]) =
+    false ∧
+  Candidate.pending (Candidate.block [Domain.Worker.crashed, Domain.Worker.running]) = true ∧
+    Candidate.allows (Candidate.block [Domain.Worker.proof, Domain.Worker.cancelled]) = true ∧
+      Candidate.allows (Candidate.block [Domain.Worker.proof, Domain.Worker.crashed]) = false
+'Regression.waiting_after_veto' depends on axioms: [propext]
+Regression.no_withdrawal : Candidate.block [Domain.Worker.proof, Domain.Worker.cancelled] =
+    Candidate.block [Domain.Worker.proof, Domain.Worker.proof] ∧
+  Candidate.allows (Candidate.block [Domain.Worker.cancelled]) ≠
+    Candidate.allows (Candidate.block [Domain.Worker.proof])
+'Regression.no_withdrawal' depends on axioms: [propext]
+Checked axiom reports for 9 declarations.

@@ -1,0 +1,1 @@
+Give a reusable public interface with its assumptions and laws. Include a worked example and a possible failure. Put questions and research evidence in a separate note. Keep the original task intact. Do not inspect other packets or reference solutions.

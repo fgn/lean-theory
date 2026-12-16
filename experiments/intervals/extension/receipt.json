@@ -1,0 +1,10 @@
+{
+  "version": "theory-builder-evals/1",
+  "freeze": "62ba5f5377a557d0e1ed940eeed821351b23155feefa449a5279f0a3e754ea2b",
+  "case": "intervals",
+  "phase": "extension",
+  "seed": 43019,
+  "samples": 80,
+  "task": "66dd45084a8009006a8a6c325639acb8104f943412c5a177a98ddb700029322c",
+  "inputs": "82388a8e3fd97b397e33c0105df41f3145dd2d609f4901beeb090dbef8ea0593"
+}

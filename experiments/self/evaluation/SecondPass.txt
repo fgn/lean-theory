@@ -1,0 +1,14 @@
+fixtures fd73a66e9ecd01347e46e77d5b039b6a532ff9b016d26fb47329a34c5dbb762f
+seed 817 samples 32 counts are wrong/total
+certificate only first initial 2/209 2/212
+verdict full scope to refute 1/46 1/48
+verdict assume violation checked 1/46 1/48
+release pairwise release only 9/78 9/78
+delivery ack displaces validation 1/40 4/195
+arithmetic open representable interval 2/46 4/107
+spill least endpoint tie n/a 4/57
+coverage tuple as bag 0/42 1/41
+verdict scope alone for refutation 1/46 0/48
+verdict unsupported before authority n/a 0/48
+spill stop at depth two n/a 0/57
+preparation density greedy n/a 0/38
