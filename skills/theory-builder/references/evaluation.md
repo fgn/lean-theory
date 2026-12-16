@@ -25,6 +25,12 @@ Reject a claim that violates the original contract, requires an unapproved assum
 
 For viable alternatives compare only commensurable axes. A dominates B if no worse on every required axis and demonstrably better on at least one, at the same scope. Unknown values block dominance on that axis. Where they trade off, name the workload or preference that changes the recommendation. Avoid a combined score. Use a separate space for unfamiliar conjectures with a worthwhile falsifier so immediate usability does not eliminate them all.
 
+## Improve the method
+
+Freeze one unit of useful progress, a budget and a minimum gain. Run a direct solution first. To measure sharing, fork the same attempts into independent follow-ups, follow-ups with only their own evidence and follow-ups with checked peer evidence. Keep directions fixed. Change one rule at a time.
+
+Count distinct verified results once per group. Charge every attempt, including failures and copied starts. Report actual resource use, wins, ties, losses and lost capabilities. Compare the group with its best member and with the independent group. Confirm a change on fresh work before adopting it. A better development total alone can hide a regression.
+
 ## Economics and stopping
 
 Fix the decision date. Maintain a historical ledger of the whole investigation and a forward comparison of the options **from now**. For forward fixed cost F count only avoidable future research, integration and fixed maintenance. Use savings S per use net of translation, checks and recurring maintenance, in the same units. If S is positive the first strictly profitable integer use count is floor(F/S)+1. Otherwise require a different benefit. For example, with 100 minutes already spent, 8 more to integrate, and 4 saved per use, adoption pays prospectively at three uses. A repeat of the entire project needs 28. Distinguish machine time and human time. Use ranges unless probabilities have evidence.

@@ -11,6 +11,7 @@ It copies the four directories under `$CODEX_HOME/skills` or `~/.codex/skills`. 
 Try one of these prompts.
 
 - `$theory-builder What information does a scheduler need to preserve when it batches jobs? Find a smaller alternative and a case that breaks it.`
+- `$theory-builder builders=3 target=implementation Use three independent approaches. Check any result before passing it on. Measure what a later attempt gains from that result.`
 - `$theory-builder target=lean evolutions=1 budget=90m Investigate the representation behind our repeated proof obligations. Check the original and revised versions.`
 - `$theory-questions Which question about this interface would change the architecture? Give the cheapest decisive test.`
 - `$theory-birds Try two representations with different primitive operations. Include a law, a cost model and a counterexample for each.`

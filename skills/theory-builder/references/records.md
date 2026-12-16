@@ -2,7 +2,9 @@
 
 Use one coordinator to write records. For a small investigation one Markdown file containing the contract, attempted changes, witnesses, decisions and next test can suffice. For a multi-agent study use [study.py](../scripts/study.py) (Python 3.10+). It copies artifacts and checks their SHA-256 digests on every command. This detects drift against the local manifest. It provides neither a security boundary nor a judgment of correctness. Keep the notebook private to the coordinator. Hash the manifest externally if provenance matters. Never include a solution key in a reserved exercise.
 
-Suppose a coordinator has written contract.md with the required semantics, two examples and the common resource budget. The exercise files contain tasks alone. Use one file for ordinary use, another for a new application under the unchanged rules, a third for a changed requirement, and a final reserved application for the combined interface. Reserve all four before seeing candidates. In a short trial the first two may share one use file. Disclose that they were seen together. Set S to the absolute path of study.py and run from the study parent.
+Set `--builders` to the number of proposals including the direct baseline. The script reserves four slots if omitted. It starts no workers. The example uses four proposals and one additional generation.
+
+Write contract.md with the required semantics, two examples and the common resource budget. Reserve tasks for ordinary use, an unseen application, a changed requirement and a final application before seeing proposals. In a short trial the first two may share one file. Disclose that they were seen together. Set S to the absolute path of study.py and run from the study parent.
 
 ```sh
 python3 "$S" init run --contract contract.md --builders 4 --evolutions 1
