@@ -18,6 +18,7 @@ FOLDERS = (
     "research",
     "experiments",
     "evidence",
+    "publication/jaro/cards",
 )
 DOCS = (
     "README.md",
@@ -29,6 +30,7 @@ DOCS = (
     "docs/figures/prompt.svg",
     "docs/figures/study.svg",
     "publication/site/assets/bird-and-frog.png",
+    "publication/jaro/share.md",
 )
 
 

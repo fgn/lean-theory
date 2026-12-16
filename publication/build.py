@@ -180,7 +180,7 @@ def prepare(fast=False):
             DIST / "theory-builder-transcript.md",
         )
     }
-    files_to_embed.update({k: v for k, v in files.items() if k.endswith(".zip")})
+    files_to_embed.update({k: v for k, v in files.items() if k.endswith((".zip", ".png"))})
     actual_bytes = sum(len(v) for v in files_to_embed.values())
     print(
         f"{len(files_to_embed)} local downloads ({actual_bytes:,} bytes) plus text sources and film."

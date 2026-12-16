@@ -15,7 +15,7 @@ TRACE = OUT / "frames"
 ASSETS = LAB / "dist"
 EXPANDED = OUT / "site"
 AXE = OUT / "tools/node_modules/axe-core/axe.min.js"
-CLOCK = json.loads((LAB / "publication/film/timeline.json").read_text())
+CLOCK = json.loads((OUT / "timeline.json").read_text())
 BROWSER = os.environ.get("CHROME", "/usr/bin/google-chrome")
 
 
@@ -228,14 +228,24 @@ def library(p):
     check(p.inner_text("#results-count").startswith(f"{count} files"), "library file count")
     click(p, '#results a[href="#doc/README.md"]')
     diagrams = p.locator("#paper-text img")
-    check(diagrams.count() == (LAB / "README.md").read_text().count("![") - 1, "README diagrams")
+    check(diagrams.count() == 4, "Jaro figures in the README")
     for diagram in diagrams.all():
         diagram.evaluate("img => img.decode()")
+        check(
+            diagram.evaluate("img => img.naturalWidth === 1920 && img.naturalHeight === 1080 && !!img.alt"),
+            "readable Jaro figure with alt text",
+        )
     fetch(
         p,
         '#paper-text [data-download="bird-and-frog.png"]',
         LAB / "publication/site/assets/bird-and-frog.png",
     )
+    click(p, '#paper-text a[href="#doc/publication/jaro/share.md"]')
+    cards = sorted((LAB / "publication/jaro/cards").glob("*.png"))
+    check(len(cards) == 4, "Jaro download count")
+    for card in cards:
+        fetch(p, f'#paper-text [data-download="{card.relative_to(LAB)}"]', card)
+    report("Checked all four 1080p Jaro figures and downloaded the original PNGs.")
     click(p, ".reader-home")
     for needle in (
         "Gödel",

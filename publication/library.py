@@ -163,6 +163,8 @@ def render(files):
     plain.linkify.set({"fuzzy_link": False, "fuzzy_email": False})
     for path, blob in files.items():
         base = PurePosixPath(path)
+        if base.suffix == ".png":
+            continue
         doc = dict(
             path=path,
             category=ROOTS.get(path.split("/")[0], "Overview"),
@@ -223,7 +225,7 @@ def render(files):
                 continue
             if url.scheme in ("mailto",):
                 continue
-            if href == "bird-and-frog.png":
+            if href in ("bird-and-frog.png", PLATE):
                 a["href"] = "#download/bird-and-frog.png"
                 a["data-download"] = "bird-and-frog.png"
                 continue
@@ -233,7 +235,10 @@ def render(files):
                 else path
             )
             anchor = unquote(url.fragment)
-            if target in files:
+            if target.endswith(".png") and target in files:
+                a["href"] = "#download/" + target
+                a["data-download"] = target
+            elif target in files:
                 addresses.append((path, target, anchor))
                 a["href"] = "#doc/" + target + ("::" + anchor if anchor else "")
             elif any(s.startswith(target.rstrip("/") + "/") for s in files):
@@ -258,17 +263,15 @@ def render(files):
             e.parent["class"] = ["lean"]
         for img in fragment.select("img"):
             src = img.get("src", "")
-            if path == "README.md" and src == PLATE:
-                link = fragment.new_tag("a", href="#download/bird-and-frog.png")
-                link["data-download"] = "bird-and-frog.png"
-                link.string = "Download the bird and frog illustration"
-                img.replace_with(link)
+            target = posixpath.normpath(posixpath.join(str(base.parent), unquote(src)))
+            if target.endswith(".png") and target in files:
+                # The reader uses one embedded copy for display and download.
+                del img["src"]
+                img["data-image"] = target
+            elif target.endswith(".svg") and target in files:
+                img["src"] = "data:image/svg+xml;base64," + b64encode(files[target]).decode("ascii")
             else:
-                target = posixpath.normpath(posixpath.join(str(base.parent), unquote(src)))
-                if target.endswith(".svg") and target in files:
-                    img["src"] = "data:image/svg+xml;base64," + b64encode(files[target]).decode("ascii")
-                else:
-                    bad.append((path, src))
+                bad.append((path, src))
         doc["html"] = str(fragment)
     for origin, target, anchor in addresses:
         if anchor and anchor not in [h[2] for h in records[target]["toc"]]:
@@ -282,7 +285,7 @@ def render(files):
                 r"kaTeXplaceholder(\d+)endMark", lambda m: formulas[int(m[1])], doc["html"]
             )
     print(
-        f"{len(files)} documents, {len(eq)} equations, {len(addresses)} cross-links, {len(external)} distinct external URLs."
+        f"{len(records)} documents, {len(eq)} equations, {len(addresses)} cross-links, {len(external)} distinct external URLs."
     )
     return records
 

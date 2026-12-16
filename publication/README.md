@@ -14,11 +14,21 @@ Run the commands below from the repository root. You can check the research and 
 | Where the displayed values come from | [Lean program](Probe.lean), [30 rows](probe.txt), [checks against the evidence](facts.py) |
 | Page content, assembly and browser checks | [Text](content.py), [templates, styles and JavaScript](site/), [reader](library.py), [build](build.py), [tests](check_page.py) |
 | Print edition | [Typesetter](print_report.py) and [print styles](site/print.css) |
+| Jaro figures | [Four images and post text](jaro/share.md) and [the drawing code](jaro/cards.cjs) |
 | Swallow and frog | [Original PNG](site/assets/bird-and-frog.png) and [generation record](site/assets/illustration.md) |
 | Spoken text and timing | [Script](film/script.py), [alignment](film/voice.py), [sound and original music](film/sound.py) |
 | Animation and delivery | [Mojo-Manim scenes](film/scenes.py), [drawing helpers](film/motion.py), [render command](film/render.sh), [media assembly](film/media.py) |
 
 Run `python3 publication/restore.py` on a clean clone, then run `make package` before you rebuild the publication. The page builder compares the study archive with the source files and checks internal links.
+
+## Redraw the Jaro figures
+
+The PNGs are ready to share. To edit them, use Node 20 or later with Chrome and the Inter Display, Bitstream Charter and JetBrains Mono fonts. Set `CHROME` if Chrome is outside `/usr/bin/google-chrome`. The drawing code calculates medians from the twelve trials in [paths.tsv](../experiments/jaro/cursors/samples/paths.tsv) and checks margins and text overlap.
+
+```sh
+npm install --prefix .work/jaro --no-save --ignore-scripts playwright-core@1.66.0
+NODE_PATH="$PWD/.work/jaro/node_modules" node publication/jaro/cards.cjs
+```
 
 ## Check the research separately
 

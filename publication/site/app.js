@@ -108,7 +108,8 @@
     } else {
       const record=id("asset:"+name);
       if (!record) return notify("The requested download is missing.");
-      const kind=name.endsWith(".zip")?"application/zip":name.endsWith(".vtt")?"text/vtt":"text/plain";
+      const kind=name.endsWith(".zip")?"application/zip":name.endsWith(".png")?"image/png":
+        name.endsWith(".vtt")?"text/vtt":"text/plain";
       save(base64Blob(record.textContent,kind),name);
     }
   }
@@ -516,6 +517,9 @@
       if (doc.kind==="Lean") article.append(element("h1","",doc.title));
       // Markup here is generated at build time with raw Markdown HTML disabled.
       article.insertAdjacentHTML("beforeend",doc.html);
+      for (const img of all("img[data-image]",article)) {
+        img.src="data:image/png;base64,"+id("asset:"+img.dataset.image).textContent.replace(/\s+/g,"");
+      }
       if (doc.front) article.append(element("aside","meta-note",doc.front));
     }
     id("article-raw").hidden=!doc.html;
