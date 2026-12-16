@@ -264,10 +264,9 @@ def render(files):
         for img in fragment.select("img"):
             src = img.get("src", "")
             target = posixpath.normpath(posixpath.join(str(base.parent), unquote(src)))
-            if target.endswith(".png") and target in files:
-                # The reader uses one embedded copy for display and download.
+            if target == PLATE or (target.endswith(".png") and target in files):
                 del img["src"]
-                img["data-image"] = target
+                img["data-image"] = "bird-and-frog.png" if target == PLATE else target
             elif target.endswith(".svg") and target in files:
                 img["src"] = "data:image/svg+xml;base64," + b64encode(files[target]).decode("ascii")
             else:

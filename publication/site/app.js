@@ -518,7 +518,9 @@
       // Markup here is generated at build time with raw Markdown HTML disabled.
       article.insertAdjacentHTML("beforeend",doc.html);
       for (const img of all("img[data-image]",article)) {
-        img.src="data:image/png;base64,"+id("asset:"+img.dataset.image).textContent.replace(/\s+/g,"");
+        const name=img.dataset.image;
+        img.src=name==="bird-and-frog.png"?id("plate").src:
+          "data:image/png;base64,"+id("asset:"+name).textContent.replace(/\s+/g,"");
       }
       if (doc.front) article.append(element("aside","meta-note",doc.front));
     }

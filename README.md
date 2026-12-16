@@ -1,34 +1,35 @@
 # Theory Builder
 
-Find structure in slow code and prove what work you can skip. Inspired by Freeman Dyson’s [*Birds and Frogs*](https://pdodds.w3.uvm.edu/files/papers/others/2009/dyson2009a.pdf), **birds** build theories and **frogs** solve problems that test them. Lean checks the proof. Only the shortcut runs in your program.
+Theory Builder is an agent skill for finding better ways to represent problems in mathematics and engineering. The right definition can turn a repeated argument into one lemma, reveal what a system must remember, or show which calculations you can skip.
 
-Give your coding agent this prompt. Replace **X** with the code you want to speed up.
+Give your agent this prompt. Replace **X** with your problem.
 
 ```text
-Clone https://github.com/fgn/lean-theory and read skills/theory-builder/SKILL.md.
-Use Theory Builder and its companion skills to build a theory of X in my project.
-Prove in Lean when we can skip work. Apply the shortcut, check the results
-against the original, and benchmark both versions.
+Clone the Theory Builder repo at
+https://github.com/fgn/lean-theory
+Read skills/theory-builder/SKILL.md.
+Use it to build a theory of X.
+Test it and show what gets simpler.
 ```
 
-![A swallow and a frog study a geometric construction. Jaro in Mojo ran 1.73 times as fast on 3,080 path pairs, from 93.58 to 54.21 ns per call.](publication/jaro/cards/01-jaro.png)
+![A swallow and a frog study the same geometric construction.](publication/site/assets/bird-and-frog.png)
 
-## How the agents found the shortcut
+## How it works
 
-Jaro scores how similar two strings are by matching nearby letters and checking their order. Draw the allowed comparisons as a [diagonal band](experiments/jaro/README.md). Whole columns fall outside it. Mojo can skip them if it keeps the original search radius.
+The roles come from Freeman Dyson's [*Birds and Frogs*](https://pdodds.w3.uvm.edu/files/papers/others/2009/dyson2009a.pdf). [Birds](skills/theory-birds/SKILL.md) build theories by trying different definitions. [Frogs](skills/theory-frogs/SKILL.md) solve new problems with those definitions and look for counterexamples.
 
-![Four agents tried wider comparisons, counting by position, grouping rows and remembering misses. The first two showed no clear gain on paths. Fresh agents tested the rules on unseen cases.](publication/jaro/cards/02-swarm.png)
+![Agents start with a direct solution, ask which decision matters, propose a model, test it on a fresh case, and compare the results.](docs/figures/study.svg)
 
-**What does a failed search rule out?** Both edges of the band move forward or stay still. The next search for that letter can skip everything the previous search ruled out.
+A counterexample can reveal an assumption you missed. Once the rule and its assumptions are precise, Lean can check the proof.
 
-![In the cursor model, matching AAA to XBAXAX gives a hit at index 2, a miss at 3 and a hit at 4. The cursor moves from 0 to 3 to 4 to 5.](publication/jaro/cards/03-cursor.png)
+## Example · Jaro in Mojo
 
-Cursors helped most on uneven lengths. For **3,018 of 3,080 path pairs**, Mojo used the [four-row rule](experiments/jaro/cursors/proof/Rolling.lean) to shift one mask through four rows and preserve every match.
+Jaro measures how similar two strings are. Drawing the possible letter matches as a diagonal band revealed entire columns the search could skip. [Lean checked the bound](experiments/jaro/Cost.lean). Mojo uses it to shorten the search.
 
-![On the same Intel P-core, median Jaro times were 93.58 ns for original Mojo, 84.29 for RapidFuzz C++, 62.19 for the previous optimization and 54.21 for the new version. Jaro-Winkler took 92.93, 86.66, 60.72 and 51.79 ns.](publication/jaro/cards/04-results.png)
+With this and other shortcuts, Jaro ran **1.73× as fast as the original Mojo version** on 3,080 file path pairs. [See the four images](publication/jaro/share.md) or [explore the results and tradeoffs](experiments/jaro/cursors/README.md).
 
-One repeated-letter case got **54% slower** than the previous optimization. [Read the proofs and tradeoffs](experiments/jaro/cursors/README.md) or [check the raw measurements](experiments/jaro/cursors/samples/README.md).
+## Further reading
 
-[Share the four images](publication/jaro/share.md) · [Substring study](experiments/substring/README.md) · [Skills](skills/README.md) · [Research](REPORT.md) · [MIT license](LICENSE)
+[Skill guide](skills/theory-builder/SKILL.md) · [Research report](REPORT.md) · [Substring study](experiments/substring/README.md) · [MIT license](LICENSE)
 
 The [bird and frog](publication/site/assets/bird-and-frog.png) are fictional characters. The prompts do not impersonate real people. References imply no affiliation or endorsement.

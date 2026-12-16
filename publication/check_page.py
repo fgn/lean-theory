@@ -228,13 +228,14 @@ def library(p):
     check(p.inner_text("#results-count").startswith(f"{count} files"), "library file count")
     click(p, '#results a[href="#doc/README.md"]')
     diagrams = p.locator("#paper-text img")
-    check(diagrams.count() == 4, "Jaro figures in the README")
+    check(diagrams.count() == 2, "illustration and workflow in the README")
+    check(
+        diagrams.first.evaluate("img => img.src === document.getElementById('plate').src"),
+        "the README opens with the original bird and frog",
+    )
     for diagram in diagrams.all():
         diagram.evaluate("img => img.decode()")
-        check(
-            diagram.evaluate("img => img.naturalWidth === 1920 && img.naturalHeight === 1080 && !!img.alt"),
-            "readable Jaro figure with alt text",
-        )
+        check(diagram.evaluate("img => !!img.alt"), "README image description")
     fetch(
         p,
         '#paper-text [data-download="bird-and-frog.png"]',
@@ -242,8 +243,14 @@ def library(p):
     )
     click(p, '#paper-text a[href="#doc/publication/jaro/share.md"]')
     cards = sorted((LAB / "publication/jaro/cards").glob("*.png"))
-    check(len(cards) == 4, "Jaro download count")
-    for card in cards:
+    previews = p.locator("#paper-text img")
+    check(previews.count() == len(cards) == 4, "four Jaro previews and downloads")
+    for preview, card in zip(previews.all(), cards, strict=True):
+        preview.evaluate("img => img.decode()")
+        check(
+            preview.evaluate("img => img.naturalWidth === 1920 && img.naturalHeight === 1080 && !!img.alt"),
+            "readable Jaro figure with alt text",
+        )
         fetch(p, f'#paper-text [data-download="{card.relative_to(LAB)}"]', card)
     report("Checked all four 1080p Jaro figures and downloaded the original PNGs.")
     click(p, ".reader-home")
